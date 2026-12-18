@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dress Shop - பில்லிங்</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%237a1f4b'/%3E%3Cpath d='M196 110l60 40 60-40 70 50-30 70-30-14v176H186V216l-30 14-30-70z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#7a1f4b">
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<header>
+  <img id="hdrLogo" class="hidden" alt="">
+  <h1 id="shopTitle">Dress Shop</h1>
+  <span id="todayPill" class="pill"></span>
+  <span id="netPill" class="pill"></span>
+  <span id="syncPill" class="pill"></span>
+  <button id="langBtn" class="pill langbtn" type="button">English</button>
+</header>
+<nav id="nav">
+  <button data-tab="bill" class="active">🧾 பில் போடு</button>
+  <button data-tab="bills">📜 பில்கள்</button>
+  <button data-tab="stock">👗 சரக்கு</button>
+  <button data-tab="customers">👤 வாடிக்கையாளர்</button>
+  <button data-tab="returns">↩️ திருப்பம்</button>
+  <button data-tab="purchase">📦 கொள்முதல்</button>
+  <button data-tab="expense">💸 செலவு</button>
+  <button data-tab="report">📊 அறிக்கை</button>
+  <button data-tab="settings">⚙️ அமைப்பு</button>
+  <button data-tab="help">❓ உதவி</button>
+</nav>
+<main>
+
+<!-- ===== BILL ===== -->
+<section id="tab-bill">
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <div class="row">
+          <input id="bItem" placeholder="பொருள் பெயர் / குறியீடு / barcode" list="prodList" autocomplete="off" style="flex:3">
+          <input id="bQty" type="number" value="1" min="1" title="எண்ணிக்கை" style="flex:0 0 76px;min-width:66px">
+          <button class="btn" id="bAdd" style="flex:0 0 auto">சேர் ➕</button>
+        </div>
+        <div id="quickItems" class="chips"></div>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>பொருள்</th><th class="num">விலை</th><th class="num">எண்ணிக்கை</th><th class="num">தொகை</th><th></th></tr></thead>
+          <tbody id="cartBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="row">
+          <input id="bPhone" placeholder="வாடிக்கையாளர் போன் எண்" inputmode="tel" list="custList" autocomplete="off">
+          <input id="bName" placeholder="வாடிக்கையாளர் பெயர்">
+        </div>
+        <div id="bCustInfo" class="muted"></div>
+        <div class="row" style="margin-top:8px">
+          <label>விற்றவர்<select id="bStaff"></select></label>
+          <label>தள்ளுபடி
+            <span class="row nowrap"><input id="bDisc" type="number" value="0" min="0"><select id="bDiscType" style="flex:0 0 70px"><option value="rs">₹</option><option value="pc">%</option></select></span>
+          </label>
+        </div>
+        <input id="bNote" placeholder="குறிப்பு (தேவைப்பட்டால்)" style="margin-top:8px">
+      </div>
+      <div class="card">
+        <div id="sumLines" class="sumlines"></div>
+        <div class="tot" id="bTotal">₹0</div>
+        <div class="paymodes" id="payModes">
+          <button data-m="cash" class="active">💵 ரொக்கம்</button>
+          <button data-m="upi">📱 UPI</button>
+          <button data-m="card">💳 கார்டு</button>
+          <button data-m="credit">📒 கடன்</button>
+          <button data-m="split">➗ பிரித்து</button>
+        </div>
+        <div id="splitBox" class="row hidden" style="margin-top:8px">
+          <label>ரொக்கம்<input id="pCash" type="number" min="0" value="0"></label>
+          <label>UPI<input id="pUpi" type="number" min="0" value="0"></label>
+          <label>கார்டு<input id="pCard" type="number" min="0" value="0"></label>
+        </div>
+        <div id="cashBox" class="row" style="margin-top:8px">
+          <label>வாடிக்கையாளர் கொடுத்தது ₹<input id="pGiven" type="number" min="0" placeholder="0"></label>
+          <div><span class="muted">திருப்பி தர வேண்டியது</span><div id="pChange" class="change">₹0</div></div>
+        </div>
+        <div id="dueLine" class="warnline hidden"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn sec" id="bClear">அழி</button>
+          <button class="btn sec" id="bQr">UPI QR</button>
+          <button class="btn big" id="bSave">✅ சேமி & அச்சிடு</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="bNoPrint"> அச்சிடாமல் சேமி மட்டும்</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BILLS ===== -->
+<section id="tab-bills" class="hidden">
+  <div class="card">
+    <div class="row">
+      <label>தேதி<input id="hDate" type="date"></label>
+      <label>தேடு<input id="hFind" placeholder="பில் எண் / பெயர் / போன்"></label>
+    </div>
+    <div class="scroll">
+    <table style="margin-top:8px">
+      <thead><tr><th>பில் எண்</th><th>நேரம்</th><th>வாடிக்கையாளர்</th><th>பணம்</th><th class="num">மொத்தம்</th><th>ஆன்லைன்</th><th></th></tr></thead>
+      <tbody id="hBody"></tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STOCK ===== -->
+<section id="tab-stock" class="hidden">
+  <div class="card">
+    <b id="sFormTitle">புதிய பொருள் சேர்</b>
+    <div class="formgrid">
+      <label>குறியீடு (காலியாக விட்டால் தானாக வரும்)<input id="sCode"></label>
+      <label>பொருள் பெயர் *<input id="sName" placeholder="உதா: காட்டன் புடவை"></label>
+      <label>வகை<input id="sCat" list="catList" placeholder="உதா: புடவை"></label>
+      <label>சைஸ் (பல சைஸ் என்றால் கமா போடவும்: S,M,L)<input id="sSize"></label>
+      <label>நிறம்<input id="sColor"></label>
+      <label>வாங்கிய விலை ₹<input id="sCost" type="number" min="0"></label>
+      <label>விற்கும் விலை ₹ *<input id="sPrice" type="number" min="0"></label>
+      <label>இருப்பு எண்ணிக்கை<input id="sStock" type="number"></label>
+      <label>குறைந்த இருப்பு எச்சரிக்கை<input id="sMin" type="number" value="3"></label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" id="sSave">சேமி</button>
+      <button class="btn sec" id="sReset">புதியது</button>
+    </div>
+    <datalist id="catList"></datalist>
+  </div>
+  <div class="stats" id="sStats"></div>
+  <div class="card">
+    <div class="row">
+      <input id="sFind" placeholder="சரக்கில் தேடு...">
+      <select id="sCatF"></select>
+      <label class="chk" style="flex:0 0 auto"><input type="checkbox" id="sLow"> குறைந்த இருப்பு மட்டும்</label>
+    </div>
+    <div class="scroll">
+    <table style="margin-top:8px">
+      <thead><tr><th>குறியீடு</th><th>பெயர்</th><th>வகை</th><th>சைஸ்</th><th>நிறம்</th><th class="num">வாங்கிய</th><th class="num">விற்பனை</th><th class="num">இருப்பு</th><th></th></tr></thead>
+      <tbody id="sBody"></tbody>
+    </table>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn sec" id="sExport">⬇️ Excel (CSV) பதிவிறக்கு</button>
+      <label class="btn sec filebtn">⬆️ Excel (CSV) பதிவேற்று<input type="file" id="sImport" accept=".csv" class="hidden"></label>
+      <button class="btn sec" id="sLabelsAll">🏷️ எல்லா லேபிள்</button>
+    </div>
+    <p class="muted">CSV வரிசை: குறியீடு, பெயர், வகை, சைஸ், நிறம், வாங்கிய விலை, விற்கும் விலை, இருப்பு</p>
+  </div>
+</section>
+
+<!-- ===== CUSTOMERS ===== -->
+<section id="tab-customers" class="hidden">
+  <div class="stats" id="cStats"></div>
+  <div class="card">
+    <div class="row">
+      <input id="cFind" placeholder="பெயர் / போன் தேடு">
+      <label class="chk" style="flex:0 0 auto"><input type="checkbox" id="cDueOnly"> கடன் உள்ளவர்கள் மட்டும்</label>
+      <button class="btn" id="cAdd" style="flex:0 0 auto">➕ புதிய வாடிக்கையாளர்</button>
+    </div>
+    <div class="scroll">
+    <table style="margin-top:8px">
+      <thead><tr><th>பெயர்</th><th>போன்</th><th class="num">பில்கள்</th><th class="num">மொத்த வாங்கியது</th><th class="num">கடன் பாக்கி</th><th>கடைசி வருகை</th><th></th></tr></thead>
+      <tbody id="cBody"></tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RETURNS ===== -->
+<section id="tab-returns" class="hidden">
+  <div class="card">
+    <b>பொருள் திரும்ப பெறுதல் / மாற்றுதல்</b>
+    <div class="row" style="margin-top:8px">
+      <input id="rBillNo" placeholder="பில் எண் (உதா: A-0012)" list="billNoList">
+      <button class="btn" id="rLoad" style="flex:0 0 auto">பில் எடு</button>
+    </div>
+    <datalist id="billNoList"></datalist>
+    <div id="rBox"></div>
+  </div>
+  <div class="card">
+    <b>திருப்பிய பட்டியல்</b>
+    <div class="scroll">
+    <table style="margin-top:8px"><thead><tr><th>எண்</th><th>தேதி</th><th>பில்</th><th>வாடிக்கையாளர்</th><th>பொருட்கள்</th><th class="num">தொகை</th><th>எப்படி</th></tr></thead><tbody id="rBody"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PURCHASE ===== -->
+<section id="tab-purchase" class="hidden">
+  <div class="grid2">
+    <div class="card">
+      <b>புதிய கொள்முதல் (சரக்கு வரவு)</b>
+      <div class="row" style="margin-top:8px">
+        <label>விநியோகஸ்தர்<select id="puSup"></select></label>
+        <label>தேதி<input id="puDate" type="date"></label>
+        <label>அவர்கள் பில் எண்<input id="puInv"></label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <input id="puItem" placeholder="பொருள் தேடு" list="prodList" style="flex:3">
+        <input id="puQty" type="number" min="1" value="1" title="எண்ணிக்கை" style="flex:0 0 70px;min-width:60px">
+        <input id="puCost" type="number" min="0" placeholder="வாங்கிய விலை" style="flex:1">
+        <button class="btn" id="puAdd" style="flex:0 0 auto">சேர்</button>
+      </div>
+      <p class="muted">புதிய பொருள் என்றால் முதலில் "சரக்கு" பக்கத்தில் இருப்பு 0 என்று சேர்க்கவும்.</p>
+      <table><thead><tr><th>பொருள்</th><th class="num">எண்ணிக்கை</th><th class="num">விலை</th><th class="num">தொகை</th><th></th></tr></thead><tbody id="puCart"></tbody></table>
+      <div class="row" style="margin-top:8px">
+        <div class="tot" id="puTotal">₹0</div>
+        <label>இப்போது கொடுத்தது ₹<input id="puPaid" type="number" min="0" value="0"></label>
+        <label>எப்படி<select id="puMode"><option value="cash">ரொக்கம்</option><option value="upi">UPI</option><option value="bank">வங்கி</option></select></label>
+      </div>
+      <button class="btn" id="puSave" style="margin-top:8px">✅ கொள்முதல் சேமி</button>
+    </div>
+    <div>
+      <div class="card">
+        <b>விநியோகஸ்தர்கள்</b>
+        <div class="row" style="margin-top:8px">
+          <input id="supName" placeholder="பெயர்"><input id="supPhone" placeholder="போன்">
+          <button class="btn" id="supAdd" style="flex:0 0 auto">சேர்</button>
+        </div>
+        <table style="margin-top:8px"><thead><tr><th>பெயர்</th><th>போன்</th><th class="num">கொடுக்க வேண்டியது</th><th></th></tr></thead><tbody id="supBody"></tbody></table>
+      </div>
+      <div class="card">
+        <b>கொள்முதல் பட்டியல்</b>
+        <div class="scroll"><table style="margin-top:8px"><thead><tr><th>தேதி</th><th>விநியோகஸ்தர்</th><th>பொருட்கள்</th><th class="num">மொத்தம்</th><th class="num">கொடுத்தது</th></tr></thead><tbody id="puBody"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPENSE ===== -->
+<section id="tab-expense" class="hidden">
+  <div class="card">
+    <b>செலவு சேர்</b>
+    <div class="row" style="margin-top:8px">
+      <label>தேதி<input id="eDate" type="date"></label>
+      <label>வகை<select id="eCat"></select></label>
+      <label>தொகை ₹<input id="eAmt" type="number" min="0"></label>
+      <label>எப்படி<select id="eMode"><option value="cash">ரொக்கம்</option><option value="upi">UPI</option><option value="bank">வங்கி</option></select></label>
+      <label>குறிப்பு<input id="eNote"></label>
+      <button class="btn" id="eSave" style="flex:0 0 auto;align-self:end">சேமி</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row"><label>மாதம்<input id="eMonth" type="month"></label><div class="tot" id="eTotal" style="text-align:right"></div></div>
+    <div class="scroll"><table style="margin-top:8px"><thead><tr><th>தேதி</th><th>வகை</th><th>குறிப்பு</th><th>எப்படி</th><th class="num">தொகை</th><th></th></tr></thead><tbody id="eBody"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ===== REPORT ===== -->
+<section id="tab-report" class="hidden">
+  <div class="card">
+    <div class="row">
+      <label>முதல்<input id="rpFrom" type="date"></label>
+      <label>வரை<input id="rpTo" type="date"></label>
+      <button class="btn" id="rpPrint" style="flex:0 0 auto;align-self:end">🖨️ அச்சிடு</button>
+    </div>
+    <div class="chips" id="rpPresets">
+      <button data-p="today">இன்று</button><button data-p="yday">நேற்று</button><button data-p="week">இந்த வாரம்</button>
+      <button data-p="month">இந்த மாதம்</button><button data-p="lmonth">கடந்த மாதம்</button><button data-p="year">இந்த வருடம்</button>
+    </div>
+  </div>
+  <div id="rpOut"></div>
+</section>
+
+<!-- ===== SETTINGS ===== -->
+<section id="tab-settings" class="hidden">
+  <div class="card">
+    <b>கடை விவரம் (பில்லில் வரும்)</b>
+    <div class="formgrid">
+      <label>கடை பெயர்<input id="stName"></label>
+      <label>முகவரி<input id="stAddr"></label>
+      <label>போன்<input id="stPhone"></label>
+      <label>GSTIN (இருந்தால்)<input id="stGstin"></label>
+      <label>UPI ID (QR-க்கு)<input id="stUpi" placeholder="உதா: shop@okaxis"></label>
+      <label>பில் கடைசி வரி<input id="stFooter"></label>
+      <label>லோகோ<input id="stLogo" type="file" accept="image/*"></label>
+      <label>லோகோ நீக்கு<button class="btn sec" id="stLogoDel" type="button">நீக்கு</button></label>
+    </div>
+  </div>
+  <div class="card">
+    <b>GST & அச்சு</b>
+    <div class="formgrid">
+      <label>GST<select id="stGstMode"><option value="none">GST இல்லை</option><option value="incl">விலையில் GST சேர்ந்துள்ளது</option><option value="excl">விலைக்கு மேல் GST சேர்</option></select></label>
+      <label>GST %<input id="stGst" type="number" min="0"></label>
+      <label>பிரிண்டர்<select id="stPrinter"><option value="58">58mm சிறிய ரசீது</option><option value="80">80mm ரசீது</option><option value="a4">A4 / A5 பெரிய பேப்பர்</option></select></label>
+      <label>இந்த கணினியின் பில் எழுத்து (2 கணினி இருந்தால் வேறு வேறு வைக்கவும்)<input id="stDevice" maxlength="3"></label>
+    </div>
+  </div>
+  <div class="card">
+    <b>ஊழியர்கள் & பாதுகாப்பு</b>
+    <div class="formgrid">
+      <label>ஊழியர் பெயர்கள் (கமா போட்டு)<input id="stStaff"></label>
+      <label>திறக்க ரகசிய எண் (PIN) – வேண்டாமென்றால் காலி<input id="stPin" type="password" inputmode="numeric" maxlength="8"></label>
+      <label>செலவு வகைகள் (கமா போட்டு)<input id="stExpCats"></label>
+    </div>
+    <button class="btn" id="stSave" style="margin-top:10px">✅ அமைப்புகளை சேமி</button>
+  </div>
+  <div class="card">
+    <b>🌐 ஆன்லைன் சேமிப்பு (Google Sheet)</b>
+    <p class="muted">"உதவி" பக்கத்தில் உள்ள படி Google Sheet இணைப்பை இங்கே ஒட்டவும். இணையம் வந்ததும் எல்லா data-வும் தானாக ஆன்லைன் போகும்.</p>
+    <input id="stUrl" placeholder="https://script.google.com/macros/s/..../exec">
+    <div class="row" style="margin-top:8px">
+      <button class="btn" id="stUrlSave">இணைப்பை சேமி</button>
+      <button class="btn sec" id="stSyncNow">🔄 இப்போதே அனுப்பு</button>
+      <button class="btn sec" id="stPull">⬇️ ஆன்லைனில் இருந்து data எடு</button>
+    </div>
+    <p class="muted" id="stSyncInfo"></p>
+  </div>
+  <div class="card">
+    <b>💾 Backup</b>
+    <div class="row" style="margin-top:8px">
+      <button class="btn sec" id="stBackup">Backup பதிவிறக்கு</button>
+      <label class="btn sec filebtn">Backup-ல் இருந்து மீட்டெடு<input type="file" id="stRestore" accept=".json" class="hidden"></label>
+      <button class="btn bad" id="stDemoDel">மாதிரி பொருட்களை நீக்கு</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HELP ===== -->
+<section id="tab-help" class="hidden">
+  <div class="card help">
+/*HELP*/
+  </div>
+</section>
+</main>
+
+<datalist id="prodList"></datalist>
+<datalist id="custList"></datalist>
+
+<div id="mbar" class="mbar"><div><span class="muted">மொத்தம்</span><b id="mbTotal">₹0</b></div><button class="btn big" id="mbSave" type="button">✅ சேமி & அச்சிடு</button></div>
+<div id="modal" class="modal hidden"><div class="mbox"><button class="mclose" id="mClose">✕</button><div id="mBody"></div></div></div>
+<div id="lock" class="lock hidden"><div class="mbox" style="text-align:center"><h2 id="lockTitle">Dress Shop</h2><p>ரகசிய எண் போடவும்</p><input id="lockPin" type="password" inputmode="numeric" style="text-align:center;font-size:24px"><button class="btn big" id="lockGo" style="margin-top:10px;width:100%">திற</button></div></div>
+<div id="print"></div>
+<div id="toast"></div>
+
+<script>
+/*VENDOR*/
+</script>
+<script>
+/*APP*/
+</script>
+</body>
+</html>

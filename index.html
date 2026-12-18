@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dress Shop - பில்லிங்</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%237a1f4b'/%3E%3Cpath d='M196 110l60 40 60-40 70 50-30 70-30-14v176H186V216l-30 14-30-70z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#7a1f4b">
+<style>
+:root { --brand:#7a1f4b; --brand2:#a32a63; --bg:#f6f2f4; --card:#fff; --ink:#1f1a1d; --muted:#6e6469; --line:#ece4e8; --ok:#1d7a3a; --warn:#a86200; --bad:#b3261e; }
+* { box-sizing:border-box; min-width:0; }
+body { margin:0; font:16px/1.45 "Noto Sans Tamil","Nirmala UI","Latha",system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+header { background:var(--brand); color:#fff; padding:8px 14px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; position:sticky; top:0; z-index:5; }
+header h1 { font-size:20px; margin:0; flex:1; }
+header img { height:34px; border-radius:6px; background:#fff; }
+.pill { font-size:13px; padding:3px 10px; border-radius:20px; background:rgba(255,255,255,.18); white-space:nowrap; }
+.pill.on { background:#2e9d55; } .pill.off { background:#c0392b; }
+nav { display:flex; background:#fff; border-bottom:1px solid var(--line); overflow-x:auto; position:sticky; top:50px; z-index:4; }
+nav button { flex:1 0 auto; border:0; background:none; padding:12px 12px; font:inherit; font-size:15px; cursor:pointer; white-space:nowrap; border-bottom:3px solid transparent; color:var(--ink); }
+nav button.active { border-bottom-color:var(--brand); color:var(--brand); font-weight:700; }
+main { padding:12px; max-width:1280px; margin:auto; }
+.card { background:var(--card); border-radius:12px; padding:14px; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,.07); }
+.grid2 { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:12px; }
+@media (max-width:860px) { .grid2 { grid-template-columns:minmax(0,1fr); } nav { top:0; position:relative; } }
+.row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.row > * { flex:1; min-width:120px; }
+.row.nowrap { flex-wrap:nowrap; } .row.nowrap > * { min-width:0; }
+.formgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; margin-top:8px; }
+label { font-size:14px; color:var(--muted); display:block; }
+label > input, label > select, label > .row, label > button { margin-top:3px; }
+input, select { width:100%; padding:10px; border:1px solid #cfc4ca; border-radius:8px; font:inherit; font-size:16px; background:#fff; color:var(--ink); }
+input:focus, select:focus, button:focus-visible { outline:2px solid var(--brand2); outline-offset:1px; }
+.btn { padding:10px 16px; border:0; border-radius:8px; background:var(--brand); color:#fff; font:inherit; font-size:15px; cursor:pointer; min-height:44px; text-align:center; }
+.btn.sec { background:#efe6ea; color:var(--ink); } .btn.bad { background:var(--bad); }
+.btn.big { font-size:18px; font-weight:700; flex:2; }
+.btn.sm { padding:6px 10px; min-height:34px; font-size:14px; }
+.filebtn { display:inline-block; }
+.chk { display:flex; align-items:center; gap:6px; color:var(--ink); margin-top:8px; }
+.chk input { width:auto; }
+table { width:100%; border-collapse:collapse; font-size:15px; }
+th, td { padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
+th { color:var(--muted); font-weight:600; font-size:13px; }
+td.num, th.num { text-align:right; white-space:nowrap; }
+td .btn { margin:2px 0; }
+.scroll { overflow-x:auto; }
+.tot { font-size:30px; font-weight:800; color:var(--brand); }
+.change { font-size:22px; font-weight:700; color:var(--ok); }
+.muted { color:var(--muted); font-size:14px; }
+.warnline { background:#fff3dd; color:var(--warn); padding:8px 10px; border-radius:8px; margin-top:8px; font-weight:600; }
+.sumlines div { display:flex; justify-content:space-between; color:var(--muted); }
+.tag { font-size:12px; padding:2px 8px; border-radius:10px; white-space:nowrap; }
+.tag.ok { background:#e2f4e8; color:var(--ok); } .tag.wait { background:#fff1dc; color:var(--warn); } .tag.bad { background:#fde4e2; color:var(--bad); }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-bottom:12px; }
+.stat { background:#fff; border-radius:12px; padding:12px 14px; box-shadow:0 1px 3px rgba(0,0,0,.07); }
+.stat b { display:block; font-size:24px; margin-top:2px; }
+.stat.hl { background:var(--brand); color:#fff; } .stat.hl .muted { color:#f1d9e5; }
+.chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.chips button { border:1px solid var(--line); background:#faf6f8; border-radius:20px; padding:6px 12px; font:inherit; font-size:14px; cursor:pointer; color:var(--ink); }
+.chips button:hover { border-color:var(--brand2); }
+.paymodes { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin-top:10px; }
+.paymodes button { border:1px solid #d9cdd3; background:#fff; border-radius:8px; padding:8px 2px; font:inherit; font-size:14px; cursor:pointer; min-height:44px; color:var(--ink); }
+.paymodes button.active { background:var(--brand); color:#fff; border-color:var(--brand); }
+.bar { height:10px; background:var(--brand2); border-radius:5px; }
+.x { background:none; border:0; color:var(--bad); font-size:20px; cursor:pointer; padding:4px 8px; }
+.hidden { display:none !important; }
+.modal, .lock { position:fixed; inset:0; background:rgba(30,10,20,.55); display:flex; align-items:center; justify-content:center; z-index:20; padding:12px; }
+.lock { background:var(--brand); }
+.mbox { background:#fff; border-radius:14px; padding:18px; width:min(640px,100%); max-height:90vh; overflow:auto; position:relative; }
+.mclose { position:absolute; right:8px; top:8px; border:0; background:#eee; border-radius:50%; width:36px; height:36px; font-size:16px; cursor:pointer; }
+#toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:#2a2226; color:#fff; padding:12px 18px; border-radius:10px; display:none; z-index:30; max-width:90vw; }
+.help h2 { color:var(--brand); margin-top:22px; } .help li { margin:6px 0; } .help code { background:#f3ecef; padding:2px 6px; border-radius:4px; word-break:break-all; }
+#print { display:none; }
+@media print {
+  body > *:not(#print) { display:none !important; }
+  #print { display:block; color:#000; }
+  #print.r58 { width:48mm; font-size:10px; } #print.r80 { width:72mm; font-size:12px; }
+  #print.ra4 { width:100%; font-size:13px; }
+  #print table { font-size:inherit; } #print th, #print td { padding:2px 1px; border:0; color:#000; }
+  #print hr { border:0; border-top:1px dashed #000; }
+  #print .labels { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; }
+  #print .label { border:1px dashed #999; padding:2mm; text-align:center; page-break-inside:avoid; font-size:10px; }
+  #print .label svg { width:100%; height:auto; }
+  #print .rep .card, #print .rep .stat { box-shadow:none; border:1px solid #ccc; }
+}
+
+.langbtn { border:1px solid rgba(255,255,255,.6); color:#fff; cursor:pointer; font:inherit; font-size:13px; }
+body.lang-en .ta-only, body:not(.lang-en) .en-only { display:none !important; }
+@media (max-width:600px) {
+  header h1 { font-size:17px; flex-basis:100%; } .pill { font-size:12px; }
+  main { padding:8px; } .card { padding:10px; }
+  .paymodes { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .tot { font-size:26px; } table { font-size:14px; }
+}
+
+.mbar { display:none; }
+@media (max-width:860px) {
+  .mbar { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:6; background:#fff; box-shadow:0 -2px 8px rgba(0,0,0,.12); padding:8px 12px calc(8px + env(safe-area-inset-bottom)); gap:10px; align-items:center; }
+  .mbar > div { flex:1; } .mbar b { display:block; font-size:24px; color:var(--brand); }
+  .mbar.hidden { display:none !important; }
+  body { padding-bottom:80px; }
+  #quickItems { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; } #quickItems button { flex:none; }
+}
+
+</style>
+</head>
+<body>
+<header>
+  <img id="hdrLogo" class="hidden" alt="">
+  <h1 id="shopTitle">Dress Shop</h1>
+  <span id="todayPill" class="pill"></span>
+  <span id="netPill" class="pill"></span>
+  <span id="syncPill" class="pill"></span>
+  <button id="langBtn" class="pill langbtn" type="button">English</button>
+</header>
+<nav id="nav">
+  <button data-tab="bill" class="active">🧾 பில் போடு</button>
+  <button data-tab="bills">📜 பில்கள்</button>
+  <button data-tab="stock">👗 சரக்கு</button>
+  <button data-tab="customers">👤 வாடிக்கையாளர்</button>
+  <button data-tab="returns">↩️ திருப்பம்</button>
+  <button data-tab="purchase">📦 கொள்முதல்</button>
+  <button data-tab="expense">💸 செலவு</button>
+  <button data-tab="report">📊 அறிக்கை</button>
+  <button data-tab="settings">⚙️ அமைப்பு</button>
+  <button data-tab="help">❓ உதவி</button>
+</nav>
+<main>
+
+<!-- ===== BILL ===== -->
+<section id="tab-bill">
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <div class="row">
+          <input id="bItem" placeholder="பொருள் பெயர் / குறியீடு / barcode" list="prodList" autocomplete="off" style="flex:3">
+          <input id="bQty" type="number" value="1" min="1" title="எண்ணிக்கை" style="flex:0 0 76px;min-width:66px">
+          <button class="btn" id="bAdd" style="flex:0 0 auto">சேர் ➕</button>
+        </div>
+        <div id="quickItems" class="chips"></div>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>பொருள்</th><th class="num">விலை</th><th class="num">எண்ணிக்கை</th><th class="num">தொகை</th><th></th></tr></thead>
+          <tbody id="cartBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="row">
+          <input id="bPhone" placeholder="வாடிக்கையாளர் போன் எண்" inputmode="tel" list="custList" autocomplete="off">
+          <input id="bName" placeholder="வாடிக்கையாளர் பெயர்">
+        </div>
+        <div id="bCustInfo" class="muted"></div>
+        <div class="row" style="margin-top:8px">
+          <label>விற்றவர்<select id="bStaff"></select></label>
+          <label>தள்ளுபடி
+            <span class="row nowrap"><input id="bDisc" type="number" value="0" min="0"><select id="bDiscType" style="flex:0 0 70px"><option value="rs">₹</option><option value="pc">%</option></select></span>
+          </label>
+        </div>
+        <input id="bNote" placeholder="குறிப்பு (தேவைப்பட்டால்)" style="margin-top:8px">
+      </div>
+      <div class="card">
+        <div id="sumLines" class="sumlines"></div>
+        <div class="tot" id="bTotal">₹0</div>
+        <div class="paymodes" id="payModes">
+          <button data-m="cash" class="active">💵 ரொக்கம்</button>
+          <button data-m="upi">📱 UPI</button>
+          <button data-m="card">💳 கார்டு</button>
+          <button data-m="credit">📒 கடன்</button>
+          <button data-m="split">➗ பிரித்து</button>
+        </div>
+        <div id="splitBox" class="row hidden" style="margin-top:8px">
+          <label>ரொக்கம்<input id="pCash" type="number" min="0" value="0"></label>
+          <label>UPI<input id="pUpi" type="number" min="0" value="0"></label>
+          <label>கார்டு<input id="pCard" type="number" min="0" value="0"></label>
+        </div>
+        <div id="cashBox" class="row" style="margin-top:8px">
+          <label>வாடிக்கையாளர் கொடுத்தது ₹<input id="pGiven" type="number" min="0" placeholder="0"></label>
+          <div><span class="muted">திருப்பி தர வேண்டியது</span><div id="pChange" class="change">₹0</div></div>
+        </div>
+        <div id="dueLine" class="warnline hidden"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn sec" id="bClear">அழி</button>
+          <button class="btn sec" id="bQr">UPI QR</button>
+          <button class="btn big" id="bSave">✅ சேமி & அச்சிடு</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="bNoPrint"> அச்சிடாமல் சேமி மட்டும்</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BILLS ===== -->
+<section id="tab-bills" class="hidden">
+  <div class="card">
+    <div class="row">
+      <label>தேதி<input id="hDate" type="date"></label>
+      <label>தேடு<input id="hFind" placeholder="பில் எண் / பெயர் / போன்"></label>
+    </div>
+    <div class="scroll">
+    <table style="margin-top:8px">
+      <thead><tr><th>பில் எண்</th><th>நேரம்</th><th>வாடிக்கையாளர்</th><th>பணம்</th><th class="num">மொத்தம்</th><th>ஆன்லைன்</th><th></th></tr></thead>
+      <tbody id="hBody"></tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STOCK ===== -->
+<section id="tab-stock" class="hidden">
+  <div class="card">
+    <b id="sFormTitle">புதிய பொருள் சேர்</b>
+    <div class="formgrid">
+      <label>குறியீடு (காலியாக விட்டால் தானாக வரும்)<input id="sCode"></label>
+      <label>பொருள் பெயர் *<input id="sName" placeholder="உதா: காட்டன் புடவை"></label>
+      <label>வகை<input id="sCat" list="catList" placeholder="உதா: புடவை"></label>
+      <label>சைஸ் (பல சைஸ் என்றால் கமா போடவும்: S,M,L)<input id="sSize"></label>
+      <label>நிறம்<input id="sColor"></label>
+      <label>வாங்கிய விலை ₹<input id="sCost" type="number" min="0"></label>
+      <label>விற்கும் விலை ₹ *<input id="sPrice" type="number" min="0"></label>
+      <label>இருப்பு எண்ணிக்கை<input id="sStock" type="number"></label>
+      <label>குறைந்த இருப்பு எச்சரிக்கை<input id="sMin" type="number" value="3"></label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" id="sSave">சேமி</button>
+      <button class="btn sec" id="sReset">புதியது</button>
+    </div>
+    <datalist id="catList"></datalist>
+  </div>
+  <div class="stats" id="sStats"></div>
+  <div class="card">
+    <div class="row">
+      <input id="sFind" placeholder="சரக்கில் தேடு...">
+      <select id="sCatF"></select>
+      <label class="chk" style="flex:0 0 auto"><input type="checkbox" id="sLow"> குறைந்த இருப்பு மட்டும்</label>
+    </div>
+    <div class="scroll">
+    <table style="margin-top:8px">
+      <thead><tr><th>குறியீடு</th><th>பெயர்</th><th>வகை</th><th>சைஸ்</th><th>நிறம்</th><th class="num">வாங்கிய</th><th class="num">விற்பனை</th><th class="num">இருப்பு</th><th></th></tr></thead>
+      <tbody id="sBody"></tbody>
+    </table>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn sec" id="sExport">⬇️ Excel (CSV) பதிவிறக்கு</button>
+      <label class="btn sec filebtn">⬆️ Excel (CSV) பதிவேற்று<input type="file" id="sImport" accept=".csv" class="hidden"></label>
+      <button class="btn sec" id="sLabelsAll">🏷️ எல்லா லேபிள்</button>
+    </div>
+    <p class="muted">CSV வரிசை: குறியீடு, பெயர், வகை, சைஸ், நிறம், வாங்கிய விலை, விற்கும் விலை, இருப்பு</p>
+  </div>
+</section>
+
+<!-- ===== CUSTOMERS ===== -->
+<section id="tab-customers" class="hidden">
+  <div class="stats" id="cStats"></div>
+  <div class="card">
+    <div class="row">
+      <input id="cFind" placeholder="பெயர் / போன் தேடு">
+      <label class="chk" style="flex:0 0 auto"><input type="checkbox" id="cDueOnly"> கடன் உள்ளவர்கள் மட்டும்</label>
+      <button class="btn" id="cAdd" style="flex:0 0 auto">➕ புதிய வாடிக்கையாளர்</button>
+    </div>
+    <div class="scroll">
+    <table style="margin-top:8px">
+      <thead><tr><th>பெயர்</th><th>போன்</th><th class="num">பில்கள்</th><th class="num">மொத்த வாங்கியது</th><th class="num">கடன் பாக்கி</th><th>கடைசி வருகை</th><th></th></tr></thead>
+      <tbody id="cBody"></tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RETURNS ===== -->
+<section id="tab-returns" class="hidden">
+  <div class="card">
+    <b>பொருள் திரும்ப பெறுதல் / மாற்றுதல்</b>
+    <div class="row" style="margin-top:8px">
+      <input id="rBillNo" placeholder="பில் எண் (உதா: A-0012)" list="billNoList">
+      <button class="btn" id="rLoad" style="flex:0 0 auto">பில் எடு</button>
+    </div>
+    <datalist id="billNoList"></datalist>
+    <div id="rBox"></div>
+  </div>
+  <div class="card">
+    <b>திருப்பிய பட்டியல்</b>
+    <div class="scroll">
+    <table style="margin-top:8px"><thead><tr><th>எண்</th><th>தேதி</th><th>பில்</th><th>வாடிக்கையாளர்</th><th>பொருட்கள்</th><th class="num">தொகை</th><th>எப்படி</th></tr></thead><tbody id="rBody"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PURCHASE ===== -->
+<section id="tab-purchase" class="hidden">
+  <div class="grid2">
+    <div class="card">
+      <b>புதிய கொள்முதல் (சரக்கு வரவு)</b>
+      <div class="row" style="margin-top:8px">
+        <label>விநியோகஸ்தர்<select id="puSup"></select></label>
+        <label>தேதி<input id="puDate" type="date"></label>
+        <label>அவர்கள் பில் எண்<input id="puInv"></label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <input id="puItem" placeholder="பொருள் தேடு" list="prodList" style="flex:3">
+        <input id="puQty" type="number" min="1" value="1" title="எண்ணிக்கை" style="flex:0 0 70px;min-width:60px">
+        <input id="puCost" type="number" min="0" placeholder="வாங்கிய விலை" style="flex:1">
+        <button class="btn" id="puAdd" style="flex:0 0 auto">சேர்</button>
+      </div>
+      <p class="muted">புதிய பொருள் என்றால் முதலில் "சரக்கு" பக்கத்தில் இருப்பு 0 என்று சேர்க்கவும்.</p>
+      <table><thead><tr><th>பொருள்</th><th class="num">எண்ணிக்கை</th><th class="num">விலை</th><th class="num">தொகை</th><th></th></tr></thead><tbody id="puCart"></tbody></table>
+      <div class="row" style="margin-top:8px">
+        <div class="tot" id="puTotal">₹0</div>
+        <label>இப்போது கொடுத்தது ₹<input id="puPaid" type="number" min="0" value="0"></label>
+        <label>எப்படி<select id="puMode"><option value="cash">ரொக்கம்</option><option value="upi">UPI</option><option value="bank">வங்கி</option></select></label>
+      </div>
+      <button class="btn" id="puSave" style="margin-top:8px">✅ கொள்முதல் சேமி</button>
+    </div>
+    <div>
+      <div class="card">
+        <b>விநியோகஸ்தர்கள்</b>
+        <div class="row" style="margin-top:8px">
+          <input id="supName" placeholder="பெயர்"><input id="supPhone" placeholder="போன்">
+          <button class="btn" id="supAdd" style="flex:0 0 auto">சேர்</button>
+        </div>
+        <table style="margin-top:8px"><thead><tr><th>பெயர்</th><th>போன்</th><th class="num">கொடுக்க வேண்டியது</th><th></th></tr></thead><tbody id="supBody"></tbody></table>
+      </div>
+      <div class="card">
+        <b>கொள்முதல் பட்டியல்</b>
+        <div class="scroll"><table style="margin-top:8px"><thead><tr><th>தேதி</th><th>விநியோகஸ்தர்</th><th>பொருட்கள்</th><th class="num">மொத்தம்</th><th class="num">கொடுத்தது</th></tr></thead><tbody id="puBody"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPENSE ===== -->
+<section id="tab-expense" class="hidden">
+  <div class="card">
+    <b>செலவு சேர்</b>
+    <div class="row" style="margin-top:8px">
+      <label>தேதி<input id="eDate" type="date"></label>
+      <label>வகை<select id="eCat"></select></label>
+      <label>தொகை ₹<input id="eAmt" type="number" min="0"></label>
+      <label>எப்படி<select id="eMode"><option value="cash">ரொக்கம்</option><option value="upi">UPI</option><option value="bank">வங்கி</option></select></label>
+      <label>குறிப்பு<input id="eNote"></label>
+      <button class="btn" id="eSave" style="flex:0 0 auto;align-self:end">சேமி</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row"><label>மாதம்<input id="eMonth" type="month"></label><div class="tot" id="eTotal" style="text-align:right"></div></div>
+    <div class="scroll"><table style="margin-top:8px"><thead><tr><th>தேதி</th><th>வகை</th><th>குறிப்பு</th><th>எப்படி</th><th class="num">தொகை</th><th></th></tr></thead><tbody id="eBody"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ===== REPORT ===== -->
+<section id="tab-report" class="hidden">
+  <div class="card">
+    <div class="row">
+      <label>முதல்<input id="rpFrom" type="date"></label>
+      <label>வரை<input id="rpTo" type="date"></label>
+      <button class="btn" id="rpPrint" style="flex:0 0 auto;align-self:end">🖨️ அச்சிடு</button>
+    </div>
+    <div class="chips" id="rpPresets">
+      <button data-p="today">இன்று</button><button data-p="yday">நேற்று</button><button data-p="week">இந்த வாரம்</button>
+      <button data-p="month">இந்த மாதம்</button><button data-p="lmonth">கடந்த மாதம்</button><button data-p="year">இந்த வருடம்</button>
+    </div>
+  </div>
+  <div id="rpOut"></div>
+</section>
+
+<!-- ===== SETTINGS ===== -->
+<section id="tab-settings" class="hidden">
+  <div class="card">
+    <b>கடை விவரம் (பில்லில் வரும்)</b>
+    <div class="formgrid">
+      <label>கடை பெயர்<input id="stName"></label>
+      <label>முகவரி<input id="stAddr"></label>
+      <label>போன்<input id="stPhone"></label>
+      <label>GSTIN (இருந்தால்)<input id="stGstin"></label>
+      <label>UPI ID (QR-க்கு)<input id="stUpi" placeholder="உதா: shop@okaxis"></label>
+      <label>பில் கடைசி வரி<input id="stFooter"></label>
+      <label>லோகோ<input id="stLogo" type="file" accept="image/*"></label>
+      <label>லோகோ நீக்கு<button class="btn sec" id="stLogoDel" type="button">நீக்கு</button></label>
+    </div>
+  </div>
+  <div class="card">
+    <b>GST & அச்சு</b>
+    <div class="formgrid">
+      <label>GST<select id="stGstMode"><option value="none">GST இல்லை</option><option value="incl">விலையில் GST சேர்ந்துள்ளது</option><option value="excl">விலைக்கு மேல் GST சேர்</option></select></label>
+      <label>GST %<input id="stGst" type="number" min="0"></label>
+      <label>பிரிண்டர்<select id="stPrinter"><option value="58">58mm சிறிய ரசீது</option><option value="80">80mm ரசீது</option><option value="a4">A4 / A5 பெரிய பேப்பர்</option></select></label>
+      <label>இந்த கணினியின் பில் எழுத்து (2 கணினி இருந்தால் வேறு வேறு வைக்கவும்)<input id="stDevice" maxlength="3"></label>
+    </div>
+  </div>
+  <div class="card">
+    <b>ஊழியர்கள் & பாதுகாப்பு</b>
+    <div class="formgrid">
+      <label>ஊழியர் பெயர்கள் (கமா போட்டு)<input id="stStaff"></label>
+      <label>திறக்க ரகசிய எண் (PIN) – வேண்டாமென்றால் காலி<input id="stPin" type="password" inputmode="numeric" maxlength="8"></label>
+      <label>செலவு வகைகள் (கமா போட்டு)<input id="stExpCats"></label>
+    </div>
+    <button class="btn" id="stSave" style="margin-top:10px">✅ அமைப்புகளை சேமி</button>
+  </div>
+  <div class="card">
+    <b>🌐 ஆன்லைன் சேமிப்பு (Google Sheet)</b>
+    <p class="muted">"உதவி" பக்கத்தில் உள்ள படி Google Sheet இணைப்பை இங்கே ஒட்டவும். இணையம் வந்ததும் எல்லா data-வும் தானாக ஆன்லைன் போகும்.</p>
+    <input id="stUrl" placeholder="https://script.google.com/macros/s/..../exec">
+    <div class="row" style="margin-top:8px">
+      <button class="btn" id="stUrlSave">இணைப்பை சேமி</button>
+      <button class="btn sec" id="stSyncNow">🔄 இப்போதே அனுப்பு</button>
+      <button class="btn sec" id="stPull">⬇️ ஆன்லைனில் இருந்து data எடு</button>
+    </div>
+    <p class="muted" id="stSyncInfo"></p>
+  </div>
+  <div class="card">
+    <b>💾 Backup</b>
+    <div class="row" style="margin-top:8px">
+      <button class="btn sec" id="stBackup">Backup பதிவிறக்கு</button>
+      <label class="btn sec filebtn">Backup-ல் இருந்து மீட்டெடு<input type="file" id="stRestore" accept=".json" class="hidden"></label>
+      <button class="btn bad" id="stDemoDel">மாதிரி பொருட்களை நீக்கு</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HELP ===== -->
+<section id="tab-help" class="hidden">
+  <div class="card help">
+<div class="ta-only">
+<h2>தினமும் பயன்படுத்துவது எப்படி</h2>
+<ol>
+<li><b>பில் போடு</b>: பொருள் பெயர் அல்லது குறியீடு type செய்து Enter அழுத்தவும் (barcode scanner இருந்தால் scan செய்தால் போதும்). கீழே அடிக்கடி விற்கும் பொருட்கள் button-ஆக வரும்.</li>
+<li>வாடிக்கையாளர் போன் எண் போட்டால் பெயர் தானாக வரும். பழைய கடன் இருந்தால் காட்டும்.</li>
+<li>ரொக்கம் / UPI / கார்டு / கடன் / பிரித்து தேர்வு செய்து <b>சேமி & அச்சிடு</b> அழுத்தவும். UPI QR button அழுத்தினால் வாடிக்கையாளர் scan செய்து பணம் செலுத்தலாம்.</li>
+<li><b>பில்கள்</b>: பழைய பில் பார்க்க, மீண்டும் அச்சிட, WhatsApp-ல் அனுப்ப, ரத்து செய்ய.</li>
+<li><b>திருப்பம்</b>: பில் எண் போட்டு, திருப்பும் பொருளை தேர்வு செய்யவும். இருப்பு தானாக கூடும். மாற்று பொருள் என்றால் புதிய பில்லில் தள்ளுபடியாக வரும்.</li>
+<li><b>கொள்முதல்</b>: புதிய சரக்கு வந்தால் இங்கே போடவும். இருப்பு தானாக கூடும். விநியோகஸ்தருக்கு கொடுக்க வேண்டிய பாக்கியும் தெரியும்.</li>
+<li><b>செலவு</b>: வாடகை, சம்பளம், கரண்ட் பில் போன்றவை. லாபம் கணக்கில் கழியும்.</li>
+<li><b>அறிக்கை</b>: இன்று / மாதம் / வருடம் விற்பனை, லாபம், கல்லாப்பெட்டி ரொக்கம், அதிகம் விற்றவை. Excel-ஆக பதிவிறக்கலாம்.</li>
+</ol>
+<h2>முதல் முறை செய்ய வேண்டியது</h2>
+<ol>
+<li><b>அமைப்பு</b> பக்கத்தில் கடை பெயர், முகவரி, போன், UPI ID, லோகோ போட்டு சேமிக்கவும்.</li>
+<li>"மாதிரி பொருட்களை நீக்கு" அழுத்தி, <b>சரக்கு</b> பக்கத்தில் உங்கள் பொருட்களை சேர்க்கவும் (அல்லது Excel CSV பதிவேற்றவும்).</li>
+<li>பொருளுக்கு barcode லேபிள் வேண்டுமென்றால் சரக்கு பக்கத்தில் 🏷️ அழுத்தவும்.</li>
+</ol>
+<h2>🌐 ஆன்லைன் சேமிப்பு (Google Sheet) – ஒரு முறை மட்டும், 5 நிமிடம்</h2>
+<ol>
+<li>கணினியில் <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> திறக்கவும் (உங்கள் Gmail-ல் login). புதிய Sheet வரும். பெயர்: "Dress Shop Data".</li>
+<li>மேலே <b>Extensions → Apps Script</b> அழுத்தவும்.</li>
+<li>அங்கே உள்ள எல்லாவற்றையும் அழித்து, <b>apps-script.gs</b> கோப்பில் உள்ளதை copy செய்து paste செய்யவும். 💾 Save அழுத்தவும்.</li>
+<li>மேலே வலது பக்கம் <b>Deploy → New deployment</b>. ⚙️ அழுத்தி <b>Web app</b> தேர்வு செய்யவும்.</li>
+<li>Execute as: <b>Me</b>. Who has access: <b>Anyone</b>. பிறகு <b>Deploy</b>.</li>
+<li>Google அனுமதி கேட்கும்: <b>Authorize access</b> → உங்கள் Gmail → "Advanced" → "Go to ... (unsafe)" → <b>Allow</b>. (இது உங்கள் சொந்த script, பயமில்லை.)</li>
+<li>வரும் <b>Web app URL</b>-ஐ copy செய்து, இந்த app-ல் <b>அமைப்பு → ஆன்லைன் சேமிப்பு</b>-ல் paste செய்து "இணைப்பை சேமி" அழுத்தவும்.</li>
+</ol>
+<p>அவ்வளவுதான்! இனி இணையம் இருக்கும்போது ஒவ்வொரு பில்லும் Google Sheet-க்கு தானாக போகும். இணையம் இல்லாதபோது இங்கே சேமித்து, இணையம் வந்ததும் அனுப்பும். மேலே "ஆன்லைனில் சேமிப்பு ✓" என்று தெரிந்தால் எல்லாம் போய்விட்டது.</p>
+<p><b>இரண்டாவது கணினி / மொபைல்:</b> முதல் கணினியின் அமைப்பு பக்கத்தில் உள்ள முழு இணைப்பையும் (# குறிக்கு பின் உள்ளதோடு சேர்த்து) copy செய்து, இரண்டாவதில் paste செய்யவும். பில் எழுத்தை "B" என மாற்றவும். பிறகு "ஆன்லைனில் இருந்து data எடு" அழுத்தவும்.</p>
+<h2>📱 மொபைலில் App போல வைக்க</h2>
+<ol>
+<li>மொபைலில் Chrome-ல் இந்த site இணைப்பை திறக்கவும்.</li>
+<li>மேலே ⋮ மெனு → <b>Add to Home screen / Install app</b> அழுத்தவும்.</li>
+<li>Home screen-ல் Dress Shop icon வரும். App போல திறக்கும். இணையம் இல்லாமலும் வேலை செய்யும்.</li>
+<li>iPhone என்றால்: Safari-ல் திறந்து Share ⬆️ → <b>Add to Home Screen</b>.</li>
+</ol>
+<h2>💾 பாதுகாப்பு குறிப்புகள்</h2>
+<ul>
+<li>Data இந்த browser-ல் சேமிக்கப்படுகிறது. Browser "Clear data / history" செய்ய வேண்டாம்.</li>
+<li>Google Sheet இணைத்தால் எல்லாம் ஆன்லைனிலும் இருக்கும். கணினி போனாலும் "ஆன்லைனில் இருந்து data எடு" மூலம் திரும்ப பெறலாம்.</li>
+<li>வாரம் ஒரு முறை <b>அமைப்பு → Backup பதிவிறக்கு</b> செய்து வைக்கவும்.</li>
+<li>மற்றவர்கள் திறக்க கூடாது என்றால் அமைப்பில் ரகசிய எண் (PIN) போடவும்.</li>
+</ul>
+</div>
+<div class="en-only">
+<h2>Daily use</h2>
+<ol>
+<li><b>New Bill</b>: type the item name or code and press Enter (or scan with a barcode scanner). Frequently sold items appear as quick buttons.</li>
+<li>Enter the customer's phone number and the name fills in automatically, with any old balance shown.</li>
+<li>Choose Cash / UPI / Card / Credit / Split and press <b>Save & Print</b>. The UPI QR button shows a QR code the customer can scan to pay.</li>
+<li><b>Bills</b>: view old bills, reprint, send on WhatsApp, or cancel.</li>
+<li><b>Return</b>: enter the bill number and choose the items coming back. Stock goes back up. For an exchange, the value comes as a discount on the new bill.</li>
+<li><b>Purchase</b>: enter new stock from suppliers. Stock goes up and supplier balance is tracked.</li>
+<li><b>Expense</b>: rent, salary, electricity etc. Taken off the profit.</li>
+<li><b>Report</b>: sales, profit, cash in drawer and top sellers for today / month / year. Download as Excel.</li>
+</ol>
+<h2>First time setup</h2>
+<ol>
+<li>In <b>Settings</b>, enter shop name, address, phone, UPI ID and logo, then save.</li>
+<li>Press "Delete sample items" and add your own items on the <b>Stock</b> page (or upload an Excel CSV).</li>
+<li>For barcode stickers, press 🏷️ on the Stock page.</li>
+</ol>
+<h2>🌐 Online backup (Google Sheet) – once, 5 minutes</h2>
+<ol>
+<li>On a computer open <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> (signed in to your Gmail). Name it "Dress Shop Data".</li>
+<li>Click <b>Extensions → Apps Script</b>.</li>
+<li>Delete everything there, paste the contents of <b>apps-script.gs</b>, and click 💾 Save.</li>
+<li>Top right: <b>Deploy → New deployment</b>, click ⚙️ and choose <b>Web app</b>.</li>
+<li>Execute as: <b>Me</b>. Who has access: <b>Anyone</b>. Click <b>Deploy</b>.</li>
+<li>Google asks for permission: <b>Authorize access</b> → your Gmail → "Advanced" → "Go to ... (unsafe)" → <b>Allow</b>. (It is your own script.)</li>
+<li>Copy the <b>Web app URL</b>, paste it in this app under <b>Settings → Online backup</b>, and press "Save link".</li>
+</ol>
+<p>Done. Whenever internet is on, every bill goes to the Google Sheet. Offline bills are kept here and sent when the internet returns. "Saved online ✓" at the top means everything has gone.</p>
+<p><b>Second computer / phone:</b> copy the full link from the first device's Settings (including the part after #), paste it on the second, change the bill letter to "B", then press "Get data from online".</p>
+<h2>📱 Use on mobile like an app</h2>
+<ol>
+<li>Open this site's link in Chrome on the phone.</li>
+<li>Tap ⋮ menu → <b>Add to Home screen / Install app</b>.</li>
+<li>The Dress Shop icon appears on the home screen. It opens like an app and works without internet.</li>
+<li>iPhone: open in Safari, tap Share ⬆️ → <b>Add to Home Screen</b>.</li>
+</ol>
+<h2>💾 Safety tips</h2>
+<ul>
+<li>Data is stored in this browser. Do not "Clear browsing data".</li>
+<li>With Google Sheet connected, everything is also online. If the device is lost, use "Get data from online".</li>
+<li>Once a week, use <b>Settings → Download backup</b>.</li>
+<li>Set a PIN in Settings to stop others from opening the app.</li>
+</ul>
+</div>
+
+  </div>
+</section>
+</main>
+
+<datalist id="prodList"></datalist>
+<datalist id="custList"></datalist>
+
+<div id="mbar" class="mbar"><div><span class="muted">மொத்தம்</span><b id="mbTotal">₹0</b></div><button class="btn big" id="mbSave" type="button">✅ சேமி & அச்சிடு</button></div>
+<div id="modal" class="modal hidden"><div class="mbox"><button class="mclose" id="mClose">✕</button><div id="mBody"></div></div></div>
+<div id="lock" class="lock hidden"><div class="mbox" style="text-align:center"><h2 id="lockTitle">Dress Shop</h2><p>ரகசிய எண் போடவும்</p><input id="lockPin" type="password" inputmode="numeric" style="text-align:center;font-size:24px"><button class="btn big" id="lockGo" style="margin-top:10px;width:100%">திற</button></div></div>
+<div id="print"></div>
+<div id="toast"></div>
+
+<script>
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+/*! JsBarcode v3.11.6 | (c) Johan Lindell | MIT license */
+!function(t){var e={};function n(r){if(e[r])return e[r].exports;var o=e[r]={i:r,l:!1,exports:{}};return t[r].call(o.exports,o,o.exports,n),o.l=!0,o.exports}n.m=t,n.c=e,n.d=function(t,e,r){n.o(t,e)||Object.defineProperty(t,e,{enumerable:!0,get:r})},n.r=function(t){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(t,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(t,"__esModule",{value:!0})},n.t=function(t,e){if(1&e&&(t=n(t)),8&e)return t;if(4&e&&"object"==typeof t&&t&&t.__esModule)return t;var r=Object.create(null);if(n.r(r),Object.defineProperty(r,"default",{enumerable:!0,value:t}),2&e&&"string"!=typeof t)for(var o in t)n.d(r,o,function(e){return t[e]}.bind(null,o));return r},n.n=function(t){var e=t&&t.__esModule?function(){return t.default}:function(){return t};return n.d(e,"a",e),e},n.o=function(t,e){return Object.prototype.hasOwnProperty.call(t,e)},n.p="",n(n.s=7)}([function(t,e,n){"use strict";var r;function o(t,e,n){return e in t?Object.defineProperty(t,e,{value:n,enumerable:!0,configurable:!0,writable:!0}):t[e]=n,t}Object.defineProperty(e,"__esModule",{value:!0});var i=e.SET_A=0,a=e.SET_B=1,u=e.SET_C=2,s=(e.SHIFT=98,e.START_A=103),f=e.START_B=104,c=e.START_C=105;e.MODULO=103,e.STOP=106,e.FNC1=207,e.SET_BY_CODE=(o(r={},s,i),o(r,f,a),o(r,c,u),r),e.SWAP={101:i,100:a,99:u},e.A_START_CHAR=String.fromCharCode(208),e.B_START_CHAR=String.fromCharCode(209),e.C_START_CHAR=String.fromCharCode(210),e.A_CHARS="[\0-_È-Ï]",e.B_CHARS="[ -È-Ï]",e.C_CHARS="(Ï*[0-9]{2}Ï*)",e.BARS=[11011001100,11001101100,11001100110,10010011e3,10010001100,10001001100,10011001e3,10011000100,10001100100,11001001e3,11001000100,11000100100,10110011100,10011011100,10011001110,10111001100,10011101100,10011100110,11001110010,11001011100,11001001110,11011100100,11001110100,11101101110,11101001100,11100101100,11100100110,11101100100,11100110100,11100110010,11011011e3,11011000110,11000110110,10100011e3,10001011e3,10001000110,10110001e3,10001101e3,10001100010,11010001e3,11000101e3,11000100010,10110111e3,10110001110,10001101110,10111011e3,10111000110,10001110110,11101110110,11010001110,11000101110,11011101e3,11011100010,11011101110,11101011e3,11101000110,11100010110,11101101e3,11101100010,11100011010,11101111010,11001000010,11110001010,1010011e4,10100001100,1001011e4,10010000110,10000101100,10000100110,1011001e4,10110000100,1001101e4,10011000010,10000110100,10000110010,11000010010,1100101e4,11110111010,11000010100,10001111010,10100111100,10010111100,10010011110,10111100100,10011110100,10011110010,11110100100,11110010100,11110010010,11011011110,11011110110,11110110110,10101111e3,10100011110,10001011110,10111101e3,10111100010,11110101e3,11110100010,10111011110,10111101110,11101011110,11110101110,11010000100,1101001e4,11010011100,1100011101011]},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r,o=function(){function t(t,e){for(var n=0;n<e.length;n++){var r=e[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(t,r.key,r)}}return function(e,n,r){return n&&t(e.prototype,n),r&&t(e,r),e}}(),i=n(11),a=(r=i)&&r.__esModule?r:{default:r},u=n(0);var s=function(t){function e(t,n){!function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,e);var r=function(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}(this,(e.__proto__||Object.getPrototypeOf(e)).call(this,t.substring(1),n));return r.bytes=t.split("").map((function(t){return t.charCodeAt(0)})),r}return function(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}(e,t),o(e,[{key:"valid",value:function(){return/^[\x00-\x7F\xC8-\xD3]+$/.test(this.data)}},{key:"encode",value:function(){var t=this.bytes,n=t.shift()-105,r=u.SET_BY_CODE[n];if(void 0===r)throw new RangeError("The encoding does not start with a start character.");!0===this.shouldEncodeAsEan128()&&t.unshift(u.FNC1);var o=e.next(t,1,r);return{text:this.text===this.data?this.text.replace(/[^\x20-\x7E]/g,""):this.text,data:e.getBar(n)+o.result+e.getBar((o.checksum+n)%u.MODULO)+e.getBar(u.STOP)}}},{key:"shouldEncodeAsEan128",value:function(){var t=this.options.ean128||!1;return"string"==typeof t&&(t="true"===t.toLowerCase()),t}}],[{key:"getBar",value:function(t){return u.BARS[t]?u.BARS[t].toString():""}},{key:"correctIndex",value:function(t,e){if(e===u.SET_A){var n=t.shift();return n<32?n+64:n-32}return e===u.SET_B?t.shift()-32:10*(t.shift()-48)+t.shift()-48}},{key:"next",value:function(t,n,r){if(!t.length)return{result:"",checksum:0};var o=void 0,i=void 0;if(t[0]>=200){i=t.shift()-105;var a=u.SWAP[i];void 0!==a?o=e.next(t,n+1,a):(r!==u.SET_A&&r!==u.SET_B||i!==u.SHIFT||(t[0]=r===u.SET_A?t[0]>95?t[0]-96:t[0]:t[0]<32?t[0]+96:t[0]),o=e.next(t,n+1,r))}else i=e.correctIndex(t,r),o=e.next(t,n+1,r);var s=i*n;return{result:e.getBar(i)+o.result,checksum:s+o.checksum}}}]),e}(a.default);e.default=s},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r=Object.assign||function(t){for(var e=1;e<arguments.length;e++){var n=arguments[e];for(var r in n)Object.prototype.hasOwnProperty.call(n,r)&&(t[r]=n[r])}return t};e.default=function(t,e){return r({},t,e)}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=function(t){var e=["width","height","textMargin","fontSize","margin","marginTop","marginBottom","marginLeft","marginRight"];for(var n in e)e.hasOwnProperty(n)&&(n=e[n],"string"==typeof t[n]&&(t[n]=parseInt(t[n],10)));"string"==typeof t.displayValue&&(t.displayValue="false"!=t.displayValue);return t}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r={width:2,height:100,format:"auto",displayValue:!0,fontOptions:"",font:"monospace",text:void 0,textAlign:"center",textPosition:"bottom",textMargin:2,fontSize:20,background:"#ffffff",lineColor:"#000000",margin:10,marginTop:void 0,marginBottom:void 0,marginLeft:void 0,marginRight:void 0,valid:function(){}};e.default=r},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.getTotalWidthOfEncodings=e.calculateEncodingAttributes=e.getBarcodePadding=e.getEncodingHeight=e.getMaximumHeightOfEncodings=void 0;var r,o=n(2),i=(r=o)&&r.__esModule?r:{default:r};function a(t,e){return e.height+(e.displayValue&&t.text.length>0?e.fontSize+e.textMargin:0)+e.marginTop+e.marginBottom}function u(t,e,n){if(n.displayValue&&e<t){if("center"==n.textAlign)return Math.floor((t-e)/2);if("left"==n.textAlign)return 0;if("right"==n.textAlign)return Math.floor(t-e)}return 0}function s(t,e,n){var r;if(n)r=n;else{if("undefined"==typeof document)return 0;r=document.createElement("canvas").getContext("2d")}r.font=e.fontOptions+" "+e.fontSize+"px "+e.font;var o=r.measureText(t);return o?o.width:0}e.getMaximumHeightOfEncodings=function(t){for(var e=0,n=0;n<t.length;n++)t[n].height>e&&(e=t[n].height);return e},e.getEncodingHeight=a,e.getBarcodePadding=u,e.calculateEncodingAttributes=function(t,e,n){for(var r=0;r<t.length;r++){var o,f=t[r],c=(0,i.default)(e,f.options);o=c.displayValue?s(f.text,c,n):0;var l=f.data.length*c.width;f.width=Math.ceil(Math.max(o,l)),f.height=a(f,c),f.barcodePadding=u(o,l,c)}},e.getTotalWidthOfEncodings=function(t){for(var e=0,n=0;n<t.length;n++)e+=t[n].width;return e}},function(t,e,n){"use strict";function r(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function i(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=function(t){function e(t,n){r(this,e);var i=o(this,(e.__proto__||Object.getPrototypeOf(e)).call(this));return i.name="InvalidInputException",i.symbology=t,i.input=n,i.message='"'+i.input+'" is not a valid input for '+i.symbology,i}return i(e,Error),e}(),u=function(t){function e(){r(this,e);var t=o(this,(e.__proto__||Object.getPrototypeOf(e)).call(this));return t.name="InvalidElementException",t.message="Not supported type to render on",t}return i(e,Error),e}(),s=function(t){function e(){r(this,e);var t=o(this,(e.__proto__||Object.getPrototypeOf(e)).call(this));return t.name="NoElementException",t.message="No element to render on.",t}return i(e,Error),e}();e.InvalidInputException=a,e.InvalidElementException=u,e.NoElementException=s},function(t,e,n){"use strict";var r=d(n(8)),o=d(n(2)),i=d(n(16)),a=d(n(17)),u=d(n(18)),s=d(n(3)),f=d(n(24)),c=n(6),l=d(n(4));function d(t){return t&&t.__esModule?t:{default:t}}var p=function(){},h=function(t,e,n){var r=new p;if(void 0===t)throw Error("No element to render on was provided.");return r._renderProperties=(0,u.default)(t),r._encodings=[],r._options=l.default,r._errorHandler=new f.default(r),void 0!==e&&((n=n||{}).format||(n.format=b()),r.options(n)[n.format](e,n).render()),r};for(var v in h.getModule=function(t){return r.default[t]},r.default)r.default.hasOwnProperty(v)&&g(r.default,v);function g(t,e){p.prototype[e]=p.prototype[e.toUpperCase()]=p.prototype[e.toLowerCase()]=function(n,r){var i=this;return i._errorHandler.wrapBarcodeCall((function(){r.text=void 0===r.text?void 0:""+r.text;var a=(0,o.default)(i._options,r);a=(0,s.default)(a);var u=t[e],f=y(n,u,a);return i._encodings.push(f),i}))}}function y(t,e,n){var r=new e(t=""+t,n);if(!r.valid())throw new c.InvalidInputException(r.constructor.name,t);var a=r.encode();a=(0,i.default)(a);for(var u=0;u<a.length;u++)a[u].options=(0,o.default)(n,a[u].options);return a}function b(){return r.default.CODE128?"CODE128":Object.keys(r.default)[0]}function _(t,e,n){e=(0,i.default)(e);for(var r=0;r<e.length;r++)e[r].options=(0,o.default)(n,e[r].options),(0,a.default)(e[r].options);(0,a.default)(n),new(0,t.renderer)(t.element,e,n).render(),t.afterRender&&t.afterRender()}p.prototype.options=function(t){return this._options=(0,o.default)(this._options,t),this},p.prototype.blank=function(t){var e=new Array(t+1).join("0");return this._encodings.push({data:e}),this},p.prototype.init=function(){var t;if(this._renderProperties)for(var e in Array.isArray(this._renderProperties)||(this._renderProperties=[this._renderProperties]),this._renderProperties){t=this._renderProperties[e];var n=(0,o.default)(this._options,t.options);"auto"==n.format&&(n.format=b()),this._errorHandler.wrapBarcodeCall((function(){var e=y(n.value,r.default[n.format.toUpperCase()],n);_(t,e,n)}))}},p.prototype.render=function(){if(!this._renderProperties)throw new c.NoElementException;if(Array.isArray(this._renderProperties))for(var t=0;t<this._renderProperties.length;t++)_(this._renderProperties[t],this._encodings,this._options);else _(this._renderProperties,this._encodings,this._options);return this},p.prototype._defaults=l.default,"undefined"!=typeof window&&(window.JsBarcode=h),"undefined"!=typeof jQuery&&(jQuery.fn.JsBarcode=function(t,e){var n=[];return jQuery(this).each((function(){n.push(this)})),h(n,t,e)}),t.exports=h},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r=n(9);e.default={CODE128:r.CODE128,CODE128A:r.CODE128A,CODE128B:r.CODE128B,CODE128C:r.CODE128C}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.CODE128C=e.CODE128B=e.CODE128A=e.CODE128=void 0;var r=u(n(10)),o=u(n(13)),i=u(n(14)),a=u(n(15));function u(t){return t&&t.__esModule?t:{default:t}}e.CODE128=r.default,e.CODE128A=o.default,e.CODE128B=i.default,e.CODE128C=a.default},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r=i(n(1)),o=i(n(12));function i(t){return t&&t.__esModule?t:{default:t}}function a(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}var u=function(t){function e(t,n){if(function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,e),/^[\x00-\x7F\xC8-\xD3]+$/.test(t))var r=a(this,(e.__proto__||Object.getPrototypeOf(e)).call(this,(0,o.default)(t),n));else r=a(this,(e.__proto__||Object.getPrototypeOf(e)).call(this,t,n));return a(r)}return function(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}(e,t),e}(r.default);e.default=u},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});e.default=function t(e,n){!function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,t),this.data=e,this.text=n.text||e,this.options=n}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r=n(0),o=function(t){return t.match(new RegExp("^"+r.A_CHARS+"*"))[0].length},i=function(t){return t.match(new RegExp("^"+r.B_CHARS+"*"))[0].length},a=function(t){return t.match(new RegExp("^"+r.C_CHARS+"*"))[0]};function u(t,e){var n=e?r.A_CHARS:r.B_CHARS,o=t.match(new RegExp("^("+n+"+?)(([0-9]{2}){2,})([^0-9]|$)"));if(o)return o[1]+String.fromCharCode(204)+s(t.substring(o[1].length));var i=t.match(new RegExp("^"+n+"+"))[0];return i.length===t.length?t:i+String.fromCharCode(e?205:206)+u(t.substring(i.length),!e)}function s(t){var e=a(t),n=e.length;if(n===t.length)return t;t=t.substring(n);var r=o(t)>=i(t);return e+String.fromCharCode(r?206:205)+u(t,r)}e.default=function(t){var e=void 0;if(a(t).length>=2)e=r.C_START_CHAR+s(t);else{var n=o(t)>i(t);e=(n?r.A_START_CHAR:r.B_START_CHAR)+u(t,n)}return e.replace(/[\xCD\xCE]([^])[\xCD\xCE]/,(function(t,e){return String.fromCharCode(203)+e}))}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r,o=function(){function t(t,e){for(var n=0;n<e.length;n++){var r=e[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(t,r.key,r)}}return function(e,n,r){return n&&t(e.prototype,n),r&&t(e,r),e}}(),i=n(1),a=(r=i)&&r.__esModule?r:{default:r},u=n(0);var s=function(t){function e(t,n){return function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,e),function(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}(this,(e.__proto__||Object.getPrototypeOf(e)).call(this,u.A_START_CHAR+t,n))}return function(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}(e,t),o(e,[{key:"valid",value:function(){return new RegExp("^"+u.A_CHARS+"+$").test(this.data)}}]),e}(a.default);e.default=s},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r,o=function(){function t(t,e){for(var n=0;n<e.length;n++){var r=e[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(t,r.key,r)}}return function(e,n,r){return n&&t(e.prototype,n),r&&t(e,r),e}}(),i=n(1),a=(r=i)&&r.__esModule?r:{default:r},u=n(0);var s=function(t){function e(t,n){return function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,e),function(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}(this,(e.__proto__||Object.getPrototypeOf(e)).call(this,u.B_START_CHAR+t,n))}return function(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}(e,t),o(e,[{key:"valid",value:function(){return new RegExp("^"+u.B_CHARS+"+$").test(this.data)}}]),e}(a.default);e.default=s},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r,o=function(){function t(t,e){for(var n=0;n<e.length;n++){var r=e[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(t,r.key,r)}}return function(e,n,r){return n&&t(e.prototype,n),r&&t(e,r),e}}(),i=n(1),a=(r=i)&&r.__esModule?r:{default:r},u=n(0);var s=function(t){function e(t,n){return function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,e),function(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}(this,(e.__proto__||Object.getPrototypeOf(e)).call(this,u.C_START_CHAR+t,n))}return function(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}(e,t),o(e,[{key:"valid",value:function(){return new RegExp("^"+u.C_CHARS+"+$").test(this.data)}}]),e}(a.default);e.default=s},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=function(t){var e=[];return function t(n){if(Array.isArray(n))for(var r=0;r<n.length;r++)t(n[r]);else n.text=n.text||"",n.data=n.data||"",e.push(n)}(t),e}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=function(t){return t.marginTop=t.marginTop||t.margin,t.marginBottom=t.marginBottom||t.margin,t.marginRight=t.marginRight||t.margin,t.marginLeft=t.marginLeft||t.margin,t}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t},o=u(n(19)),i=u(n(20)),a=n(6);function u(t){return t&&t.__esModule?t:{default:t}}function s(t){if("string"==typeof t)return function(t){var e=document.querySelectorAll(t);if(0===e.length)return;for(var n=[],r=0;r<e.length;r++)n.push(s(e[r]));return n}(t);if(Array.isArray(t)){for(var e=[],n=0;n<t.length;n++)e.push(s(t[n]));return e}if("undefined"!=typeof HTMLCanvasElement&&t instanceof HTMLImageElement)return u=t,{element:f=document.createElement("canvas"),options:(0,o.default)(u),renderer:i.default.CanvasRenderer,afterRender:function(){u.setAttribute("src",f.toDataURL())}};if(t&&t.nodeName&&"svg"===t.nodeName.toLowerCase()||"undefined"!=typeof SVGElement&&t instanceof SVGElement)return{element:t,options:(0,o.default)(t),renderer:i.default.SVGRenderer};if("undefined"!=typeof HTMLCanvasElement&&t instanceof HTMLCanvasElement)return{element:t,options:(0,o.default)(t),renderer:i.default.CanvasRenderer};if(t&&t.getContext)return{element:t,renderer:i.default.CanvasRenderer};if(t&&"object"===(void 0===t?"undefined":r(t))&&!t.nodeName)return{element:t,renderer:i.default.ObjectRenderer};throw new a.InvalidElementException;var u,f}e.default=s},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r=i(n(3)),o=i(n(4));function i(t){return t&&t.__esModule?t:{default:t}}e.default=function(t){var e={};for(var n in o.default)o.default.hasOwnProperty(n)&&(t.hasAttribute("jsbarcode-"+n.toLowerCase())&&(e[n]=t.getAttribute("jsbarcode-"+n.toLowerCase())),t.hasAttribute("data-"+n.toLowerCase())&&(e[n]=t.getAttribute("data-"+n.toLowerCase())));return e.value=t.getAttribute("jsbarcode-value")||t.getAttribute("data-value"),e=(0,r.default)(e)}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r=a(n(21)),o=a(n(22)),i=a(n(23));function a(t){return t&&t.__esModule?t:{default:t}}e.default={CanvasRenderer:r.default,SVGRenderer:o.default,ObjectRenderer:i.default}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r,o=function(){function t(t,e){for(var n=0;n<e.length;n++){var r=e[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(t,r.key,r)}}return function(e,n,r){return n&&t(e.prototype,n),r&&t(e,r),e}}(),i=n(2),a=(r=i)&&r.__esModule?r:{default:r},u=n(5);var s=function(){function t(e,n,r){!function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,t),this.canvas=e,this.encodings=n,this.options=r}return o(t,[{key:"render",value:function(){if(!this.canvas.getContext)throw new Error("The browser does not support canvas.");this.prepareCanvas();for(var t=0;t<this.encodings.length;t++){var e=(0,a.default)(this.options,this.encodings[t].options);this.drawCanvasBarcode(e,this.encodings[t]),this.drawCanvasText(e,this.encodings[t]),this.moveCanvasDrawing(this.encodings[t])}this.restoreCanvas()}},{key:"prepareCanvas",value:function(){var t=this.canvas.getContext("2d");t.save(),(0,u.calculateEncodingAttributes)(this.encodings,this.options,t);var e=(0,u.getTotalWidthOfEncodings)(this.encodings),n=(0,u.getMaximumHeightOfEncodings)(this.encodings);this.canvas.width=e+this.options.marginLeft+this.options.marginRight,this.canvas.height=n,t.clearRect(0,0,this.canvas.width,this.canvas.height),this.options.background&&(t.fillStyle=this.options.background,t.fillRect(0,0,this.canvas.width,this.canvas.height)),t.translate(this.options.marginLeft,0)}},{key:"drawCanvasBarcode",value:function(t,e){var n,r=this.canvas.getContext("2d"),o=e.data;n="top"==t.textPosition?t.marginTop+t.fontSize+t.textMargin:t.marginTop,r.fillStyle=t.lineColor;for(var i=0;i<o.length;i++){var a=i*t.width+e.barcodePadding;"1"===o[i]?r.fillRect(a,n,t.width,t.height):o[i]&&r.fillRect(a,n,t.width,t.height*o[i])}}},{key:"drawCanvasText",value:function(t,e){var n,r,o=this.canvas.getContext("2d"),i=t.fontOptions+" "+t.fontSize+"px "+t.font;t.displayValue&&(r="top"==t.textPosition?t.marginTop+t.fontSize-t.textMargin:t.height+t.textMargin+t.marginTop+t.fontSize,o.font=i,"left"==t.textAlign||e.barcodePadding>0?(n=0,o.textAlign="left"):"right"==t.textAlign?(n=e.width-1,o.textAlign="right"):(n=e.width/2,o.textAlign="center"),o.fillText(e.text,n,r))}},{key:"moveCanvasDrawing",value:function(t){this.canvas.getContext("2d").translate(t.width,0)}},{key:"restoreCanvas",value:function(){this.canvas.getContext("2d").restore()}}]),t}();e.default=s},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r,o=function(){function t(t,e){for(var n=0;n<e.length;n++){var r=e[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(t,r.key,r)}}return function(e,n,r){return n&&t(e.prototype,n),r&&t(e,r),e}}(),i=n(2),a=(r=i)&&r.__esModule?r:{default:r},u=n(5);var s="http://www.w3.org/2000/svg",f=function(){function t(e,n,r){!function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,t),this.svg=e,this.encodings=n,this.options=r,this.document=r.xmlDocument||document}return o(t,[{key:"render",value:function(){var t=this.options.marginLeft;this.prepareSVG();for(var e=0;e<this.encodings.length;e++){var n=this.encodings[e],r=(0,a.default)(this.options,n.options),o=this.createGroup(t,r.marginTop,this.svg);this.setGroupOptions(o,r),this.drawSvgBarcode(o,r,n),this.drawSVGText(o,r,n),t+=n.width}}},{key:"prepareSVG",value:function(){for(;this.svg.firstChild;)this.svg.removeChild(this.svg.firstChild);(0,u.calculateEncodingAttributes)(this.encodings,this.options);var t=(0,u.getTotalWidthOfEncodings)(this.encodings),e=(0,u.getMaximumHeightOfEncodings)(this.encodings),n=t+this.options.marginLeft+this.options.marginRight;this.setSvgAttributes(n,e),this.options.background&&this.drawRect(0,0,n,e,this.svg).setAttribute("style","fill:"+this.options.background+";")}},{key:"drawSvgBarcode",value:function(t,e,n){var r,o=n.data;r="top"==e.textPosition?e.fontSize+e.textMargin:0;for(var i=0,a=0,u=0;u<o.length;u++)a=u*e.width+n.barcodePadding,"1"===o[u]?i++:i>0&&(this.drawRect(a-e.width*i,r,e.width*i,e.height,t),i=0);i>0&&this.drawRect(a-e.width*(i-1),r,e.width*i,e.height,t)}},{key:"drawSVGText",value:function(t,e,n){var r,o,i=this.document.createElementNS(s,"text");e.displayValue&&(i.setAttribute("style","font:"+e.fontOptions+" "+e.fontSize+"px "+e.font),o="top"==e.textPosition?e.fontSize-e.textMargin:e.height+e.textMargin+e.fontSize,"left"==e.textAlign||n.barcodePadding>0?(r=0,i.setAttribute("text-anchor","start")):"right"==e.textAlign?(r=n.width-1,i.setAttribute("text-anchor","end")):(r=n.width/2,i.setAttribute("text-anchor","middle")),i.setAttribute("x",r),i.setAttribute("y",o),i.appendChild(this.document.createTextNode(n.text)),t.appendChild(i))}},{key:"setSvgAttributes",value:function(t,e){var n=this.svg;n.setAttribute("width",t+"px"),n.setAttribute("height",e+"px"),n.setAttribute("x","0px"),n.setAttribute("y","0px"),n.setAttribute("viewBox","0 0 "+t+" "+e),n.setAttribute("xmlns",s),n.setAttribute("version","1.1"),n.setAttribute("style","transform: translate(0,0)")}},{key:"createGroup",value:function(t,e,n){var r=this.document.createElementNS(s,"g");return r.setAttribute("transform","translate("+t+", "+e+")"),n.appendChild(r),r}},{key:"setGroupOptions",value:function(t,e){t.setAttribute("style","fill:"+e.lineColor+";")}},{key:"drawRect",value:function(t,e,n,r,o){var i=this.document.createElementNS(s,"rect");return i.setAttribute("x",t),i.setAttribute("y",e),i.setAttribute("width",n),i.setAttribute("height",r),o.appendChild(i),i}}]),t}();e.default=f},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(t,e){for(var n=0;n<e.length;n++){var r=e[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(t,r.key,r)}}return function(e,n,r){return n&&t(e.prototype,n),r&&t(e,r),e}}();var o=function(){function t(e,n,r){!function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,t),this.object=e,this.encodings=n,this.options=r}return r(t,[{key:"render",value:function(){this.object.encodings=this.encodings}}]),t}();e.default=o},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(t,e){for(var n=0;n<e.length;n++){var r=e[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(t,r.key,r)}}return function(e,n,r){return n&&t(e.prototype,n),r&&t(e,r),e}}();var o=function(){function t(e){!function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,t),this.api=e}return r(t,[{key:"handleCatch",value:function(t){if("InvalidInputException"!==t.name)throw t;if(this.api._options.valid===this.api._defaults.valid)throw t.message;this.api._options.valid(!1),this.api.render=function(){}}},{key:"wrapBarcodeCall",value:function(t){try{var e=t.apply(void 0,arguments);return this.api._options.valid(!0),e}catch(t){return this.handleCatch(t),this.api}}}]),t}();e.default=o}]);
+</script>
+<script>
+'use strict';
+/* Tamil is the source language of the page. When English is chosen, every run of Tamil text
+   on screen (text, placeholders, titles) is swapped for its English phrase from this list.
+   Text inside .ta-only / .en-only blocks is written separately for each language. */
+const EN = {
+'திருப்பிய தொகை தள்ளுபடியாக போடப்பட்டுள்ளது': 'the returned amount is put as discount',
+'பில்லில் போன் எண் போட்டால் தானாக சேரும்': 'They are added automatically when you enter a phone number on a bill',
+'இந்த குறியீடு வேறு பொருளுக்கு உள்ளது': 'This code belongs to another item',
+'கணினி இருந்தால் வேறு வேறு வைக்கவும்': 'devices, give each a different letter',
+'கடன் பில்லுக்கு வாடிக்கையாளர் பெயர்': 'For a credit bill, customer name',
+'பொருட்கள் இருப்பில் திரும்ப சேரும்': 'Items will go back into stock',
+'கொடுத்த தொகை மொத்தத்தை விட அதிகம்': 'Amount paid is more than the total',
+'எல்லாம் ஆன்லைனில் சேமிக்கப்பட்டது': 'Everything saved online',
+'எல்லாம் ஏற்கனவே ஆன்லைனில் உள்ளது': 'Everything is already online',
+'இந்த பில்லுக்கு திருப்பம் உள்ளது': 'This bill has a return',
+'இணையம் வந்ததும் தானாக அனுப்பும்': 'It will send automatically when internet is back',
+'இந்த பில் ரத்து செய்யப்பட்டது': 'This bill was cancelled',
+'ஒவ்வொன்றுக்கும் எத்தனை லேபிள்': 'How many labels for each',
+'புதிய பொருள் என்றால் முதலில்': 'For a new item, first add it in',
+'ஆன்லைனில் இருந்து எடுக்கிறது': 'Fetching from online',
+'இந்த போன் எண் ஏற்கனவே உள்ளது': 'This phone number already exists',
+'பொருள் இன்னும் சேர்க்கவில்லை': 'No items added yet',
+'காலியாக விட்டால் தானாக வரும்': 'leave empty for automatic',
+'பல சைஸ் என்றால் கமா போடவும்': 'for many sizes use commas',
+'இந்த கணினியின் பில் எழுத்து': 'Bill letter for this device',
+'பணம் எப்படி திருப்பி தருவது': 'How to refund',
+'அமைப்புகள் சேமிக்கப்பட்டது': 'Settings saved',
+'குறைந்த இருப்பு எச்சரிக்கை': 'Low stock alert at',
+'வும் தானாக ஆன்லைன் போகும்': 'will go online automatically',
+'திருப்ப எண்ணிக்கை போடவும்': 'Enter return quantity',
+'கல்லாப்பெட்டியில் ரொக்கம்': 'Cash in drawer',
+'கொள்முதல் சேமிக்கப்பட்டது': 'Purchase saved',
+'திருப்பம் சேமிக்கப்பட்டது': 'Return saved',
+'மாதிரி பொருட்களை நீக்கவா': 'sample items, delete?',
+'எல்லாம் இருப்பில் உள்ளது': 'Everything in stock',
+'புதிய பொருள் சேர்க்கவும்': 'Add the new items',
+'பில் ரத்து செய்யப்பட்டது': 'Bill cancelled',
+'பதிவுகள் எடுக்கப்பட்டது': 'records fetched',
+'மாதிரி பொருட்களை நீக்கு': 'Delete sample items',
+'குறைந்த இருப்பு மட்டும்': 'Low stock only',
+'இணைப்பு சேமிக்கப்பட்டது': 'Link saved',
+'கொடுத்தது மொத்தத்தை விட': 'Paid is more than total by',
+'வாடிக்கையாளர் கொடுத்தது': 'Customer gave',
+'கடன் உள்ளவர்கள் மட்டும்': 'Only with credit due',
+'அச்சிடாமல் சேமி மட்டும்': 'Save only, do not print',
+'பொருள் திரும்ப பெறுதல்': 'Item return',
+'பக்கத்தில் சேர்க்கவும்': 'page',
+'அதிகம் விற்ற பொருட்கள்': 'Top selling items',
+'புதியது மட்டும் மாறும்': 'only newer changes',
+'இணைப்பை இங்கே ஒட்டவும்': 'link here',
+'வாடிக்கையாளர் போன் எண்': 'Customer phone number',
+'அடுத்த முறைக்கு வைப்பு': 'keep for next time',
+'பில்லில் பொருள் இல்லை': 'No items in the bill',
+'விற்கும் விலை அவசியம்': 'sale price are required',
+'இணையம் வந்ததும் எல்லா': 'When internet is back, all',
+'இந்த கணினியில் சேரும்': 'will be added to this device',
+'செலவு சேமிக்கப்பட்டது': 'Expense saved',
+'பதிவுகள் காத்திருக்கு': 'records waiting',
+'ல் உங்கள் கடன் பாக்கி': ': your pending balance is',
+'இருப்பு மாற்றப்பட்டது': 'Stock updated',
+'திருப்பி தர வேண்டியது': 'Change to return',
+'பொருள் கிடைக்கவில்லை': 'Item not found',
+'நாள் வாரியான விற்பனை': 'Sales by day',
+'இந்த பில்லை அழிக்கவா': 'Clear this bill?',
+'ஆன்லைன் இணைக்கவில்லை': 'Online not connected',
+'லோகோ சேமிக்கப்பட்டது': 'Logo saved',
+'ரத்து செய்ய முடியாது': 'Cannot cancel',
+'வாடிக்கையாளர் இல்லை': 'No customers',
+'கடைசியாக அனுப்பியது': 'Last sent',
+'புதிய வாடிக்கையாளர்': 'New customer',
+'மாதிரி பொருள் இல்லை': 'No sample items',
+'பொருள் வாங்கிய விலை': 'Cost of goods',
+'மீட்டெடுக்கப்பட்டது': 'Restored',
+'அனுப்ப காத்திருக்கு': 'waiting to send',
+'ரத்து செய்யப்பட்டது': 'cancelled',
+'சேமிக்க முடியவில்லை': 'cannot save',
+'வாடிக்கையாளர் பெயர்': 'Customer name',
+'பழைய கடன் இருந்தால்': 'Old balance, if any',
+'பக்கத்தில் உள்ள படி': 'page steps',
+'ல் இருந்து மீட்டெடு': 'Restore from',
+'வேண்டாமென்றால் காலி': 'leave empty for none',
+'அனுப்ப முடியவில்லை': 'Could not send',
+'இணைப்பு போல் இல்லை': 'link does not look right',
+'புதிய பில் போடவும்': 'make a new bill',
+'கணக்கு சரிபார்ப்பு': 'stock count',
+'கொள்முதல் பட்டியல்': 'Purchase list',
+'பில் கிடைக்கவில்லை': 'Bill not found',
+'பொருள் சேர்க்கவும்': 'Add items',
+'பக்கத்தில் இருப்பு': 'page with stock',
+'திருப்பிய பட்டியல்': 'Returns list',
+'எடுக்க முடியவில்லை': 'Could not fetch',
+'ஆன்லைனில் சேமிப்பு': 'Saved online',
+'புதிய பொருள் சேர்': 'Add new item',
+'ஆன்லைனில் இருந்து': 'from online',
+'இப்போது கொடுத்தது': 'Paid now',
+'ல் உள்ளதாக மாறும்': 'will be replaced by the backup',
+'என்று சேர்க்கவும்': 'first',
+'செலுத்த வேண்டியது': 'Amount payable',
+'இருப்பு எண்ணிக்கை': 'Stock quantity',
+'ரகசிய எண் போடவும்': 'Enter PIN',
+'கொடுக்க வேண்டியது': 'To pay',
+'மொத்த கடன் பாக்கி': 'Total credit due',
+'ஆன்லைன் சேமிப்பு': 'Online backup',
+'திறக்க ரகசிய எண்': 'PIN to open',
+'அவர்கள் பில் எண்': 'Their bill no',
+'மேலே சேர்க்கவும்': 'Add above',
+'வாடிக்கையாளர்கள்': 'Customers',
+'ஊழியர் பெயர்கள்': 'Staff names',
+'அமைப்புகளை சேமி': 'Save settings',
+'கடனில் கழித்தது': 'Adjusted in balance',
+'மொத்த பொருட்கள்': 'Total items',
+'விநியோகஸ்தர்கள்': 'Suppliers',
+'சேமிக்கப்பட்டது': 'saved',
+'மொத்த வாங்கியது': 'Total bought',
+'இருப்பு கூடியது': 'Stock increased',
+'இருப்பு மதிப்பு': 'Stock value',
+'விற்பனை மதிப்பு': 'Sale value',
+'இணைப்பை போடவும்': 'link',
+'இப்போதே அனுப்பு': 'Send now',
+'விற்ற பொருட்கள்': 'Sold items',
+'சேர்க்கப்பட்டது': 'Added',
+'புதிய கொள்முதல்': 'New purchase',
+'குறைந்த இருப்பு': 'Low stock',
+'இணைக்கப்பட்டது': 'Connected',
+'குழந்தை பிராக்': 'Kids Frock',
+'இருப்பு மாற்று': 'Adjust stock',
+'சரிபார்க்கவும்': 'Please check',
+'திருப்பம் சேமி': 'Save return',
+'ஏற்கனவே உள்ளது': 'already exists',
+'பில் கடைசி வரி': 'Bill footer line',
+'ஆன்லைனில் உள்ள': 'Online',
+'கொள்முதல் சேமி': 'Save purchase',
+'கடன் கொடுத்தது': 'Credit given',
+'சைஸ் சரியில்லை': 'size not right',
+'ஊழியர் வாரியாக': 'By staff',
+'பில்லில் வரும்': 'shown on bill',
+'பெயர் போடவும்': 'Enter name',
+'மாற்றப்பட்டது': 'updated',
+'ரத்து செய்யவா': 'cancel?',
+'மொத்த இருப்பு': 'Total stock',
+'எல்லா வகையும்': 'All categories',
+'ரொக்கமாக கொடு': 'Give cash',
+'காட்டன் புடவை': 'Cotton Saree',
+'வாடிக்கையாளர்': 'Customer',
+'சேர்ந்துள்ளது': 'included',
+'பொருள் மாற்று': 'Edit item',
+'மாற்று பொருள்': 'Exchange item',
+'தேவைப்பட்டால்': 'optional',
+'சரக்கில் தேடு': 'Search stock',
+'ல் திறக்கவும்': 'Please open in',
+'விற்கும் விலை': 'Sale price',
+'சுடிதார் செட்': 'Churidar Set',
+'மீண்டும் வருக': 'Visit again',
+'பெயர் அவசியம்': 'Name is required',
+'விலைக்கு மேல்': 'Add on top of price',
+'இணையம் உள்ளது': 'Online',
+'பெரிய பேப்பர்': 'full page',
+'சரி செய்யவும்': 'Please correct',
+'நீக்கப்பட்டது': 'Deleted',
+'தள்ளுபடி பின்': 'after discount',
+'இணைப்பை சேமி': 'Save link',
+'எல்லா லேபிள்': 'All labels',
+'விநியோகஸ்தர்': 'Supplier',
+'தொகை போடவும்': 'Enter amount',
+'லேபிள் அச்சு': 'label print',
+'இணையம் இல்லை': 'Offline',
+'ஆண்கள் சட்டை': 'Men Shirt',
+'இப்போது உள்ள': 'Current',
+'அனுப்புகிறது': 'Sending',
+'இருப்பு அளவு': 'Same as stock',
+'பொருள் இல்லை': 'No items',
+'போக்குவரத்து': 'Transport',
+'காத்திருக்கு': 'Waiting',
+'ரவுண்ட் ஆஃப்': 'Round off',
+'வாங்கிய விலை': 'Cost price',
+'செலவு வகைகள்': 'Expense categories',
+'பொருள் பெயர்': 'Item name',
+'போன் அவசியம்': 'phone required',
+'கடந்த மாதம்': 'Last month',
+'பட்டு புடவை': 'Silk Saree',
+'ரொக்க செலவு': 'cash out',
+'சரக்கு வரவு': 'stock in',
+'சிறிய ரசீது': 'small receipt',
+'லோகோ நீக்கு': 'Remove logo',
+'மொத்த லாபம்': 'Gross profit',
+'வகை வாரியாக': 'By category',
+'கடைசி வருகை': 'Last visit',
+'பார்க்கவும்': 'see',
+'பொருள் தேடு': 'Search item',
+'இந்த வருடம்': 'This year',
+'செலுத்தியது': 'Paid',
+'கடன் பாக்கி': 'Credit due',
+'சராசரி பில்': 'Average bill',
+'குழந்தைகள்': 'Kids',
+'பாதுகாப்பு': 'Security',
+'நிகர லாபம்': 'Net profit',
+'கமா போட்டு': 'comma separated',
+'கடனில் கழி': 'Adjust in balance',
+'நினைவூட்டு': 'Remind',
+'செலவு சேர்': 'Add expense',
+'கடன் வசூல்': 'Credit collected',
+'பராமரிப்பு': 'Maintenance',
+'இந்த மாதம்': 'This month',
+'இந்த வாரம்': 'This week',
+'அழுத்தவும்': 'click',
+'பில் இல்லை': 'No bills',
+'ரொக்க வரவு': 'Cash in',
+'பக்கத்தில்': 'page',
+'கடை விவரம்': 'Shop details',
+'பில் ரத்து': 'Cancel bill',
+'உரிமையாளர்': 'Owner',
+'பதிவிறக்கு': 'Download',
+'பணம் வரவு': 'Receive payment',
+'வாங்கியது': 'Bought',
+'பொருட்கள்': 'Items',
+'பூ டிசைன்': 'Floral',
+'மேலே தேடி': 'Search above and',
+'பதிவேற்று': 'Upload',
+'கொடுத்தது': 'Gave',
+'கொள்முதல்': 'Purchase',
+'பிரிண்டர்': 'Printer',
+'இருந்தால்': 'if any',
+'கடை பெயர்': 'Shop name',
+'செய்யவும்': 'do',
+'மாற்றுதல்': 'Exchange',
+'செலவு வகை': 'Expense category',
+'முழுவதும்': 'all',
+'மின்சாரம்': 'Electricity',
+'திருப்பம்': 'Return',
+'தவறான எண்': 'Wrong PIN',
+'பணம் கொடு': 'Pay',
+'போன் தேடு': 'Search phone',
+'ஊழியர்கள்': 'Staff',
+'எண்ணிக்கை': 'Qty',
+'பில் போடு': 'New Bill',
+'பழைய கடன்': 'Old balance',
+'குறிப்பு': 'Note',
+'பிரித்து': 'Split',
+'பில் எடு': 'Load bill',
+'சாப்பாடு': 'Food',
+'பில்லிங்': 'Billing',
+'பில் எண்': 'Bill no',
+'சுடிதார்': 'Churidar',
+'விலையில்': 'Included in',
+'தள்ளுபடி': 'Discount',
+'விற்றவர்': 'Sold by',
+'முன்பணம்': 'Advance',
+'குறியீடு': 'Code',
+'செலவுகள்': 'Expenses',
+'அச்சிடு': 'Print',
+'மொத்தம்': 'Total',
+'நீக்கவா': 'delete?',
+'போடவும்': 'enter',
+'ரொக்கம்': 'Cash',
+'திருப்ப': 'Return',
+'முதலில்': 'First',
+'இப்போது': 'Now',
+'வாங்கிய': 'Cost',
+'அமைப்பு': 'Settings',
+'மட்டுமே': 'only',
+'ல் கொடு': 'Give by',
+'ஆன்லைன்': 'Online',
+'கவனிக்க': 'Note',
+'வணக்கம்': 'Hello',
+'அறிக்கை': 'Report',
+'இருப்பு': 'Stock',
+'விற்பனை': 'Sales',
+'ஏற்கனவே': 'already',
+'புதியது': 'New',
+'சம்பளம்': 'Salary',
+'பில்கள்': 'Bills',
+'சிவப்பு': 'Red',
+'குறைக்க': 'reduce',
+'நேற்று': 'Yesterday',
+'பாக்கி': 'Balance',
+'முகவரி': 'Address',
+'மஞ்சள்': 'Yellow',
+'தொடரவா': 'Continue?',
+'நைட்டி': 'Nighty',
+'வேட்டி': 'Veshti',
+'நீக்கு': 'Delete',
+'பொருள்': 'Item',
+'வெள்ளை': 'White',
+'கோப்பு': 'file',
+'அதிகம்': 'more',
+'மற்றவை': 'Others',
+'காரணம்': 'Reason',
+'ஆண்கள்': 'Men',
+'தேர்வு': 'Select',
+'கார்டு': 'Card',
+'மாற்று': 'Edit',
+'சரக்கு': 'Stock',
+'எப்படி': 'How',
+'விவரம்': 'Details',
+'அல்லது': 'or',
+'கூட்ட': 'add',
+'வாடகை': 'Rent',
+'நிறம்': 'Colour',
+'நீலம்': 'Blue',
+'அச்சு': 'Print',
+'பெயர்': 'Name',
+'புடவை': 'Saree',
+'நன்றி': 'Thank you',
+'ரசீது': 'receipt',
+'நேரம்': 'Time',
+'இல்லை': 'None',
+'வரிசை': 'columns',
+'மாதம்': 'Month',
+'இன்று': 'Today',
+'செலவு': 'Expense',
+'ரத்து': 'Cancelled',
+'பச்சை': 'Green',
+'சேதம்': 'damage',
+'முதல்': 'From',
+'தவறான': 'Wrong',
+'வங்கி': 'Bank',
+'பிழை': 'Error',
+'லோகோ': 'Logo',
+'தேடு': 'Search',
+'பேர்': 'people',
+'கடன்': 'Credit',
+'பணம்': 'Payment',
+'விலை': 'Price',
+'தேதி': 'Date',
+'முறை': 'times',
+'மீதி': 'change',
+'நிலை': 'Status',
+'இந்த': 'this',
+'க்கு': 'for',
+'சைஸ்': 'Size',
+'உதவி': 'Help',
+'சேமி': 'Save',
+'சேர்': 'Add',
+'போன்': 'Phone',
+'பில்': 'Bill',
+'தொகை': 'Amount',
+'பார்': 'View',
+'உதா': 'e.g.',
+'வகை': 'Category',
+'எடு': 'Get',
+'இது': 'This',
+'எண்': 'No',
+'வரை': 'To',
+'திற': 'Open',
+'அழி': 'Clear',
+'டீ': 'Tea',
+'ல்': ''
+};
+// Whole-sentence overrides that read better than word-by-word (checked before splitting into runs).
+const EN_FULL = {
+  'GST இல்லை': 'No GST',
+  'விலையில் GST சேர்ந்துள்ளது': 'Price includes GST',
+  'விலைக்கு மேல் GST சேர்': 'Add GST on top of price',
+  'பொருள் பெயர் / குறியீடு / barcode': 'Item name / code / barcode',
+  'பில் எண் / பெயர் / போன்': 'Bill no / name / phone',
+  'நன்றி! மீண்டும் வருக 🙏': 'Thank you! Visit again 🙏',
+  '⬇️ ஆன்லைனில் இருந்து data எடு': '⬇️ Get data from online',
+  'Backup பதிவிறக்கு': 'Download backup',
+  'Backup-ல் இருந்து மீட்டெடு': 'Restore from backup',
+  'இப்போது உள்ள data முழுவதும் backup-ல் உள்ளதாக மாறும். தொடரவா?': 'All current data will be replaced by the backup. Continue?',
+  'ஆன்லைனில் உள்ள data இந்த கணினியில் சேரும் (புதியது மட்டும் மாறும்). தொடரவா?': 'Online data will be added to this device (only newer changes). Continue?',
+  'அனுமதி': 'Permission',
+  'இந்த browser-ல் data சேமிக்க முடியவில்லை. Google Chrome-ல் திறக்கவும்.': 'This browser cannot save data. Please open in Google Chrome.'
+};
+const TA_RUN = /[\u0B80-\u0BFF][\u0B80-\u0BFF\u200c\u200d ]*[\u0B80-\u0BFF]|[\u0B80-\u0BFF]/g;
+const HAS_TA = /[\u0B80-\u0BFF]/;
+let LANG = 'ta';
+try { LANG = localStorage.getItem('ds_lang') || 'ta'; } catch {}
+function tr(s) {
+  if (LANG !== 'en' || !s || !HAS_TA.test(s)) return s;
+  const t = s.trim();
+  if (EN_FULL[t]) return s.replace(t, EN_FULL[t]);
+  return s.replace(TA_RUN, m => (m in EN ? EN[m] : m)).replace(/ {2,}/g, ' ');
+}
+const ORIG = new WeakMap();   // node -> original Tamil text
+const ATTRS = ['placeholder', 'title'];
+function trNode(n) {
+  if (n.nodeType === 3) {
+    const p = n.parentElement;
+    if (!p || p.closest('.ta-only,.en-only,script,style')) return;
+    let o = ORIG.get(n);
+    if (o === undefined || (n.nodeValue !== tr(o) && n.nodeValue !== o)) { o = n.nodeValue; ORIG.set(n, o); }
+    const v = LANG === 'en' ? tr(o) : o;
+    if (n.nodeValue !== v) n.nodeValue = v;
+  } else if (n.nodeType === 1) {
+    if (n.matches('.ta-only,.en-only,script,style')) return;
+    for (const a of ATTRS) {
+      if (!n.hasAttribute(a)) continue;
+      const key = 'data-ta-' + a;
+      let o = n.getAttribute(key);
+      const cur = n.getAttribute(a);
+      if (o === null || (cur !== tr(o) && cur !== o)) { o = cur; n.setAttribute(key, o); }
+      const v = LANG === 'en' ? tr(o) : o;
+      if (cur !== v) n.setAttribute(a, v);
+    }
+    for (const c of n.childNodes) trNode(c);
+  }
+}
+let trBusy = false;
+function translatePage() {
+  if (trBusy) return; trBusy = true;
+  try { trNode(document.body); document.documentElement.lang = LANG; document.body.classList.toggle('lang-en', LANG === 'en'); }
+  finally { trBusy = false; }
+}
+new MutationObserver(muts => {
+  if (trBusy) return; trBusy = true;
+  try { for (const m of muts) { if (m.type === 'characterData') trNode(m.target); else m.addedNodes.forEach(trNode); } }
+  finally { trBusy = false; }
+}).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+function setLang(l) {
+  LANG = l; try { localStorage.setItem('ds_lang', l); } catch {}
+  translatePage(); const b = document.getElementById('langBtn'); if (b) b.textContent = l === 'en' ? 'தமிழ்' : 'English';
+}
+// confirm() messages pass through tr() too
+const _confirm = window.confirm.bind(window);
+window.confirm = msg => _confirm(tr(msg));
+
+'use strict';
+/* Dress Shop billing – works fully offline; data is kept in this browser (IndexedDB)
+   and copied to a Google Sheet whenever internet is available. */
+
+// ---------------- helpers ----------------
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const r2 = n => Math.round((Number(n) || 0) * 100) / 100;
+const rs = n => '₹' + r2(n).toLocaleString('en-IN');
+const num = v => Number(v) || 0;
+const pad = (n, l = 2) => String(n).padStart(l, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = () => ymd(new Date());
+const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const fmtDate = s => s ? s.split('-').reverse().join('/') : '';
+function toast(msg, ms = 2600) { const t = $('toast'); t.textContent = tr(msg); t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', ms); }
+const MODE = { cash: 'ரொக்கம்', upi: 'UPI', card: 'கார்டு', credit: 'கடன்', split: 'பிரித்து', bank: 'வங்கி' };
+
+// ---------------- storage ----------------
+const TYPES = ['products', 'bills', 'customers', 'payments', 'purchases', 'suppliers', 'expenses', 'returns'];
+const D = Object.fromEntries(TYPES.map(t => [t, []]));
+let outbox = new Map();          // key "type|id" -> {id, type, data, ts}
+let S = {};                      // settings
+let meta = {};                   // counters etc.
+let idb = null;
+
+function openDB() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('dressshop', 1);
+    r.onupgradeneeded = () => { const d = r.result; [...TYPES, 'outbox', 'meta'].forEach(s => { if (!d.objectStoreNames.contains(s)) d.createObjectStore(s, { keyPath: 'id' }); }); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+function idbAll(store) { return new Promise((res, rej) => { const q = idb.transaction(store).objectStore(store).getAll(); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); }
+function idbWrite(store, puts = [], dels = []) {
+  return new Promise((res, rej) => {
+    const t = idb.transaction(store, 'readwrite'), s = t.objectStore(store);
+    puts.forEach(o => s.put(o)); dels.forEach(k => s.delete(k));
+    t.oncomplete = res; t.onerror = () => rej(t.error);
+  });
+}
+async function setMeta(k, v) { meta[k] = v; await idbWrite('meta', [{ id: k, v }]); }
+
+const live = t => D[t].filter(x => !x.deleted);
+const byId = (t, id) => D[t].find(x => x.id === id);
+
+// Save a record locally and queue it for the online copy.
+async function save(type, obj) {
+  obj.updated = Date.now();
+  const i = D[type].findIndex(x => x.id === obj.id);
+  if (i >= 0) D[type][i] = obj; else D[type].push(obj);
+  const ob = { id: type + '|' + obj.id, type, data: obj, ts: obj.updated };
+  outbox.set(ob.id, ob);
+  await idbWrite(type, [obj]); await idbWrite('outbox', [ob]);
+  scheduleSync();
+}
+async function remove(type, obj) { obj.deleted = true; await save(type, obj); }
+
+const DEFAULTS = {
+  name: 'Dress Shop', addr: '', phone: '', gstin: '', upi: '', footer: 'நன்றி! மீண்டும் வருக 🙏', logo: '',
+  gstMode: 'none', gst: 5, printer: '80', device: 'A', staff: ['உரிமையாளர்'], pin: '', url: '', key: '',
+  expCats: ['வாடகை', 'சம்பளம்', 'மின்சாரம்', 'டீ / சாப்பாடு', 'போக்குவரத்து', 'பராமரிப்பு', 'மற்றவை']
+};
+async function saveSettings() { await idbWrite('meta', [{ id: 'settings', v: S }]); render(); }
+
+// ---------------- tabs ----------------
+let tab = 'bill';
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+function showTab(t) {
+  tab = t;
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('active', x.dataset.tab === t));
+  document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hidden', s.id !== 'tab-' + t));
+  $('mbar').classList.toggle('hidden', t !== 'bill');
+  render();
+  if (t === 'bill') $('bItem').focus();
+}
+
+// ---------------- modal ----------------
+function modal(html) { $('mBody').innerHTML = html; $('modal').classList.remove('hidden'); }
+function closeModal() { $('modal').classList.add('hidden'); $('mBody').innerHTML = ''; }
+$('mClose').onclick = closeModal;
+$('modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ---------------- products lookup ----------------
+const prodLabel = p => `${p.code} - ${p.name}${p.size ? ' (' + p.size + ')' : ''}${p.color ? ' ' + p.color : ''}`;
+function findProduct(text) {
+  const t = String(text).trim().toLowerCase(); if (!t) return null;
+  const ps = live('products');
+  return ps.find(p => p.code.toLowerCase() === t) || ps.find(p => prodLabel(p).toLowerCase() === t)
+    || ps.find(p => p.name.toLowerCase() === t) || ps.find(p => t.startsWith(p.code.toLowerCase() + ' -'));
+}
+function nextCode() { let n = num(meta.pcode) + 1; while (live('products').some(p => p.code === 'P' + n)) n++; setMeta('pcode', n); return 'P' + n; }
+
+// ---------------- customers ----------------
+function custByPhone(ph) { ph = String(ph || '').trim(); return ph ? live('customers').find(c => c.phone === ph) : null; }
+function custStats(c) {
+  const bs = live('bills').filter(b => !b.cancelled && b.customerId === c.id);
+  const pays = live('payments').filter(p => p.kind === 'customer' && p.partyId === c.id);
+  const rets = live('returns').filter(r => r.customerId === c.id && r.mode === 'credit');
+  const due = bs.reduce((s, b) => s + num(b.due), 0) - pays.reduce((s, p) => s + num(p.amount), 0) - rets.reduce((s, r) => s + num(r.amount), 0);
+  return { bills: bs, count: bs.length, spent: bs.reduce((s, b) => s + num(b.total), 0), due: r2(due), last: bs.reduce((m, b) => b.date > m ? b.date : m, '') };
+}
+async function ensureCustomer(phone, name) {
+  phone = phone.trim(); name = name.trim();
+  if (!phone && !name) return null;
+  let c = phone ? custByPhone(phone) : live('customers').find(c => !c.phone && c.name === name);
+  if (!c) { c = { id: uid(), name, phone, addr: '', created: today() }; await save('customers', c); }
+  else if (name && c.name !== name) { c.name = name; await save('customers', c); }
+  return c;
+}
+
+// ================= BILLING =================
+let cart = [], payMode = 'cash';
+function addToCart(p, qty = 1) {
+  const line = cart.find(c => c.pid === p.id);
+  if (line) line.qty += qty;
+  else cart.push({ pid: p.id, code: p.code, name: p.name, size: p.size || '', color: p.color || '', cat: p.cat || '', rate: num(p.price), cost: num(p.cost), qty });
+  const inCart = cart.find(c => c.pid === p.id).qty;
+  if (num(p.stock) - inCart < 0) toast(`கவனிக்க: ${p.name} இருப்பு ${p.stock} மட்டுமே`);
+  renderCart();
+}
+function addTyped() {
+  const p = findProduct($('bItem').value);
+  if (!p) { toast('பொருள் கிடைக்கவில்லை. "சரக்கு" பக்கத்தில் சேர்க்கவும்.'); return; }
+  addToCart(p, Math.max(1, parseInt($('bQty').value) || 1));
+  $('bItem').value = ''; $('bQty').value = 1; $('bItem').focus();
+}
+$('bAdd').onclick = addTyped;
+$('bItem').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addTyped(); } });
+$('bItem').addEventListener('input', () => { if ($('bItem').value.includes(' - ') && findProduct($('bItem').value)) addTyped(); });
+
+function billTotals(items, disc, discType) {
+  const sub = items.reduce((s, i) => s + i.rate * i.qty, 0);
+  const d = Math.min(sub, discType === 'pc' ? sub * num(disc) / 100 : num(disc));
+  const after = sub - d, g = num(S.gst);
+  let gst = 0, raw = after;
+  if (S.gstMode === 'incl' && g) gst = after - after / (1 + g / 100);
+  if (S.gstMode === 'excl' && g) { gst = after * g / 100; raw = after + gst; }
+  const total = Math.round(raw);
+  return { sub: r2(sub), disc: r2(d), gst: r2(gst), gstPct: S.gstMode === 'none' ? 0 : g, round: r2(total - raw), total };
+}
+function payFor(total) {
+  if (payMode === 'split') return { cash: num($('pCash').value), upi: num($('pUpi').value), card: num($('pCard').value) };
+  if (payMode === 'credit') return { cash: 0, upi: 0, card: 0 };
+  return { cash: payMode === 'cash' ? total : 0, upi: payMode === 'upi' ? total : 0, card: payMode === 'card' ? total : 0 };
+}
+function renderCart() {
+  $('cartBody').innerHTML = cart.map((c, i) => `<tr>
+    <td>${esc(c.name)} <span class="muted">${esc(c.size)} ${esc(c.color)}</span></td>
+    <td class="num"><input type="number" min="0" value="${c.rate}" data-i="${i}" data-f="rate" style="width:90px;text-align:right"></td>
+    <td class="num"><input type="number" min="1" value="${c.qty}" data-i="${i}" data-f="qty" style="width:66px;text-align:right"></td>
+    <td class="num">${rs(c.rate * c.qty)}</td>
+    <td><button class="x" data-del="${i}" title="நீக்கு">✕</button></td></tr>`).join('')
+    || '<tr><td colspan="5" class="muted" style="text-align:center;padding:24px">பொருள் இன்னும் சேர்க்கவில்லை. மேலே தேடி "சேர்" அழுத்தவும்.</td></tr>';
+  const t = billTotals(cart, $('bDisc').value, $('bDiscType').value);
+  const lines = [['பொருட்கள் (' + cart.reduce((s, c) => s + c.qty, 0) + ')', rs(t.sub)]];
+  if (t.disc) lines.push(['தள்ளுபடி', '- ' + rs(t.disc)]);
+  if (t.gst) lines.push([S.gstMode === 'incl' ? `GST ${t.gstPct}% (சேர்ந்துள்ளது)` : `GST ${t.gstPct}%`, rs(t.gst)]);
+  if (t.round) lines.push(['ரவுண்ட் ஆஃப்', rs(t.round)]);
+  $('sumLines').innerHTML = lines.map(l => `<div><span>${l[0]}</span><span>${l[1]}</span></div>`).join('');
+  $('bTotal').textContent = rs(t.total); $('mbTotal').textContent = rs(t.total); $('mbar').classList.toggle('hidden', tab !== 'bill');
+  // payment
+  $('splitBox').classList.toggle('hidden', payMode !== 'split');
+  $('cashBox').classList.toggle('hidden', !(payMode === 'cash' || (payMode === 'split' && num($('pCash').value) > 0)));
+  const pay = payFor(t.total), paid = pay.cash + pay.upi + pay.card, due = r2(t.total - paid);
+  const given = num($('pGiven').value), cashPart = pay.cash;
+  $('pChange').textContent = given > cashPart ? rs(given - cashPart) : '₹0';
+  $('dueLine').classList.toggle('hidden', !(due > 0 && cart.length));
+  $('dueLine').textContent = `கடன் பாக்கி: ${rs(due)} (வாடிக்கையாளர் பெயர், போன் அவசியம்)`;
+  if (due < 0 && cart.length) { $('dueLine').classList.remove('hidden'); $('dueLine').textContent = `கொடுத்தது மொத்தத்தை விட ${rs(-due)} அதிகம்`; }
+}
+$('cartBody').addEventListener('change', e => {
+  const i = e.target.dataset.i; if (i == null) return;
+  const f = e.target.dataset.f;
+  cart[i][f] = f === 'qty' ? Math.max(1, parseInt(e.target.value) || 1) : Math.max(0, num(e.target.value));
+  renderCart();
+});
+$('cartBody').addEventListener('click', e => { const i = e.target.dataset.del; if (i != null) { cart.splice(i, 1); renderCart(); } });
+['bDisc', 'bDiscType', 'pCash', 'pUpi', 'pCard', 'pGiven'].forEach(id => $(id).addEventListener('input', renderCart));
+$('payModes').onclick = e => {
+  const m = e.target.closest('button')?.dataset.m; if (!m) return;
+  payMode = m;
+  document.querySelectorAll('#payModes button').forEach(b => b.classList.toggle('active', b.dataset.m === m));
+  if (m === 'split') { const t = billTotals(cart, $('bDisc').value, $('bDiscType').value); $('pCash').value = t.total; $('pUpi').value = 0; $('pCard').value = 0; }
+  renderCart();
+};
+$('bClear').onclick = () => { if (!cart.length || confirm('இந்த பில்லை அழிக்கவா?')) resetBill(); };
+function resetBill() {
+  cart = []; ['bPhone', 'bName', 'bNote', 'pGiven'].forEach(i => $(i).value = ''); $('bDisc').value = 0;
+  payMode = 'cash'; document.querySelectorAll('#payModes button').forEach(b => b.classList.toggle('active', b.dataset.m === 'cash'));
+  $('bCustInfo').textContent = ''; renderCart();
+}
+$('bPhone').addEventListener('input', () => {
+  const c = custByPhone($('bPhone').value);
+  if (c) { $('bName').value = c.name; const st = custStats(c); $('bCustInfo').textContent = `${st.count} பில்கள், மொத்தம் ${rs(st.spent)}` + (st.due > 0 ? ` · பழைய கடன் ${rs(st.due)}` : ''); }
+  else $('bCustInfo').textContent = '';
+});
+$('bQr').onclick = () => {
+  const t = billTotals(cart, $('bDisc').value, $('bDiscType').value);
+  showUpiQr(payMode === 'split' ? num($('pUpi').value) : t.total);
+};
+function showUpiQr(amount) {
+  if (!S.upi) { toast('முதலில் "அமைப்பு" பக்கத்தில் UPI ID போடவும்'); return; }
+  const url = `upi://pay?pa=${encodeURIComponent(S.upi)}&pn=${encodeURIComponent(S.name)}&am=${r2(amount)}&cu=INR`;
+  const q = qrcode(0, 'M'); q.addData(url); q.make();
+  modal(`<div style="text-align:center"><h2>${esc(S.name)}</h2><div style="max-width:300px;margin:auto">${q.createSvgTag({ scalable: true, margin: 2 })}</div>
+    <div class="tot">${rs(amount)}</div><p class="muted">${esc(S.upi)}<br>GPay / PhonePe / Paytm-ல் scan செய்யவும்</p></div>`);
+}
+
+$('bSave').onclick = saveBill;
+$('mbSave').onclick = saveBill;
+let saving = false;
+async function saveBill() {
+  if (saving) return;
+  if (!cart.length) { toast('பில்லில் பொருள் இல்லை'); return; }
+  const t = billTotals(cart, $('bDisc').value, $('bDiscType').value);
+  const pay = payFor(t.total), paid = r2(pay.cash + pay.upi + pay.card), due = r2(t.total - paid);
+  const phone = $('bPhone').value.trim(), name = $('bName').value.trim();
+  if (due > 0 && (!phone || !name)) { toast('கடன் பில்லுக்கு வாடிக்கையாளர் பெயர், போன் அவசியம்'); $('bPhone').focus(); return; }
+  if (due < 0) { toast('கொடுத்த தொகை மொத்தத்தை விட அதிகம். சரி செய்யவும்.'); return; }
+  saving = true;
+  try {
+    const cust = await ensureCustomer(phone, name);
+    const seq = num(meta.billSeq) + 1; await setMeta('billSeq', seq);
+    const now = new Date();
+    const bill = {
+      id: uid(), no: `${S.device || 'A'}-${pad(seq, 4)}`, date: ymd(now), time: hm(now),
+      customerId: cust?.id || '', customer: name, phone, staff: $('bStaff').value, note: $('bNote').value.trim(),
+      items: cart.map(c => ({ ...c })), sub: t.sub, disc: t.disc, gstMode: S.gstMode, gstPct: t.gstPct, gst: t.gst, round: t.round, total: t.total,
+      mode: payMode, pay, paid, due, given: num($('pGiven').value)
+    };
+    for (const it of bill.items) { const p = byId('products', it.pid); if (p) { p.stock = num(p.stock) - it.qty; await save('products', p); } }
+    await save('bills', bill);
+    if (!$('bNoPrint').checked) printBill(bill);
+    toast(`பில் ${bill.no} சேமிக்கப்பட்டது ✓`);
+    resetBill(); render();
+  } finally { saving = false; }
+}
+
+// ---------------- printing ----------------
+function printHtml(html, cls) {
+  const p = $('print'); p.className = cls; p.innerHTML = html;
+  setTimeout(() => { window.print(); }, 50);
+}
+function shopHead() {
+  return `<div style="text-align:center">${S.logo ? `<img src="${S.logo}" style="max-height:50px"><br>` : ''}<b style="font-size:1.4em">${esc(S.name)}</b>
+    ${S.addr ? '<br>' + esc(S.addr) : ''}${S.phone ? '<br>போன்: ' + esc(S.phone) : ''}${S.gstin ? '<br>GSTIN: ' + esc(S.gstin) : ''}</div>`;
+}
+function printBill(b) {
+  const payTxt = b.mode === 'split' ? ['cash', 'upi', 'card'].filter(k => b.pay[k]).map(k => `${MODE[k]} ${r2(b.pay[k])}`).join(', ') : MODE[b.mode];
+  const html = `${shopHead()}<hr>
+    <div>பில்: <b>${esc(b.no)}</b> &nbsp; ${fmtDate(b.date)} ${b.time}</div>
+    ${b.customer ? `<div>வாடிக்கையாளர்: ${esc(b.customer)} ${esc(b.phone)}</div>` : ''}${b.staff ? `<div>விற்றவர்: ${esc(b.staff)}</div>` : ''}
+    <hr><table style="width:100%"><tr><th>பொருள்</th><th style="text-align:right">எண்</th><th style="text-align:right">விலை</th><th style="text-align:right">தொகை</th></tr>
+    ${b.items.map(i => `<tr><td>${esc(i.name)} ${esc(i.size)}</td><td style="text-align:right">${i.qty}</td><td style="text-align:right">${r2(i.rate)}</td><td style="text-align:right">${r2(i.rate * i.qty)}</td></tr>`).join('')}</table><hr>
+    <table style="width:100%"><tr><td>மொத்தம்</td><td style="text-align:right">${r2(b.sub)}</td></tr>
+    ${b.disc ? `<tr><td>தள்ளுபடி</td><td style="text-align:right">-${r2(b.disc)}</td></tr>` : ''}
+    ${b.gst ? `<tr><td>GST ${b.gstPct}%${b.gstMode === 'incl' ? ' (சேர்ந்துள்ளது)' : ''}</td><td style="text-align:right">${r2(b.gst)}</td></tr>` : ''}
+    ${b.round ? `<tr><td>ரவுண்ட் ஆஃப்</td><td style="text-align:right">${r2(b.round)}</td></tr>` : ''}
+    <tr><td><b style="font-size:1.3em">செலுத்த வேண்டியது</b></td><td style="text-align:right"><b style="font-size:1.3em">₹${r2(b.total)}</b></td></tr>
+    <tr><td>பணம்</td><td style="text-align:right">${esc(payTxt)}</td></tr>
+    ${b.due > 0 ? `<tr><td><b>கடன் பாக்கி</b></td><td style="text-align:right"><b>₹${r2(b.due)}</b></td></tr>` : ''}
+    ${b.given > b.pay.cash && b.pay.cash ? `<tr><td>கொடுத்தது / மீதி</td><td style="text-align:right">${r2(b.given)} / ${r2(b.given - b.pay.cash)}</td></tr>` : ''}</table>
+    ${b.note ? `<div>குறிப்பு: ${esc(b.note)}</div>` : ''}${b.cancelled ? '<h2 style="text-align:center">ரத்து செய்யப்பட்டது</h2>' : ''}
+    <hr><div style="text-align:center">${esc(S.footer)}</div>`;
+  printHtml(html, 'r' + S.printer);
+}
+function waLink(phone, text) {
+  let ph = String(phone || '').replace(/\D/g, ''); if (ph.length === 10) ph = '91' + ph;
+  return `https://wa.me/${ph}?text=${encodeURIComponent(text)}`;
+}
+function billText(b) {
+  return `*${S.name}*\nபில் ${b.no} | ${fmtDate(b.date)}\n` + b.items.map(i => `${i.name} ${i.size} x${i.qty} = ₹${r2(i.rate * i.qty)}`).join('\n')
+    + (b.disc ? `\nதள்ளுபடி: -₹${b.disc}` : '') + `\n*மொத்தம்: ₹${b.total}*` + (b.due > 0 ? `\nகடன் பாக்கி: ₹${b.due}` : '') + `\n${S.footer}`;
+}
+
+// ================= BILLS LIST =================
+$('hDate').oninput = $('hFind').oninput = () => renderBills();
+function renderBills() {
+  const d = $('hDate').value, f = $('hFind').value.trim().toLowerCase();
+  const list = live('bills').filter(b => (!d || b.date === d) && (!f || (b.no + ' ' + b.customer + ' ' + b.phone).toLowerCase().includes(f)))
+    .sort((a, b) => (b.date + b.time + b.no).localeCompare(a.date + a.time + a.no)).slice(0, 300);
+  $('hBody').innerHTML = list.map(b => `<tr>
+    <td><b>${esc(b.no)}</b>${b.cancelled ? ' <span class="tag bad">ரத்து</span>' : ''}</td><td>${fmtDate(b.date)} ${b.time}</td>
+    <td>${esc(b.customer)} <span class="muted">${esc(b.phone)}</span></td><td>${MODE[b.mode] || ''}${b.due > 0 ? ' <span class="tag wait">கடன் ' + rs(b.due) + '</span>' : ''}</td>
+    <td class="num"><b>${rs(b.total)}</b></td><td>${outbox.has('bills|' + b.id) ? '<span class="tag wait">காத்திருக்கு</span>' : '<span class="tag ok">✓</span>'}</td>
+    <td><button class="btn sec sm" data-act="view" data-id="${b.id}">பார்</button> <button class="btn sec sm" data-act="print" data-id="${b.id}">அச்சு</button>
+      <a class="btn sec sm" target="_blank" rel="noopener" href="${esc(waLink(b.phone, billText(b)))}">WhatsApp</a></td></tr>`).join('')
+    || '<tr><td colspan="7" class="muted">பில் இல்லை</td></tr>';
+}
+$('hBody').onclick = e => {
+  const b = byId('bills', e.target.dataset.id); if (!b) return;
+  if (e.target.dataset.act === 'print') printBill(b);
+  if (e.target.dataset.act === 'view') viewBill(b);
+};
+function viewBill(b) {
+  modal(`<h2>பில் ${esc(b.no)} ${b.cancelled ? '<span class="tag bad">ரத்து</span>' : ''}</h2>
+    <p>${fmtDate(b.date)} ${b.time} · ${esc(b.customer)} ${esc(b.phone)} · விற்றவர்: ${esc(b.staff)}</p>
+    <table>${b.items.map(i => `<tr><td>${esc(i.name)} ${esc(i.size)}</td><td class="num">${i.qty} × ${rs(i.rate)}</td><td class="num">${rs(i.qty * i.rate)}</td></tr>`).join('')}</table>
+    <p>தள்ளுபடி ${rs(b.disc)} · GST ${rs(b.gst)} · <b>மொத்தம் ${rs(b.total)}</b> · ${MODE[b.mode]}${b.due > 0 ? ' · கடன் ' + rs(b.due) : ''}</p>
+    <div class="row"><button class="btn sec" onclick="printBill(byId('bills','${b.id}'))">அச்சிடு</button>
+    <button class="btn sec" onclick="closeModal();startReturn('${esc(b.no)}')">↩️ திருப்பம்</button>
+    ${b.cancelled ? '' : `<button class="btn bad" onclick="cancelBill('${b.id}')">பில் ரத்து</button>`}</div>`);
+}
+async function cancelBill(id) {
+  const b = byId('bills', id); if (!b || b.cancelled) return;
+  if (live('returns').some(r => r.billId === id)) { toast('இந்த பில்லுக்கு திருப்பம் உள்ளது. ரத்து செய்ய முடியாது.'); return; }
+  if (!confirm(`பில் ${b.no} ரத்து செய்யவா? பொருட்கள் இருப்பில் திரும்ப சேரும்.`)) return;
+  for (const it of b.items) { const p = byId('products', it.pid); if (p) { p.stock = num(p.stock) + it.qty; await save('products', p); } }
+  b.cancelled = true; await save('bills', b); closeModal(); render(); toast('பில் ரத்து செய்யப்பட்டது');
+}
+
+// ================= STOCK =================
+let editingPid = null;
+function resetProdForm() {
+  editingPid = null; $('sFormTitle').textContent = 'புதிய பொருள் சேர்';
+  ['sCode', 'sName', 'sCat', 'sSize', 'sColor', 'sCost', 'sPrice', 'sStock'].forEach(i => $(i).value = ''); $('sMin').value = 3;
+}
+$('sReset').onclick = resetProdForm;
+$('sSave').onclick = async () => {
+  const name = $('sName').value.trim(), price = num($('sPrice').value);
+  if (!name || !price) { toast('பெயர், விற்கும் விலை அவசியம்'); return; }
+  const base = { name, cat: $('sCat').value.trim(), color: $('sColor').value.trim(), cost: num($('sCost').value), price, stock: num($('sStock').value), min: num($('sMin').value) };
+  const sizes = $('sSize').value.split(',').map(s => s.trim()).filter(Boolean);
+  let code = $('sCode').value.trim();
+  if (editingPid) {
+    const p = byId('products', editingPid);
+    if (code && live('products').some(x => x.code.toLowerCase() === code.toLowerCase() && x.id !== p.id)) { toast('இந்த குறியீடு வேறு பொருளுக்கு உள்ளது'); return; }
+    Object.assign(p, base, { code: code || p.code, size: $('sSize').value.trim() }); await save('products', p);
+  } else {
+    const list = sizes.length > 1 ? sizes : [sizes[0] || ''];
+    if (!code) code = nextCode();
+    for (const sz of list) {
+      const c = list.length > 1 ? `${code}-${sz}` : code;
+      if (live('products').some(x => x.code.toLowerCase() === c.toLowerCase())) { toast(`குறியீடு ${c} ஏற்கனவே உள்ளது`); return; }
+      await save('products', { id: uid(), code: c, size: sz, ...base });
+    }
+  }
+  toast('சேமிக்கப்பட்டது ✓'); resetProdForm(); render();
+};
+['sFind', 'sCatF', 'sLow'].forEach(i => $(i).addEventListener('input', () => renderStock()));
+function renderStock() {
+  const cats = [...new Set(live('products').map(p => p.cat).filter(Boolean))].sort();
+  $('catList').innerHTML = cats.map(c => `<option value="${esc(c)}">`).join('');
+  const cur = $('sCatF').value;
+  $('sCatF').innerHTML = '<option value="">எல்லா வகையும்</option>' + cats.map(c => `<option value="${esc(c)}" ${c === cur ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  const f = $('sFind').value.trim().toLowerCase(), cf = $('sCatF').value, low = $('sLow').checked;
+  const ps = live('products');
+  const list = ps.filter(p => (!f || prodLabel(p).toLowerCase().includes(f) || (p.cat || '').toLowerCase().includes(f)) && (!cf || p.cat === cf) && (!low || num(p.stock) <= num(p.min)))
+    .sort((a, b) => a.name.localeCompare(b.name) || a.code.localeCompare(b.code));
+  $('sBody').innerHTML = list.map(p => `<tr>
+    <td>${esc(p.code)}</td><td>${esc(p.name)}</td><td>${esc(p.cat)}</td><td>${esc(p.size)}</td><td>${esc(p.color)}</td>
+    <td class="num">${rs(p.cost)}</td><td class="num">${rs(p.price)}</td>
+    <td class="num"><b style="color:${num(p.stock) <= num(p.min) ? 'var(--bad)' : 'inherit'}">${num(p.stock)}</b></td>
+    <td><button class="btn sec sm" data-act="edit" data-id="${p.id}">மாற்று</button> <button class="btn sec sm" data-act="adj" data-id="${p.id}">இருப்பு ±</button>
+      <button class="btn sec sm" data-act="label" data-id="${p.id}">🏷️</button> <button class="x" data-act="del" data-id="${p.id}">✕</button></td></tr>`).join('')
+    || '<tr><td colspan="9" class="muted">பொருள் இல்லை. மேலே சேர்க்கவும்.</td></tr>';
+  const val = ps.reduce((s, p) => s + Math.max(0, num(p.stock)) * num(p.cost), 0), sval = ps.reduce((s, p) => s + Math.max(0, num(p.stock)) * num(p.price), 0);
+  $('sStats').innerHTML = `<div class="stat">மொத்த பொருட்கள்<b>${ps.length}</b></div><div class="stat">மொத்த இருப்பு<b>${ps.reduce((s, p) => s + Math.max(0, num(p.stock)), 0)}</b></div>
+    <div class="stat">இருப்பு மதிப்பு (வாங்கிய விலை)<b>${rs(val)}</b></div><div class="stat">விற்பனை மதிப்பு<b>${rs(sval)}</b></div>
+    <div class="stat">குறைந்த இருப்பு<b style="color:var(--bad)">${ps.filter(p => num(p.stock) <= num(p.min)).length}</b></div>`;
+}
+$('sBody').onclick = async e => {
+  const p = byId('products', e.target.dataset.id); if (!p) return;
+  const act = e.target.dataset.act;
+  if (act === 'edit') {
+    editingPid = p.id; $('sFormTitle').textContent = 'பொருள் மாற்று: ' + p.code;
+    $('sCode').value = p.code; $('sName').value = p.name; $('sCat').value = p.cat || ''; $('sSize').value = p.size || ''; $('sColor').value = p.color || '';
+    $('sCost').value = p.cost || ''; $('sPrice').value = p.price; $('sStock').value = p.stock; $('sMin').value = p.min ?? 3; window.scrollTo(0, 0);
+  }
+  if (act === 'del' && confirm(`${p.name} (${p.code}) நீக்கவா?`)) { await remove('products', p); render(); }
+  if (act === 'label') askLabels([p]);
+  if (act === 'adj') modal(`<h3>${esc(p.name)} – இருப்பு மாற்று</h3><p>இப்போது: <b>${num(p.stock)}</b></p>
+    <label>கூட்ட (+) / குறைக்க (-)<input id="adjN" type="number" placeholder="உதா: 5 அல்லது -2"></label>
+    <label>காரணம்<input id="adjWhy" placeholder="உதா: சேதம், கணக்கு சரிபார்ப்பு"></label>
+    <button class="btn" style="margin-top:10px" onclick="adjustStock('${p.id}')">சேமி</button>`);
+};
+async function adjustStock(id) {
+  const p = byId('products', id), n = parseInt($('adjN').value) || 0; if (!p || !n) return;
+  p.stock = num(p.stock) + n; (p.adj = p.adj || []).push({ date: today(), n, why: $('adjWhy').value.trim() }); await save('products', p);
+  closeModal(); render(); toast('இருப்பு மாற்றப்பட்டது');
+}
+// barcode labels
+$('sLabelsAll').onclick = () => askLabels(live('products').filter(p => num(p.stock) > 0));
+function askLabels(ps) {
+  if (!ps.length) { toast('பொருள் இல்லை'); return; }
+  window._labelPs = ps;
+  modal(`<h3>🏷️ Barcode லேபிள் அச்சு</h3><p>${ps.length} பொருள்</p>
+    <label>ஒவ்வொன்றுக்கும் எத்தனை லேபிள்?<select id="lblMode"><option value="stock">இருப்பு அளவு</option><option value="1">1</option><option value="2">2</option><option value="5">5</option></select></label>
+    <button class="btn" style="margin-top:10px" onclick="printLabels()">அச்சிடு</button>`);
+}
+function printLabels() {
+  const mode = $('lblMode').value, parts = [];
+  for (const p of window._labelPs) {
+    const n = Math.min(200, mode === 'stock' ? Math.max(1, num(p.stock)) : num(mode));
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    try { JsBarcode(svg, p.code, { format: 'CODE128', width: 2, height: 40, fontSize: 14, margin: 0 }); } catch { continue; }
+    const one = `<div class="label"><b>${esc(S.name)}</b><br>${esc(p.name)} ${esc(p.size)}<br>${svg.outerHTML}<br><b style="font-size:13px">₹${r2(p.price)}</b></div>`;
+    for (let i = 0; i < n; i++) parts.push(one);
+  }
+  closeModal(); printHtml(`<div class="labels">${parts.join('')}</div>`, 'ra4');
+}
+// CSV
+function csvCell(v) { v = String(v ?? ''); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function download(name, text, type = 'text/csv') {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + text], { type: type + ';charset=utf-8' })); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+const toCsv = rows => rows.map(r => r.map(csvCell).join(',')).join('\n');
+$('sExport').onclick = () => download(`stock-${today()}.csv`, toCsv([['குறியீடு', 'பெயர்', 'வகை', 'சைஸ்', 'நிறம்', 'வாங்கிய விலை', 'விற்கும் விலை', 'இருப்பு'],
+  ...live('products').map(p => [p.code, p.name, p.cat, p.size, p.color, p.cost, p.price, p.stock])]));
+function parseCsv(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+    else if (c === '"') q = true; else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(c => c.trim()));
+}
+$('sImport').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; e.target.value = '';
+  const rows = parseCsv((await f.text()).replace(/^\ufeff/, ''));
+  if (rows.length && isNaN(num(rows[0][6])) || (rows[0] && rows[0][0] === 'குறியீடு')) rows.shift();
+  let added = 0, updated = 0;
+  for (const r of rows) {
+    const [code0, name, cat, size, color, cost, price, stock] = r.map(x => (x || '').trim());
+    if (!name) continue;
+    const code = code0 || nextCode();
+    const ex = live('products').find(p => p.code.toLowerCase() === code.toLowerCase());
+    const data = { code, name, cat, size, color, cost: num(cost), price: num(price), stock: num(stock) };
+    if (ex) { Object.assign(ex, data); await save('products', ex); updated++; } else { await save('products', { id: uid(), min: 3, ...data }); added++; }
+  }
+  toast(`${added} புதியது, ${updated} மாற்றப்பட்டது`); render();
+};
+
+// ================= CUSTOMERS =================
+['cFind', 'cDueOnly'].forEach(i => $(i).addEventListener('input', () => renderCustomers()));
+function renderCustomers() {
+  const f = $('cFind').value.trim().toLowerCase(), dueOnly = $('cDueOnly').checked;
+  const all = live('customers').map(c => ({ c, st: custStats(c) }));
+  const list = all.filter(x => (!f || (x.c.name + ' ' + x.c.phone).toLowerCase().includes(f)) && (!dueOnly || x.st.due > 0))
+    .sort((a, b) => b.st.due - a.st.due || b.st.spent - a.st.spent);
+  const totDue = all.reduce((s, x) => s + Math.max(0, x.st.due), 0);
+  $('cStats').innerHTML = `<div class="stat">வாடிக்கையாளர்கள்<b>${all.length}</b></div><div class="stat hl">மொத்த கடன் பாக்கி<b>${rs(totDue)}</b><span class="muted">${all.filter(x => x.st.due > 0).length} பேர்</span></div>`;
+  $('cBody').innerHTML = list.map(({ c, st }) => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.phone)}</td><td class="num">${st.count}</td><td class="num">${rs(st.spent)}</td>
+    <td class="num">${st.due > 0 ? `<b style="color:var(--bad)">${rs(st.due)}</b>` : st.due < 0 ? `<span class="tag ok">முன்பணம் ${rs(-st.due)}</span>` : '-'}</td><td>${fmtDate(st.last)}</td>
+    <td><button class="btn sec sm" data-act="hist" data-id="${c.id}">விவரம்</button>
+    ${st.due > 0 ? `<button class="btn sm" data-act="pay" data-id="${c.id}">பணம் வரவு</button>
+      <a class="btn sec sm" target="_blank" rel="noopener" href="${esc(waLink(c.phone, `வணக்கம் ${c.name}, ${S.name}-ல் உங்கள் கடன் பாக்கி ₹${st.due}. நன்றி 🙏`))}">நினைவூட்டு</a>` : ''}</td></tr>`).join('')
+    || '<tr><td colspan="7" class="muted">வாடிக்கையாளர் இல்லை. பில்லில் போன் எண் போட்டால் தானாக சேரும்.</td></tr>';
+}
+$('cBody').onclick = e => {
+  const c = byId('customers', e.target.dataset.id); if (!c) return;
+  if (e.target.dataset.act === 'pay') payModal('customer', c);
+  if (e.target.dataset.act === 'hist') custHistory(c);
+};
+$('cAdd').onclick = () => modal(`<h3>புதிய வாடிக்கையாளர்</h3><label>பெயர்<input id="ncName"></label><label>போன்<input id="ncPhone" inputmode="tel"></label><label>முகவரி<input id="ncAddr"></label>
+  <label>பழைய கடன் இருந்தால் ₹<input id="ncDue" type="number" min="0" value="0"></label><button class="btn" style="margin-top:10px" onclick="addCustomer()">சேமி</button>`);
+async function addCustomer() {
+  const name = $('ncName').value.trim(), phone = $('ncPhone').value.trim();
+  if (!name) { toast('பெயர் அவசியம்'); return; }
+  if (phone && custByPhone(phone)) { toast('இந்த போன் எண் ஏற்கனவே உள்ளது'); return; }
+  const c = { id: uid(), name, phone, addr: $('ncAddr').value.trim(), created: today() }; await save('customers', c);
+  const due = num($('ncDue').value);
+  if (due > 0) await save('bills', { id: uid(), no: 'பழைய கடன்', date: today(), time: hm(new Date()), customerId: c.id, customer: name, phone, staff: '', note: 'பழைய கடன்', items: [], sub: 0, disc: 0, gst: 0, round: 0, total: 0, mode: 'credit', pay: { cash: 0, upi: 0, card: 0 }, paid: 0, due, opening: true });
+  closeModal(); render(); toast('சேர்க்கப்பட்டது');
+}
+function custHistory(c) {
+  const st = custStats(c);
+  const pays = live('payments').filter(p => p.kind === 'customer' && p.partyId === c.id);
+  const ev = [...st.bills.map(b => ({ d: b.date + b.time, html: `<tr><td>${fmtDate(b.date)}</td><td>பில் ${esc(b.no)}</td><td class="num">${rs(b.total)}</td><td class="num">${b.due > 0 ? rs(b.due) : ''}</td></tr>` })),
+  ...pays.map(p => ({ d: p.date + (p.time || ''), html: `<tr><td>${fmtDate(p.date)}</td><td>பணம் வரவு (${MODE[p.mode]})</td><td></td><td class="num" style="color:var(--ok)">- ${rs(p.amount)}</td></tr>` }))]
+    .sort((a, b) => b.d.localeCompare(a.d));
+  modal(`<h2>${esc(c.name)}</h2><p>${esc(c.phone)} ${esc(c.addr)}</p>
+    <div class="stats"><div class="stat">வாங்கியது<b>${rs(st.spent)}</b></div><div class="stat">கடன் பாக்கி<b>${rs(st.due)}</b></div></div>
+    <table><thead><tr><th>தேதி</th><th>விவரம்</th><th class="num">பில்</th><th class="num">கடன்</th></tr></thead>${ev.map(x => x.html).join('')}</table>`);
+}
+function payModal(kind, party) {
+  const due = kind === 'customer' ? custStats(party).due : supStats(party).due;
+  modal(`<h3>${kind === 'customer' ? 'பணம் வரவு' : 'பணம் கொடு'}: ${esc(party.name)}</h3><p>பாக்கி: <b>${rs(due)}</b></p>
+    <label>தொகை ₹<input id="payAmt" type="number" min="0" value="${Math.max(0, due)}"></label>
+    <label>எப்படி<select id="payMode"><option value="cash">ரொக்கம்</option><option value="upi">UPI</option><option value="card">கார்டு</option><option value="bank">வங்கி</option></select></label>
+    <label>குறிப்பு<input id="payNote"></label>
+    <button class="btn" style="margin-top:10px" onclick="savePayment('${kind}','${party.id}')">சேமி</button>`);
+}
+async function savePayment(kind, partyId) {
+  const amt = num($('payAmt').value); if (amt <= 0) { toast('தொகை போடவும்'); return; }
+  const party = byId(kind === 'customer' ? 'customers' : 'suppliers', partyId), now = new Date();
+  await save('payments', { id: uid(), kind, partyId, name: party.name, phone: party.phone, date: ymd(now), time: hm(now), amount: amt, mode: $('payMode').value, note: $('payNote').value.trim() });
+  closeModal(); render(); toast('சேமிக்கப்பட்டது ✓');
+}
+
+// ================= RETURNS =================
+$('rLoad').onclick = () => startReturn($('rBillNo').value);
+$('rBillNo').addEventListener('keydown', e => { if (e.key === 'Enter') startReturn($('rBillNo').value); });
+let retBill = null;
+function returnedQty(billId, pid) { return live('returns').filter(r => r.billId === billId).reduce((s, r) => s + r.items.filter(i => i.pid === pid).reduce((a, i) => a + i.qty, 0), 0); }
+function startReturn(no) {
+  showTab('returns');
+  no = String(no || '').trim(); $('rBillNo').value = no;
+  const b = live('bills').find(b => b.no.toLowerCase() === no.toLowerCase() && !b.opening);
+  if (!b) { $('rBox').innerHTML = no ? '<p class="muted">பில் கிடைக்கவில்லை</p>' : ''; return; }
+  if (b.cancelled) { $('rBox').innerHTML = '<p class="muted">இந்த பில் ரத்து செய்யப்பட்டது</p>'; return; }
+  retBill = b;
+  const factor = b.sub ? (b.total - b.round) / b.sub : 1; // share of discount/GST per rupee of item price
+  $('rBox').innerHTML = `<p>${fmtDate(b.date)} · ${esc(b.customer)} ${esc(b.phone)} · மொத்தம் ${rs(b.total)}</p>
+    <table><thead><tr><th>பொருள்</th><th class="num">வாங்கியது</th><th class="num">திருப்ப</th><th class="num">விலை (தள்ளுபடி பின்)</th></tr></thead>
+    ${b.items.map((i, k) => { const left = i.qty - returnedQty(b.id, i.pid); return `<tr><td>${esc(i.name)} ${esc(i.size)}</td><td class="num">${i.qty}${left < i.qty ? ` (${i.qty - left} ஏற்கனவே)` : ''}</td>
+      <td class="num"><input type="number" min="0" max="${left}" value="0" data-k="${k}" class="rq" style="width:70px" ${left ? '' : 'disabled'}></td><td class="num">${rs(i.rate * factor)}</td></tr>`; }).join('')}</table>
+    <div class="row" style="margin-top:8px"><div class="tot" id="rAmt">₹0</div>
+    <label>பணம் எப்படி திருப்பி தருவது<select id="rMode"><option value="cash">ரொக்கமாக கொடு</option><option value="upi">UPI-ல் கொடு</option>
+      ${b.customerId ? '<option value="credit">கடனில் கழி / அடுத்த முறைக்கு வைப்பு</option>' : ''}<option value="exchange">மாற்று பொருள் (புதிய பில் போடவும்)</option></select></label>
+    <label>காரணம்<input id="rWhy" placeholder="உதா: சைஸ் சரியில்லை"></label></div>
+    <button class="btn" id="rSave" style="margin-top:8px">✅ திருப்பம் சேமி</button>`;
+  const calc = () => { let a = 0; document.querySelectorAll('.rq').forEach(x => { const i = b.items[x.dataset.k]; a += Math.min(num(x.value), num(x.max)) * i.rate * factor; }); $('rAmt').textContent = rs(Math.round(a)); return Math.round(a); };
+  document.querySelectorAll('.rq').forEach(x => x.oninput = calc);
+  $('rSave').onclick = async () => {
+    const items = []; document.querySelectorAll('.rq').forEach(x => { const q = Math.min(num(x.value), num(x.max)); if (q > 0) { const i = b.items[x.dataset.k]; items.push({ pid: i.pid, code: i.code, name: i.name, size: i.size, rate: i.rate, cost: i.cost, qty: q }); } });
+    if (!items.length) { toast('திருப்ப எண்ணிக்கை போடவும்'); return; }
+    const amount = calc(), seq = num(meta.retSeq) + 1; await setMeta('retSeq', seq);
+    const mode = $('rMode').value;
+    for (const it of items) { const p = byId('products', it.pid); if (p) { p.stock = num(p.stock) + it.qty; await save('products', p); } }
+    // "exchange" is settled like cash: the refund value is taken off the new bill by the cashier.
+    await save('returns', { id: uid(), no: `R${S.device || 'A'}-${pad(seq, 3)}`, date: today(), time: hm(new Date()), billId: b.id, billNo: b.no, customerId: b.customerId, customer: b.customer, phone: b.phone, items, amount, mode, why: $('rWhy').value.trim() });
+    toast(`திருப்பம் சேமிக்கப்பட்டது: ${rs(amount)}`); $('rBox').innerHTML = ''; $('rBillNo').value = '';
+    if (mode === 'exchange') { showTab('bill'); $('bPhone').value = b.phone || ''; $('bName').value = b.customer || ''; $('bDisc').value = amount; $('bDiscType').value = 'rs'; $('bNote').value = `மாற்று: பில் ${b.no} திருப்பம் ${rs(amount)}`; renderCart(); toast('புதிய பொருள் சேர்க்கவும். திருப்பிய தொகை தள்ளுபடியாக போடப்பட்டுள்ளது.', 4000); }
+    render();
+  };
+}
+function renderReturns() {
+  $('billNoList').innerHTML = live('bills').filter(b => !b.cancelled && !b.opening).slice(-200).map(b => `<option value="${esc(b.no)}">${esc(b.customer)} ${rs(b.total)}</option>`).join('');
+  const RM = { cash: 'ரொக்கம்', upi: 'UPI', credit: 'கடனில் கழித்தது', exchange: 'மாற்று' };
+  $('rBody').innerHTML = live('returns').slice().reverse().slice(0, 200).map(r => `<tr><td>${esc(r.no)}</td><td>${fmtDate(r.date)}</td><td>${esc(r.billNo)}</td><td>${esc(r.customer)}</td>
+    <td>${r.items.map(i => esc(i.name) + ' ×' + i.qty).join(', ')}</td><td class="num">${rs(r.amount)}</td><td>${RM[r.mode] || ''}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">இல்லை</td></tr>';
+}
+
+// ================= PURCHASE / SUPPLIERS =================
+let puCart = [];
+function supStats(s) {
+  const pus = live('purchases').filter(p => p.supplierId === s.id), pays = live('payments').filter(p => p.kind === 'supplier' && p.partyId === s.id);
+  return { due: r2(pus.reduce((a, p) => a + num(p.total) - num(p.paid), 0) - pays.reduce((a, p) => a + num(p.amount), 0)), total: pus.reduce((a, p) => a + num(p.total), 0) };
+}
+$('supAdd').onclick = async () => {
+  const name = $('supName').value.trim(); if (!name) { toast('பெயர் போடவும்'); return; }
+  await save('suppliers', { id: uid(), name, phone: $('supPhone').value.trim() }); $('supName').value = $('supPhone').value = ''; render();
+};
+$('supBody').onclick = async e => {
+  const s = byId('suppliers', e.target.dataset.id); if (!s) return;
+  if (e.target.dataset.act === 'pay') payModal('supplier', s);
+  if (e.target.dataset.act === 'del' && confirm(s.name + ' நீக்கவா?')) { await remove('suppliers', s); render(); }
+};
+$('puItem').addEventListener('change', () => { const p = findProduct($('puItem').value); if (p && p.cost) $('puCost').value = p.cost; });
+$('puAdd').onclick = () => {
+  const p = findProduct($('puItem').value); if (!p) { toast('பொருள் கிடைக்கவில்லை'); return; }
+  puCart.push({ pid: p.id, code: p.code, name: p.name, size: p.size, qty: Math.max(1, parseInt($('puQty').value) || 1), cost: num($('puCost').value) || num(p.cost) });
+  $('puItem').value = ''; $('puQty').value = 1; $('puCost').value = ''; renderPurchase();
+};
+$('puCart').onclick = e => { const i = e.target.dataset.del; if (i != null) { puCart.splice(i, 1); renderPurchase(); } };
+$('puSave').onclick = async () => {
+  if (!puCart.length) { toast('பொருள் சேர்க்கவும்'); return; }
+  const sid = $('puSup').value, sup = byId('suppliers', sid);
+  const total = r2(puCart.reduce((s, i) => s + i.qty * i.cost, 0)), paid = Math.min(total, num($('puPaid').value));
+  for (const it of puCart) { const p = byId('products', it.pid); if (p) { p.stock = num(p.stock) + it.qty; if (it.cost) p.cost = it.cost; await save('products', p); } }
+  await save('purchases', { id: uid(), date: $('puDate').value || today(), supplierId: sid || '', supplier: sup?.name || '', invoice: $('puInv').value.trim(), items: puCart, total, paid, mode: $('puMode').value });
+  puCart = []; $('puPaid').value = 0; $('puInv').value = ''; toast('கொள்முதல் சேமிக்கப்பட்டது. இருப்பு கூடியது ✓'); render();
+};
+function renderPurchase() {
+  const sups = live('suppliers'), cur = $('puSup').value;
+  $('puSup').innerHTML = '<option value="">-- தேர்வு --</option>' + sups.map(s => `<option value="${s.id}" ${s.id === cur ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
+  if (!$('puDate').value) $('puDate').value = today();
+  $('puCart').innerHTML = puCart.map((i, k) => `<tr><td>${esc(i.name)} ${esc(i.size)}</td><td class="num">${i.qty}</td><td class="num">${rs(i.cost)}</td><td class="num">${rs(i.qty * i.cost)}</td><td><button class="x" data-del="${k}">✕</button></td></tr>`).join('');
+  $('puTotal').textContent = rs(puCart.reduce((s, i) => s + i.qty * i.cost, 0));
+  $('supBody').innerHTML = sups.map(s => { const st = supStats(s); return `<tr><td>${esc(s.name)}</td><td>${esc(s.phone)}</td><td class="num">${st.due > 0 ? `<b style="color:var(--bad)">${rs(st.due)}</b>` : '-'}</td>
+    <td>${st.due > 0 ? `<button class="btn sm" data-act="pay" data-id="${s.id}">பணம் கொடு</button>` : ''} <button class="x" data-act="del" data-id="${s.id}">✕</button></td></tr>`; }).join('') || '<tr><td colspan="4" class="muted">இல்லை</td></tr>';
+  $('puBody').innerHTML = live('purchases').slice().reverse().slice(0, 100).map(p => `<tr><td>${fmtDate(p.date)}</td><td>${esc(p.supplier)}</td><td>${p.items.map(i => esc(i.name) + ' ×' + i.qty).join(', ')}</td><td class="num">${rs(p.total)}</td><td class="num">${rs(p.paid)}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">இல்லை</td></tr>';
+}
+
+// ================= EXPENSES =================
+$('eSave').onclick = async () => {
+  const amt = num($('eAmt').value); if (amt <= 0) { toast('தொகை போடவும்'); return; }
+  await save('expenses', { id: uid(), date: $('eDate').value || today(), cat: $('eCat').value, amount: amt, mode: $('eMode').value, note: $('eNote').value.trim() });
+  $('eAmt').value = ''; $('eNote').value = ''; toast('செலவு சேமிக்கப்பட்டது'); render();
+};
+$('eMonth').oninput = () => renderExpenses();
+$('eBody').onclick = async e => { const x = byId('expenses', e.target.dataset.id); if (x && confirm('நீக்கவா?')) { await remove('expenses', x); render(); } };
+function renderExpenses() {
+  const cur = $('eCat').value;
+  $('eCat').innerHTML = S.expCats.map(c => `<option value="${esc(c)}" ${c === cur ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  if (!$('eDate').value) $('eDate').value = today();
+  if (!$('eMonth').value) $('eMonth').value = today().slice(0, 7);
+  const m = $('eMonth').value, list = live('expenses').filter(x => x.date.startsWith(m)).sort((a, b) => b.date.localeCompare(a.date));
+  $('eTotal').textContent = 'மொத்தம் ' + rs(list.reduce((s, x) => s + num(x.amount), 0));
+  $('eBody').innerHTML = list.map(x => `<tr><td>${fmtDate(x.date)}</td><td>${esc(x.cat)}</td><td>${esc(x.note)}</td><td>${MODE[x.mode]}</td><td class="num">${rs(x.amount)}</td><td><button class="x" data-id="${x.id}">✕</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">இல்லை</td></tr>';
+}
+
+// ================= REPORT =================
+$('rpPresets').onclick = e => {
+  const p = e.target.dataset.p; if (!p) return;
+  const d = new Date(), Y = d.getFullYear(), M = d.getMonth();
+  let f = today(), t = today();
+  if (p === 'yday') { const y = new Date(Y, M, d.getDate() - 1); f = t = ymd(y); }
+  if (p === 'week') { f = ymd(new Date(Y, M, d.getDate() - ((d.getDay() + 6) % 7))); }
+  if (p === 'month') f = ymd(new Date(Y, M, 1));
+  if (p === 'lmonth') { f = ymd(new Date(Y, M - 1, 1)); t = ymd(new Date(Y, M, 0)); }
+  if (p === 'year') f = ymd(new Date(Y, 0, 1));
+  $('rpFrom').value = f; $('rpTo').value = t; renderReport();
+};
+['rpFrom', 'rpTo'].forEach(i => $(i).addEventListener('input', () => renderReport()));
+$('rpPrint').onclick = () => printHtml(`${shopHead()}<h3 style="text-align:center">அறிக்கை ${fmtDate($('rpFrom').value)} – ${fmtDate($('rpTo').value)}</h3><div class="rep">${$('rpOut').innerHTML}</div>`, 'ra4');
+function renderReport() {
+  if (!$('rpFrom').value) $('rpFrom').value = today();
+  if (!$('rpTo').value) $('rpTo').value = today();
+  const f = $('rpFrom').value, t = $('rpTo').value, inR = x => x.date >= f && x.date <= t;
+  const bills = live('bills').filter(b => inR(b) && !b.cancelled && !b.opening);
+  const rets = live('returns').filter(inR), exps = live('expenses').filter(inR);
+  const cpays = live('payments').filter(p => inR(p) && p.kind === 'customer'), spays = live('payments').filter(p => inR(p) && p.kind === 'supplier');
+  const purs = live('purchases').filter(inR);
+  const sum = (a, fn) => a.reduce((s, x) => s + num(fn(x)), 0);
+  const sales = sum(bills, b => b.total), gst = sum(bills, b => b.gst), retAmt = sum(rets, r => r.amount);
+  const cost = sum(bills, b => b.items.reduce((s, i) => s + num(i.cost) * i.qty, 0)) - sum(rets, r => r.items.reduce((s, i) => s + num(i.cost) * i.qty, 0));
+  const gross = sales - gst - retAmt - cost, expT = sum(exps, x => x.amount), net = gross - expT;
+  const pc = k => sum(bills, b => b.pay?.[k]);
+  const credit = sum(bills, b => b.due), recv = sum(cpays, p => p.amount);
+  const cashIn = pc('cash') + sum(cpays.filter(p => p.mode === 'cash'), p => p.amount)
+    - sum(rets.filter(r => r.mode === 'cash' || r.mode === 'exchange'), r => r.amount) - sum(exps.filter(x => x.mode === 'cash'), x => x.amount)
+    - sum(purs.filter(p => p.mode === 'cash'), p => p.paid) - sum(spays.filter(p => p.mode === 'cash'), p => p.amount);
+  const items = sum(bills, b => b.items.reduce((s, i) => s + i.qty, 0));
+  // groups
+  const grp = (keyFn) => { const m = {}; bills.forEach(b => b.items.forEach(i => { const k = keyFn(i, b) || 'மற்றவை'; m[k] = m[k] || { q: 0, s: 0 }; m[k].q += i.qty; m[k].s += i.qty * i.rate; })); return Object.entries(m).sort((a, b) => b[1].s - a[1].s); };
+  const bars = (rows, lim = 10) => { const mx = Math.max(1, ...rows.map(r => r[1].s)); return rows.slice(0, lim).map(([k, v]) => `<tr><td>${esc(k)}</td><td style="width:40%"><div class="bar" style="width:${(v.s / mx * 100).toFixed(1)}%"></div></td><td class="num">${v.q}</td><td class="num">${rs(v.s)}</td></tr>`).join('') || '<tr><td class="muted">-</td></tr>'; };
+  const staff = {}; bills.forEach(b => { const k = b.staff || '-'; staff[k] = staff[k] || { q: 0, s: 0 }; staff[k].q++; staff[k].s += b.total; });
+  const days = {}; bills.forEach(b => { days[b.date] = (days[b.date] || 0) + b.total; });
+  const dayRows = Object.entries(days).sort(); const dmx = Math.max(1, ...dayRows.map(d => d[1]));
+  const expCat = {}; exps.forEach(x => { expCat[x.cat] = (expCat[x.cat] || 0) + num(x.amount); });
+  const low = live('products').filter(p => num(p.stock) <= num(p.min));
+  $('rpOut').innerHTML = `
+  <div class="stats">
+    <div class="stat hl">விற்பனை<b>${rs(sales)}</b><span class="muted">${bills.length} பில் · ${items} பொருள்</span></div>
+    <div class="stat">நிகர லாபம்<b style="color:${net >= 0 ? 'var(--ok)' : 'var(--bad)'}">${rs(net)}</b><span class="muted">மொத்த லாபம் ${rs(gross)} − செலவு ${rs(expT)}</span></div>
+    <div class="stat">கல்லாப்பெட்டியில் ரொக்கம்<b>${rs(cashIn)}</b><span class="muted">ரொக்க வரவு − ரொக்க செலவு</span></div>
+    <div class="stat">சராசரி பில்<b>${rs(bills.length ? sales / bills.length : 0)}</b></div>
+  </div>
+  <div class="stats">
+    <div class="stat">💵 ரொக்கம்<b>${rs(pc('cash'))}</b></div><div class="stat">📱 UPI<b>${rs(pc('upi'))}</b></div><div class="stat">💳 கார்டு<b>${rs(pc('card'))}</b></div>
+    <div class="stat">📒 கடன் கொடுத்தது<b>${rs(credit)}</b></div><div class="stat">கடன் வசூல்<b>${rs(recv)}</b></div>
+    <div class="stat">↩️ திருப்பம்<b>${rs(retAmt)}</b><span class="muted">${rets.length} முறை</span></div>
+    <div class="stat">GST<b>${rs(gst)}</b></div><div class="stat">பொருள் வாங்கிய விலை<b>${rs(cost)}</b></div>
+    <div class="stat">கொள்முதல்<b>${rs(sum(purs, p => p.total))}</b></div><div class="stat">செலவுகள்<b>${rs(expT)}</b></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><b>நாள் வாரியான விற்பனை</b><table>${dayRows.map(([d, v]) => `<tr><td>${fmtDate(d)}</td><td style="width:55%"><div class="bar" style="width:${(v / dmx * 100).toFixed(1)}%"></div></td><td class="num">${rs(v)}</td></tr>`).join('') || '<tr><td class="muted">-</td></tr>'}</table></div>
+    <div class="card"><b>அதிகம் விற்ற பொருட்கள்</b><table>${bars(grp(i => i.name + (i.size ? ' (' + i.size + ')' : '')))}</table></div>
+    <div class="card"><b>வகை வாரியாக</b><table>${bars(grp(i => i.cat))}</table></div>
+    <div class="card"><b>ஊழியர் வாரியாக</b><table>${Object.entries(staff).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v.q} பில்</td><td class="num">${rs(v.s)}</td></tr>`).join('') || '<tr><td class="muted">-</td></tr>'}</table></div>
+    <div class="card"><b>செலவு வகை</b><table>${Object.entries(expCat).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${rs(v)}</td></tr>`).join('') || '<tr><td class="muted">-</td></tr>'}</table></div>
+    <div class="card"><b>குறைந்த இருப்பு (${low.length})</b><table>${low.slice(0, 30).map(p => `<tr><td>${esc(p.name)} ${esc(p.size)}</td><td class="num" style="color:var(--bad)">${num(p.stock)}</td></tr>`).join('') || '<tr><td class="muted">எல்லாம் இருப்பில் உள்ளது 👍</td></tr>'}</table></div>
+  </div>
+  <div class="row"><button class="btn sec" onclick="exportBills()">⬇️ பில்கள் Excel (CSV)</button><button class="btn sec" onclick="exportItems()">⬇️ விற்ற பொருட்கள் Excel (CSV)</button></div>`;
+}
+function rangeBills() { const f = $('rpFrom').value, t = $('rpTo').value; return live('bills').filter(b => b.date >= f && b.date <= t && !b.opening); }
+function exportBills() {
+  download(`bills-${$('rpFrom').value}-${$('rpTo').value}.csv`, toCsv([['பில் எண்', 'தேதி', 'நேரம்', 'வாடிக்கையாளர்', 'போன்', 'விற்றவர்', 'மொத்தம்', 'தள்ளுபடி', 'GST', 'செலுத்தியது', 'ரொக்கம்', 'UPI', 'கார்டு', 'கடன்', 'நிலை'],
+    ...rangeBills().map(b => [b.no, fmtDate(b.date), b.time, b.customer, b.phone, b.staff, b.total, b.disc, b.gst, b.paid, b.pay.cash, b.pay.upi, b.pay.card, b.due, b.cancelled ? 'ரத்து' : ''])]));
+}
+function exportItems() {
+  const rows = [['பில் எண்', 'தேதி', 'குறியீடு', 'பொருள்', 'வகை', 'சைஸ்', 'எண்ணிக்கை', 'விலை', 'தொகை', 'வாங்கிய விலை']];
+  rangeBills().filter(b => !b.cancelled).forEach(b => b.items.forEach(i => rows.push([b.no, fmtDate(b.date), i.code, i.name, i.cat, i.size, i.qty, i.rate, i.qty * i.rate, i.cost])));
+  download(`items-${$('rpFrom').value}-${$('rpTo').value}.csv`, toCsv(rows));
+}
+
+// ================= SETTINGS =================
+function fillSettings() {
+  $('stName').value = S.name; $('stAddr').value = S.addr; $('stPhone').value = S.phone; $('stGstin').value = S.gstin; $('stUpi').value = S.upi; $('stFooter').value = S.footer;
+  $('stGstMode').value = S.gstMode; $('stGst').value = S.gst; $('stPrinter').value = S.printer; $('stDevice').value = S.device;
+  $('stStaff').value = S.staff.join(', '); $('stPin').value = S.pin; $('stExpCats').value = S.expCats.join(', ');
+  $('stUrl').value = S.url ? S.url + (S.key ? '#' + S.key : '') : '';
+}
+const splitList = v => v.split(',').map(s => s.trim()).filter(Boolean);
+$('stSave').onclick = async () => {
+  Object.assign(S, {
+    name: $('stName').value.trim() || 'Dress Shop', addr: $('stAddr').value.trim(), phone: $('stPhone').value.trim(), gstin: $('stGstin').value.trim(),
+    upi: $('stUpi').value.trim(), footer: $('stFooter').value.trim(), gstMode: $('stGstMode').value, gst: num($('stGst').value), printer: $('stPrinter').value,
+    device: ($('stDevice').value.trim() || 'A').toUpperCase(), staff: splitList($('stStaff').value).length ? splitList($('stStaff').value) : ['உரிமையாளர்'],
+    pin: $('stPin').value.trim(), expCats: splitList($('stExpCats').value).length ? splitList($('stExpCats').value) : DEFAULTS.expCats
+  });
+  await saveSettings(); renderCart(); toast('அமைப்புகள் சேமிக்கப்பட்டது ✓');
+};
+$('stLogo').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image(); img.src = URL.createObjectURL(f); await img.decode();
+  const k = Math.min(1, 200 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  S.logo = c.toDataURL('image/png'); await saveSettings(); toast('லோகோ சேமிக்கப்பட்டது');
+};
+$('stLogoDel').onclick = async () => { S.logo = ''; await saveSettings(); };
+$('stUrlSave').onclick = async () => {
+  const v = $('stUrl').value.trim();
+  if (!v) { S.url = ''; S.key = ''; await saveSettings(); return; }
+  const [url, key] = v.split('#');
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) { toast('இது Google Script இணைப்பு போல் இல்லை. சரிபார்க்கவும்.'); return; }
+  S.url = url; S.key = key || S.key || (uid() + uid()); await saveSettings(); fillSettings();
+  toast('இணைப்பு சேமிக்கப்பட்டது. அனுப்புகிறது...'); syncNow(true);
+};
+$('stSyncNow').onclick = () => syncNow(true);
+$('stPull').onclick = () => pullAll(true);
+$('stBackup').onclick = () => download(`dressshop-backup-${today()}.json`, JSON.stringify({ app: 'dressshop', v: 2, S, meta, D }), 'application/json');
+$('stRestore').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; e.target.value = '';
+  try {
+    const d = JSON.parse((await f.text()).replace(/^\ufeff/, ''));
+    if (d.app !== 'dressshop' || !d.D) throw 0;
+    if (!confirm('இப்போது உள்ள data முழுவதும் backup-ல் உள்ளதாக மாறும். தொடரவா?')) return;
+    for (const t of TYPES) { const old = await idbAll(t); await idbWrite(t, d.D[t] || [], old.map(o => o.id)); D[t] = d.D[t] || []; }
+    S = { ...DEFAULTS, ...d.S }; meta = d.meta || {};
+    await idbWrite('meta', [{ id: 'settings', v: S }, ...Object.entries(meta).map(([id, v]) => ({ id, v }))]);
+    fillSettings(); render(); toast('மீட்டெடுக்கப்பட்டது ✓');
+  } catch { toast('தவறான backup கோப்பு'); }
+};
+$('stDemoDel').onclick = async () => {
+  const demo = live('products').filter(p => p.demo); if (!demo.length) { toast('மாதிரி பொருள் இல்லை'); return; }
+  if (!confirm(demo.length + ' மாதிரி பொருட்களை நீக்கவா?')) return;
+  for (const p of demo) await remove('products', p); render(); toast('நீக்கப்பட்டது');
+};
+
+// ================= ONLINE SYNC =================
+let syncing = false, syncTimer = null, lastSync = null, lastErr = '';
+function scheduleSync() { clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(false), 3000); updatePills(); }
+async function callSheet(payload) {
+  // text/plain keeps this a "simple" request, which Google Apps Script accepts without a CORS preflight.
+  const res = await fetch(S.url, { method: 'POST', body: JSON.stringify({ key: S.key, device: S.device, ...payload }), redirect: 'follow' });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error || 'பிழை');
+  return out;
+}
+async function syncNow(manual) {
+  if (syncing) return;
+  if (!S.url) { if (manual) toast('முதலில் Google Sheet இணைப்பை போடவும் ("உதவி" பார்க்கவும்)'); updatePills(); return; }
+  if (!navigator.onLine) { if (manual) toast('இணையம் இல்லை. இணையம் வந்ததும் தானாக அனுப்பும்.'); updatePills(); return; }
+  if (!outbox.size) { if (manual) toast('எல்லாம் ஏற்கனவே ஆன்லைனில் உள்ளது ✓'); lastErr = ''; updatePills(); return; }
+  syncing = true; updatePills();
+  try {
+    while (outbox.size) {
+      const batch = [...outbox.values()].sort((a, b) => a.ts - b.ts).slice(0, 150);
+      await callSheet({ action: 'push', records: batch.map(b => ({ type: b.type, data: b.data })) });
+      const done = batch.filter(b => outbox.get(b.id)?.ts === b.ts).map(b => b.id); // skip ones edited meanwhile
+      done.forEach(k => outbox.delete(k)); await idbWrite('outbox', [], done);
+    }
+    lastSync = new Date(); lastErr = '';
+    if (manual) toast('எல்லாம் ஆன்லைனில் சேமிக்கப்பட்டது ✓');
+  } catch (e) {
+    lastErr = String(e.message || e); console.warn('sync', e);
+    if (manual) toast('அனுப்ப முடியவில்லை: ' + lastErr, 5000);
+  } finally { syncing = false; updatePills(); if (tab === 'bills') renderBills(); }
+}
+async function pullAll(manual) {
+  if (!S.url) { toast('முதலில் Google Sheet இணைப்பை போடவும்'); return; }
+  if (!navigator.onLine) { toast('இணையம் இல்லை'); return; }
+  if (manual && !confirm('ஆன்லைனில் உள்ள data இந்த கணினியில் சேரும் (புதியது மட்டும் மாறும்). தொடரவா?')) return;
+  toast('ஆன்லைனில் இருந்து எடுக்கிறது...', 10000);
+  try {
+    const out = await callSheet({ action: 'pull' });
+    let n = 0;
+    // A fresh device has only the untouched sample items: drop them when the shop's real stock comes from online.
+    const remoteP = new Set((out.data?.products || []).map(p => p.id));
+    if (remoteP.size) {
+      const drop = D.products.filter(p => p.demo && !remoteP.has(p.id));
+      if (drop.length) { D.products = D.products.filter(p => !drop.includes(p)); await idbWrite('products', [], drop.map(p => p.id)); const ks = drop.map(p => 'products|' + p.id); ks.forEach(k => outbox.delete(k)); await idbWrite('outbox', [], ks); }
+    }
+    for (const t of TYPES) {
+      const puts = [];
+      for (const r of out.data?.[t] || []) {
+        const cur = byId(t, r.id);
+        if (!cur || num(r.updated) > num(cur.updated)) { if (cur) Object.keys(cur).forEach(k => delete cur[k]); cur ? Object.assign(cur, r) : D[t].push(r); puts.push(r); n++; }
+      }
+      if (puts.length) await idbWrite(t, puts);
+    }
+    // keep bill numbers moving forward
+    const mySeq = Math.max(0, ...live('bills').filter(b => b.no.startsWith((S.device || 'A') + '-')).map(b => parseInt(b.no.split('-')[1]) || 0));
+    if (mySeq > num(meta.billSeq)) await setMeta('billSeq', mySeq);
+    render(); toast(`${n} பதிவுகள் எடுக்கப்பட்டது ✓`);
+  } catch (e) { toast('எடுக்க முடியவில்லை: ' + (e.message || e), 5000); }
+}
+function updatePills() {
+  const on = navigator.onLine;
+  $('netPill').textContent = on ? '● இணையம் உள்ளது' : '● இணையம் இல்லை'; $('netPill').className = 'pill ' + (on ? 'on' : 'off');
+  const n = outbox.size;
+  $('syncPill').textContent = !S.url ? 'ஆன்லைன் இணைக்கவில்லை' : syncing ? 'அனுப்புகிறது...' : n ? `${n} அனுப்ப காத்திருக்கு` : 'ஆன்லைனில் சேமிப்பு ✓';
+  $('syncPill').className = 'pill ' + (!S.url ? '' : n ? '' : 'on');
+  const info = $('stSyncInfo');
+  if (info) info.textContent = (S.url ? `இணைக்கப்பட்டது. ` : '') + (lastSync ? `கடைசியாக அனுப்பியது: ${hm(lastSync)}. ` : '') + (n ? `${n} பதிவுகள் காத்திருக்கு. ` : '') + (lastErr ? `பிழை: ${lastErr}` : '');
+}
+window.addEventListener('online', () => { updatePills(); syncNow(false); });
+window.addEventListener('offline', updatePills);
+setInterval(() => syncNow(false), 120000);
+
+// ================= RENDER =================
+function render() {
+  $('shopTitle').textContent = S.name; $('lockTitle').textContent = S.name; document.title = S.name + ' - பில்லிங்';
+  $('hdrLogo').classList.toggle('hidden', !S.logo); if (S.logo) $('hdrLogo').src = S.logo;
+  const tb = live('bills').filter(b => b.date === today() && !b.cancelled && !b.opening);
+  { const t = billTotals(cart, $('bDisc').value, $('bDiscType').value); $('mbTotal').textContent = rs(t.total); }
+  $('todayPill').textContent = `இன்று ${rs(tb.reduce((s, b) => s + b.total, 0))} · ${tb.length} பில்`;
+  $('prodList').innerHTML = live('products').map(p => `<option value="${esc(prodLabel(p))}">${rs(p.price)} · இருப்பு ${num(p.stock)}</option>`).join('');
+  $('custList').innerHTML = live('customers').filter(c => c.phone).map(c => `<option value="${esc(c.phone)}">${esc(c.name)}</option>`).join('');
+  const st = $('bStaff').value;
+  $('bStaff').innerHTML = S.staff.map(s => `<option value="${esc(s)}" ${s === st ? 'selected' : ''}>${esc(s)}</option>`).join('');
+  // quick picks: most sold items
+  const cnt = {}; live('bills').slice(-300).forEach(b => b.items.forEach(i => cnt[i.pid] = (cnt[i.pid] || 0) + i.qty));
+  const quick = live('products').sort((a, b) => (cnt[b.id] || 0) - (cnt[a.id] || 0)).slice(0, 8);
+  $('quickItems').innerHTML = quick.map(p => `<button data-pid="${p.id}">${esc(p.name)} ${esc(p.size)} · ${rs(p.price)}</button>`).join('');
+  ({ bills: renderBills, stock: renderStock, customers: renderCustomers, returns: renderReturns, purchase: renderPurchase, expense: renderExpenses, report: renderReport, settings: fillSettings })[tab]?.();
+  updatePills();
+}
+$('quickItems').onclick = e => { const p = byId('products', e.target.dataset.pid); if (p) addToCart(p, 1); };
+
+// ================= START =================
+function unlock() {
+  if (!S.pin) return;
+  $('lock').classList.remove('hidden'); $('lockPin').value = ''; $('lockPin').focus();
+}
+$('lockGo').onclick = () => { if ($('lockPin').value === S.pin) $('lock').classList.add('hidden'); else { toast('தவறான எண்'); $('lockPin').value = ''; } };
+$('lockPin').addEventListener('keydown', e => { if (e.key === 'Enter') $('lockGo').click(); });
+
+(async function start() {
+  try { idb = await openDB(); }
+  catch (e) { document.body.innerHTML = '<h2 style="padding:20px">இந்த browser-ல் data சேமிக்க முடியவில்லை. Google Chrome-ல் திறக்கவும்.</h2>'; return; }
+  for (const t of TYPES) D[t] = await idbAll(t);
+  (await idbAll('outbox')).forEach(o => outbox.set(o.id, o));
+  (await idbAll('meta')).forEach(m => { if (m.id !== 'settings') meta[m.id] = m.v; else S = m.v; });
+  S = { ...DEFAULTS, ...S };
+  if (!meta.started) {
+    await setMeta('started', 1);
+    const demo = [['S101', 'காட்டன் புடவை', 'புடவை', 'Free', 'சிவப்பு', 600, 850, 20], ['S102', 'பட்டு புடவை', 'புடவை', 'Free', 'பச்சை', 2800, 3999, 6],
+      ['C201', 'சுடிதார் செட்', 'சுடிதார்', 'M', 'நீலம்', 800, 1200, 12], ['C202', 'சுடிதார் செட்', 'சுடிதார்', 'L', 'நீலம்', 800, 1200, 10],
+      ['K301', 'குழந்தை பிராக்', 'குழந்தைகள்', '4-5Y', 'மஞ்சள்', 280, 450, 15], ['M401', 'ஆண்கள் சட்டை', 'ஆண்கள்', 'L', 'வெள்ளை', 420, 699, 4],
+      ['M402', 'வேட்டி', 'ஆண்கள்', 'Free', 'வெள்ளை', 250, 399, 25], ['N501', 'நைட்டி', 'நைட்டி', 'XL', 'பூ டிசைன்', 180, 299, 3]];
+    for (const [code, name, cat, size, color, cost, price, stock] of demo) await save('products', { id: uid(), code, name, cat, size, color, cost, price, stock, min: 3, demo: true });
+    await idbWrite('meta', [{ id: 'settings', v: S }]);
+  }
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  $('langBtn').onclick = () => setLang(LANG === 'en' ? 'ta' : 'en'); setLang(LANG);
+  render(); renderCart(); unlock();
+  if (S.url && navigator.onLine) syncNow(false);
+})();
+
+</script>
+</body>
+</html>
