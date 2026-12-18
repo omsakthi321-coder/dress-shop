@@ -71,7 +71,7 @@ td .btn { margin:2px 0; }
 .lock { background:var(--brand); }
 .mbox { background:#fff; border-radius:14px; padding:18px; width:min(640px,100%); max-height:90vh; overflow:auto; position:relative; }
 .mclose { position:absolute; right:8px; top:8px; border:0; background:#eee; border-radius:50%; width:36px; height:36px; font-size:16px; cursor:pointer; }
-#toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:#2a2226; color:#fff; padding:12px 18px; border-radius:10px; display:none; z-index:30; max-width:90vw; }
+#toast { pointer-events:none; position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:#2a2226; color:#fff; padding:12px 18px; border-radius:10px; display:none; z-index:30; max-width:90vw; }
 .help h2 { color:var(--brand); margin-top:22px; } .help li { margin:6px 0; } .help code { background:#f3ecef; padding:2px 6px; border-radius:4px; word-break:break-all; }
 #print { display:none; }
 @media print {
@@ -105,6 +105,12 @@ body.lang-en .ta-only, body:not(.lang-en) .en-only { display:none !important; }
   #quickItems { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; } #quickItems button { flex:none; }
 }
 
+.thumb { width:40px; height:40px; object-fit:cover; border-radius:6px; vertical-align:middle; margin-right:6px; background:#eee; }
+.thumb.big { width:90px; height:90px; display:block; margin-bottom:4px; }
+.badge { background:#e4002b; color:#fff; border-radius:10px; padding:0 7px; font-size:12px; margin-left:4px; }
+.order { border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px; }
+.order.isnew { border-color:var(--brand2); box-shadow:0 0 0 2px #f3d3e2; }
+
 </style>
 </head>
 <body>
@@ -124,6 +130,7 @@ body.lang-en .ta-only, body:not(.lang-en) .en-only { display:none !important; }
   <button data-tab="returns">↩️ திருப்பம்</button>
   <button data-tab="purchase">📦 கொள்முதல்</button>
   <button data-tab="expense">💸 செலவு</button>
+  <button data-tab="orders">🛒 ஆன்லைன் ஆர்டர் <span id="ordBadge" class="badge hidden"></span></button>
   <button data-tab="report">📊 அறிக்கை</button>
   <button data-tab="settings">⚙️ அமைப்பு</button>
   <button data-tab="help">❓ உதவி</button>
@@ -225,6 +232,9 @@ body.lang-en .ta-only, body:not(.lang-en) .en-only { display:none !important; }
       <label>விற்கும் விலை ₹ *<input id="sPrice" type="number" min="0"></label>
       <label>இருப்பு எண்ணிக்கை<input id="sStock" type="number"></label>
       <label>குறைந்த இருப்பு எச்சரிக்கை<input id="sMin" type="number" value="3"></label>
+      <label>விளக்கம் (online கடையில் வரும்)<input id="sDesc" placeholder="உதா: மென்மையான காட்டன், தினசரி உடுத்த"></label>
+      <label>படம் (photo)<input id="sPhoto" type="file" accept="image/*"></label>
+      <div><img id="sPhotoPrev" class="thumb big hidden" alt=""><label class="chk"><input type="checkbox" id="sOnline" checked> online கடையில் காட்டு</label></div>
     </div>
     <div class="row" style="margin-top:8px">
       <button class="btn" id="sSave">சேமி</button>
@@ -352,6 +362,21 @@ body.lang-en .ta-only, body:not(.lang-en) .en-only { display:none !important; }
   </div>
 </section>
 
+<!-- ===== ONLINE ORDERS ===== -->
+<section id="tab-orders" class="hidden">
+  <div class="card">
+    <b>🛍️ உங்கள் online கடை</b>
+    <div id="shopLinkBox" class="muted" style="margin-top:6px"></div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <select id="oFilter"><option value="open">புதிய & நடப்பு ஆர்டர்கள்</option><option value="all">எல்லா ஆர்டர்களும்</option></select>
+      <button class="btn sec" id="oRefresh" style="flex:0 0 auto">🔄 புதிய ஆர்டர் பார்</button>
+    </div>
+    <div id="oList" style="margin-top:10px"></div>
+  </div>
+</section>
+
 <!-- ===== REPORT ===== -->
 <section id="tab-report" class="hidden">
   <div class="card">
@@ -376,6 +401,7 @@ body.lang-en .ta-only, body:not(.lang-en) .en-only { display:none !important; }
       <label>கடை பெயர்<input id="stName"></label>
       <label>முகவரி<input id="stAddr"></label>
       <label>போன்<input id="stPhone"></label>
+      <label>ஆர்டர் வர WhatsApp எண்<input id="stWa" inputmode="tel" placeholder="உதா: 9876543210"></label>
       <label>GSTIN (இருந்தால்)<input id="stGstin"></label>
       <label>UPI ID (QR-க்கு)<input id="stUpi" placeholder="உதா: shop@okaxis"></label>
       <label>பில் கடைசி வரி<input id="stFooter"></label>
@@ -455,6 +481,13 @@ body.lang-en .ta-only, body:not(.lang-en) .en-only { display:none !important; }
 </ol>
 <p>அவ்வளவுதான்! இனி இணையம் இருக்கும்போது ஒவ்வொரு பில்லும் Google Sheet-க்கு தானாக போகும். இணையம் இல்லாதபோது இங்கே சேமித்து, இணையம் வந்ததும் அனுப்பும். மேலே "ஆன்லைனில் சேமிப்பு ✓" என்று தெரிந்தால் எல்லாம் போய்விட்டது.</p>
 <p><b>இரண்டாவது கணினி / மொபைல்:</b> முதல் கணினியின் அமைப்பு பக்கத்தில் உள்ள முழு இணைப்பையும் (# குறிக்கு பின் உள்ளதோடு சேர்த்து) copy செய்து, இரண்டாவதில் paste செய்யவும். பில் எழுத்தை "B" என மாற்றவும். பிறகு "ஆன்லைனில் இருந்து data எடு" அழுத்தவும்.</p>
+<h2>🛍️ Online கடை (customer பார்த்து ஆர்டர் செய்ய)</h2>
+<ol>
+<li>Google Sheet இணைத்த பிறகு, <b>🛒 ஆன்லைன் ஆர்டர்</b> பக்கத்தில் உங்கள் online கடை link வரும். அதை WhatsApp / Instagram / Facebook-ல் பகிருங்கள்.</li>
+<li><b>சரக்கு</b> பக்கத்தில் ஒவ்வொரு dress-க்கும் photo, விளக்கம் போடுங்கள். "online கடையில் காட்டு" tick இருந்தால் மட்டும் customer-க்கு தெரியும். Photo உங்கள் Google Drive-ல் "Dress Shop Photos" folder-ல் சேமிக்கப்படும்.</li>
+<li>Customer ஆர்டர் செய்தால் இங்கே சிவப்பு எண் வரும். "பில்லாக மாற்று" அழுத்தினால் பில் தயார்.</li>
+<li>அமைப்பில் UPI ID, WhatsApp எண் போட்டால் customer-க்கு UPI QR, WhatsApp button வரும்.</li>
+</ol>
 <h2>📱 மொபைலில் App போல வைக்க</h2>
 <ol>
 <li>மொபைலில் Chrome-ல் இந்த site இணைப்பை திறக்கவும்.</li>
@@ -500,6 +533,13 @@ body.lang-en .ta-only, body:not(.lang-en) .en-only { display:none !important; }
 </ol>
 <p>Done. Whenever internet is on, every bill goes to the Google Sheet. Offline bills are kept here and sent when the internet returns. "Saved online ✓" at the top means everything has gone.</p>
 <p><b>Second computer / phone:</b> copy the full link from the first device's Settings (including the part after #), paste it on the second, change the bill letter to "B", then press "Get data from online".</p>
+<h2>🛍️ Online shop (customers browse and order)</h2>
+<ol>
+<li>After connecting the Google Sheet, your online shop link appears on the <b>🛒 Online Orders</b> page. Share it on WhatsApp / Instagram / Facebook.</li>
+<li>On the <b>Stock</b> page add a photo and description for each dress. Only items ticked "Show in online shop" are visible. Photos are saved in your Google Drive folder "Dress Shop Photos".</li>
+<li>New orders show a red count here. "Make bill" turns an order into a bill.</li>
+<li>Set your UPI ID and WhatsApp number in Settings so customers get a UPI QR and a WhatsApp button.</li>
+</ol>
 <h2>📱 Use on mobile like an app</h2>
 <ol>
 <li>Open this site's link in Chrome on the phone.</li>
@@ -540,6 +580,78 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    on screen (text, placeholders, titles) is swapped for its English phrase from this list.
    Text inside .ta-only / .en-only blocks is written separately for each language. */
 const EN = {
+'ஆர்டர் அனுப்பியதும் கடையிலிருந்து உங்களை தொடர்பு கொள்வார்கள்': 'The shop will contact you after you send the order',
+'இணையத்தை சரிபார்த்து மீண்டும் திறக்கவும்': 'Check your internet and open again',
+'இப்போது உள்ள பில் அழிக்கப்படும்': 'The current bill will be cleared',
+'களை பார்த்து ஆர்டர் செய்யலாம்': 'es and order on this link',
+'முதலில் சைஸ் தேர்வு செய்யவும்': 'Please choose a size first',
+'சரியான போன் எண் போடவும்': 'Enter a valid phone number',
+'ல் இப்போதே பணம் செலுத்த': ' – pay now',
+'ஆர்டர் அனுப்பப்பட்டது': 'Order sent',
+'வீட்டுக்கு அனுப்பவும்': 'Deliver to home',
+'ல் ஆர்டர் அனுப்பவும்': ': send the order',
+'படம் இணையம் வந்ததும்': 'Photo will go',
+'ஆர்டர் செய்யுங்கள்': 'order',
+'புதிய ஆர்டர் இல்லை': 'No new orders',
+'கடையில் வாங்குவேன்': 'I will pick up at shop',
+'ல் கடைக்கு அனுப்பு': ': send to shop',
+'ல் சேர்க்கப்பட்டது': ' – added',
+'கடையில் வாங்குவார்': 'Pickup at shop',
+'மென்மையான காட்டன்': 'soft cotton',
+'புதிய ஆர்டர் பார்': 'Check new orders',
+'எல்லா ஆர்டர்களும்': 'All orders',
+'நடப்பு ஆர்டர்கள்': 'open orders',
+'உதவி பார்க்கவும்': 'see Help',
+'ஏற்ற முடியவில்லை': 'Could not load',
+'ல் உங்கள் ஆர்டர்': ': your order',
+'முழுமையாக இல்லை': 'is incomplete',
+'கடையிடம் சரியான': 'Ask the shop for the correct',
+'ஆன்லைன் ஆர்டர்': 'Online Orders',
+'விரைவில் புதிய': 'New',
+'எங்கள் கடையின்': 'see our shop',
+'கடையில் காட்டு': 'Show in online shop',
+'பில்லாக மாற்று': 'Make bill',
+'முகவரி போடவும்': 'Enter address',
+'ஆர்டர் அனுப்பு': 'Send order',
+'கடையில் வரும்': 'shown in online shop',
+'இருப்பு இல்லை': 'Out of stock',
+'அனுப்பியாச்சு': 'Shipped',
+'இணைய பிரச்சனை': 'Internet problem',
+'தினசரி உடுத்த': 'daily wear',
+'உங்கள் பெயர்': 'Your name',
+'ஆர்டர் இல்லை': 'No orders',
+'புதிய ஆர்டர்': 'new order',
+'ல் பாருங்கள்': ' online –',
+'க்கு போகும்': 'online when internet is back',
+'ஆர்டர் எண்': 'Order no',
+'வீட்டுக்கு': 'Deliver to',
+'இணைக்கவும்': 'connect',
+'வர முதலில்': 'To get the online shop link, first',
+'ஏற்றுகிறது': 'Loading',
+'கள் வரும்': 'es coming soon',
+'கேளுங்கள்': 'link',
+'ல் உங்கள்': ' – your',
+'தேடுங்கள்': 'search',
+'ஆர்டர் வர': 'Orders to',
+'முடிந்தது': 'Done',
+'கிடைத்தது': 'received',
+'ல் பகிர்': 'Share on',
+'விளக்கம்': 'Description',
+'மொபைலில்': 'on mobile',
+'போன் எண்': 'Phone number',
+'இந்த கடை': 'This shop',
+'கள் இந்த': 's can see your dress',
+'எல்லாம்': 'All',
+'ல் சேர்': ' – Add',
+'உங்கள்': 'Your',
+'ஆர்டர்': 'Order',
+'ல் திற': ' – open',
+'உறுதி': 'Confirmed',
+'புதிய': 'New',
+'ஆச்சு': 'done',
+'படம்': 'Photo',
+'களை': 'es',
+'கடை': 'shop',
 'திருப்பிய தொகை தள்ளுபடியாக போடப்பட்டுள்ளது': 'the returned amount is put as discount',
 'பில்லில் போன் எண் போட்டால் தானாக சேரும்': 'They are added automatically when you enter a phone number on a bill',
 'இந்த குறியீடு வேறு பொருளுக்கு உள்ளது': 'This code belongs to another item',
@@ -885,6 +997,33 @@ const EN = {
 };
 // Whole-sentence overrides that read better than word-by-word (checked before splitting into runs).
 const EN_FULL = {
+  'Cart-ல் சேர்': 'Add to cart',
+  '🛒 Cart-ல் சேர்': '🛒 Add to cart',
+  'Cart-ல் சேர்க்கப்பட்டது ✓': 'Added to cart ✓',
+  '🛒 Cart பார் / ஆர்டர்': '🛒 View cart / Order',
+  '🛒 உங்கள் Cart': '🛒 Your cart',
+  '🔍 dress தேடுங்கள் (உதா: புடவை, சுடிதார்)': '🔍 Search dresses (e.g. saree, churidar)',
+  'UPI-ல் இப்போதே பணம் செலுத்த': 'Pay now by UPI',
+  '💬 WhatsApp-ல் கடைக்கு அனுப்பு': '💬 Send to shop on WhatsApp',
+  '📱 UPI app-ல் திற (மொபைலில்)': '📱 Open UPI app (on mobile)',
+  'WhatsApp-ல் ஆர்டர் அனுப்பவும்:': 'Please send the order on WhatsApp:',
+  'விரைவில் புதிய dress-கள் வரும்!': 'New dresses coming soon!',
+  'இந்த கடை link முழுமையாக இல்லை. கடையிடம் சரியான link கேளுங்கள்.': 'This shop link is incomplete. Please ask the shop for the correct link.',
+  'online கடையில் காட்டு': 'Show in online shop',
+  'விளக்கம் (online கடையில் வரும்)': 'Description (shown in online shop)',
+  'படம் (photo)': 'Photo',
+  '🛍️ உங்கள் online கடை': '🛍️ Your online shop',
+  'WhatsApp-ல் பகிர்': 'Share on WhatsApp',
+  'Copy ஆச்சு ✓': 'Copied ✓',
+  'Customer-கள் இந்த link-ல் உங்கள் dress-களை பார்த்து ஆர்டர் செய்யலாம்:': 'Customers can see your dresses and order on this link:',
+  'Online கடை link வர முதலில் Google Sheet இணைக்கவும் (❓ உதவி பார்க்கவும்).': 'To get the online shop link, first connect the Google Sheet (see ❓ Help).',
+  'ஆர்டர் வர WhatsApp எண்': 'WhatsApp number for orders',
+  'புதிய & நடப்பு ஆர்டர்கள்': 'New & open orders',
+  'படம் இணையம் வந்ததும் online-க்கு போகும்': 'Photo will go online when internet is back',
+  'ஏற்ற முடியவில்லை. இணையத்தை சரிபார்த்து மீண்டும் திறக்கவும்.': 'Could not load. Check your internet and open again.',
+  'ஆர்டர் அனுப்பியதும் கடையிலிருந்து உங்களை தொடர்பு கொள்வார்கள்.': 'The shop will contact you after you send the order.',
+  'போன் எண் (WhatsApp) *': 'Phone number (WhatsApp) *',
+  'உங்கள் பெயர் *': 'Your name *',
   'GST இல்லை': 'No GST',
   'விலையில் GST சேர்ந்துள்ளது': 'Price includes GST',
   'விலைக்கு மேல் GST சேர்': 'Add GST on top of price',
@@ -972,7 +1111,9 @@ function toast(msg, ms = 2600) { const t = $('toast'); t.textContent = tr(msg); 
 const MODE = { cash: 'ரொக்கம்', upi: 'UPI', card: 'கார்டு', credit: 'கடன்', split: 'பிரித்து', bank: 'வங்கி' };
 
 // ---------------- storage ----------------
-const TYPES = ['products', 'bills', 'customers', 'payments', 'purchases', 'suppliers', 'expenses', 'returns'];
+const TYPES = ['products', 'bills', 'customers', 'payments', 'purchases', 'suppliers', 'expenses', 'returns', 'orders', 'shop'];
+const SITE = 'https://omsakthi321-coder.github.io/dress-shop/';
+const photoUrl = id => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w800`;
 const D = Object.fromEntries(TYPES.map(t => [t, []]));
 let outbox = new Map();          // key "type|id" -> {id, type, data, ts}
 let S = {};                      // settings
@@ -981,7 +1122,7 @@ let idb = null;
 
 function openDB() {
   return new Promise((res, rej) => {
-    const r = indexedDB.open('dressshop', 1);
+    const r = indexedDB.open('dressshop', 2);
     r.onupgradeneeded = () => { const d = r.result; [...TYPES, 'outbox', 'meta'].forEach(s => { if (!d.objectStoreNames.contains(s)) d.createObjectStore(s, { keyPath: 'id' }); }); };
     r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
   });
@@ -1012,11 +1153,18 @@ async function save(type, obj) {
 async function remove(type, obj) { obj.deleted = true; await save(type, obj); }
 
 const DEFAULTS = {
-  name: 'Dress Shop', addr: '', phone: '', gstin: '', upi: '', footer: 'நன்றி! மீண்டும் வருக 🙏', logo: '',
+  name: 'Dress Shop', addr: '', phone: '', wa: '', gstin: '', upi: '', footer: 'நன்றி! மீண்டும் வருக 🙏', logo: '',
   gstMode: 'none', gst: 5, printer: '80', device: 'A', staff: ['உரிமையாளர்'], pin: '', url: '', key: '',
   expCats: ['வாடகை', 'சம்பளம்', 'மின்சாரம்', 'டீ / சாப்பாடு', 'போக்குவரத்து', 'பராமரிப்பு', 'மற்றவை']
 };
-async function saveSettings() { await idbWrite('meta', [{ id: 'settings', v: S }]); render(); }
+async function saveSettings() { await idbWrite('meta', [{ id: 'settings', v: S }]); await pushShopInfo(); render(); }
+// Shop details the public online shop page shows.
+async function pushShopInfo() {
+  const info = { id: 'shop', name: S.name, addr: S.addr, phone: S.phone, wa: S.wa || S.phone, upi: S.upi, logo: S.logo, footer: S.footer };
+  const cur = byId('shop', 'shop');
+  if (cur && ['name', 'addr', 'phone', 'wa', 'upi', 'logo', 'footer'].every(k => cur[k] === info[k])) return;
+  await save('shop', info);
+}
 
 // ---------------- tabs ----------------
 let tab = 'bill';
@@ -1028,6 +1176,7 @@ function showTab(t) {
   $('mbar').classList.toggle('hidden', t !== 'bill');
   render();
   if (t === 'bill') $('bItem').focus();
+  if (t === 'orders' && Date.now() - lastOrderPull > 30000) pullOrders(false);
 }
 
 // ---------------- modal ----------------
@@ -1270,13 +1419,32 @@ async function cancelBill(id) {
 let editingPid = null;
 function resetProdForm() {
   editingPid = null; $('sFormTitle').textContent = 'புதிய பொருள் சேர்';
-  ['sCode', 'sName', 'sCat', 'sSize', 'sColor', 'sCost', 'sPrice', 'sStock'].forEach(i => $(i).value = ''); $('sMin').value = 3;
+  ['sCode', 'sName', 'sCat', 'sSize', 'sColor', 'sCost', 'sPrice', 'sStock', 'sDesc', 'sPhoto'].forEach(i => $(i).value = ''); $('sMin').value = 3;
+  $('sOnline').checked = true; pendingPhoto = null; $('sPhotoPrev').classList.add('hidden');
+}
+let pendingPhoto = null;
+async function shrinkImage(file, max = 900) {
+  const img = new Image(); img.src = URL.createObjectURL(file); await img.decode();
+  const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.78);
+}
+$('sPhoto').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  pendingPhoto = await shrinkImage(f); $('sPhotoPrev').src = pendingPhoto; $('sPhotoPrev').classList.remove('hidden');
+};
+// Photos go to the owner's Google Drive (through the Sheet script); until then they wait on the item.
+async function uploadPhoto(dataUrl, name) {
+  const out = await callSheet({ action: 'photo', data: dataUrl.split(',')[1], name });
+  return out.id;
 }
 $('sReset').onclick = resetProdForm;
 $('sSave').onclick = async () => {
   const name = $('sName').value.trim(), price = num($('sPrice').value);
   if (!name || !price) { toast('பெயர், விற்கும் விலை அவசியம்'); return; }
-  const base = { name, cat: $('sCat').value.trim(), color: $('sColor').value.trim(), cost: num($('sCost').value), price, stock: num($('sStock').value), min: num($('sMin').value) };
+  const base = { name, cat: $('sCat').value.trim(), color: $('sColor').value.trim(), cost: num($('sCost').value), price, stock: num($('sStock').value), min: num($('sMin').value), desc: $('sDesc').value.trim(), online: $('sOnline').checked };
+  if (pendingPhoto) { base.photoPending = pendingPhoto; base.photo = ''; }
   const sizes = $('sSize').value.split(',').map(s => s.trim()).filter(Boolean);
   let code = $('sCode').value.trim();
   if (editingPid) {
@@ -1293,6 +1461,7 @@ $('sSave').onclick = async () => {
     }
   }
   toast('சேமிக்கப்பட்டது ✓'); resetProdForm(); render();
+  if (base.photoPending) { if (S.url && navigator.onLine) scheduleSync(); else toast('படம் இணையம் வந்ததும் online-க்கு போகும்'); }
 };
 ['sFind', 'sCatF', 'sLow'].forEach(i => $(i).addEventListener('input', () => renderStock()));
 function renderStock() {
@@ -1305,7 +1474,7 @@ function renderStock() {
   const list = ps.filter(p => (!f || prodLabel(p).toLowerCase().includes(f) || (p.cat || '').toLowerCase().includes(f)) && (!cf || p.cat === cf) && (!low || num(p.stock) <= num(p.min)))
     .sort((a, b) => a.name.localeCompare(b.name) || a.code.localeCompare(b.code));
   $('sBody').innerHTML = list.map(p => `<tr>
-    <td>${esc(p.code)}</td><td>${esc(p.name)}</td><td>${esc(p.cat)}</td><td>${esc(p.size)}</td><td>${esc(p.color)}</td>
+    <td>${p.photoPending || p.photo ? `<img class="thumb" src="${p.photoPending || photoUrl(p.photo)}" alt="" loading="lazy">` : ''}${esc(p.code)}${p.online === false ? ' <span class="tag bad">online இல்லை</span>' : ''}</td><td>${esc(p.name)}</td><td>${esc(p.cat)}</td><td>${esc(p.size)}</td><td>${esc(p.color)}</td>
     <td class="num">${rs(p.cost)}</td><td class="num">${rs(p.price)}</td>
     <td class="num"><b style="color:${num(p.stock) <= num(p.min) ? 'var(--bad)' : 'inherit'}">${num(p.stock)}</b></td>
     <td><button class="btn sec sm" data-act="edit" data-id="${p.id}">மாற்று</button> <button class="btn sec sm" data-act="adj" data-id="${p.id}">இருப்பு ±</button>
@@ -1322,7 +1491,10 @@ $('sBody').onclick = async e => {
   if (act === 'edit') {
     editingPid = p.id; $('sFormTitle').textContent = 'பொருள் மாற்று: ' + p.code;
     $('sCode').value = p.code; $('sName').value = p.name; $('sCat').value = p.cat || ''; $('sSize').value = p.size || ''; $('sColor').value = p.color || '';
-    $('sCost').value = p.cost || ''; $('sPrice').value = p.price; $('sStock').value = p.stock; $('sMin').value = p.min ?? 3; window.scrollTo(0, 0);
+    $('sCost').value = p.cost || ''; $('sPrice').value = p.price; $('sStock').value = p.stock; $('sMin').value = p.min ?? 3;
+    $('sDesc').value = p.desc || ''; $('sOnline').checked = p.online !== false; pendingPhoto = null; $('sPhoto').value = '';
+    const src = p.photoPending || (p.photo ? photoUrl(p.photo) : ''); $('sPhotoPrev').classList.toggle('hidden', !src); if (src) $('sPhotoPrev').src = src;
+    window.scrollTo(0, 0);
   }
   if (act === 'del' && confirm(`${p.name} (${p.code}) நீக்கவா?`)) { await remove('products', p); render(); }
   if (act === 'label') askLabels([p]);
@@ -1553,6 +1725,52 @@ function renderExpenses() {
   $('eBody').innerHTML = list.map(x => `<tr><td>${fmtDate(x.date)}</td><td>${esc(x.cat)}</td><td>${esc(x.note)}</td><td>${MODE[x.mode]}</td><td class="num">${rs(x.amount)}</td><td><button class="x" data-id="${x.id}">✕</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">இல்லை</td></tr>';
 }
 
+// ================= ONLINE ORDERS =================
+const OST = { new: '🆕 புதியது', confirmed: '✅ உறுதி', shipped: '🚚 அனுப்பியாச்சு', done: '✔️ முடிந்தது', cancelled: '❌ ரத்து' };
+function shopLink() {
+  const m = /\/macros\/s\/([^/]+)\//.exec(S.url || '');
+  if (!m) return '';
+  const base = location.protocol === 'https:' ? location.href.replace(/[^/]*([?#].*)?$/, '') : SITE;
+  return base + 'shop.html#' + m[1];
+}
+$('oFilter').onchange = () => renderOrders();
+$('oRefresh').onclick = () => pullOrders(true);
+function renderOrders() {
+  const link = shopLink();
+  $('shopLinkBox').innerHTML = link
+    ? `Customer-கள் இந்த link-ல் உங்கள் dress-களை பார்த்து ஆர்டர் செய்யலாம்:<br><a href="${esc(link)}" target="_blank" rel="noopener"><b>${esc(link)}</b></a>
+       <div class="row" style="margin-top:8px"><button class="btn sec" id="copyShop">📋 Link copy</button>
+       <a class="btn" target="_blank" rel="noopener" href="${esc(waLink('', `${S.name} – எங்கள் கடையின் dress-களை online-ல் பாருங்கள், ஆர்டர் செய்யுங்கள்: ${link}`))}">WhatsApp-ல் பகிர்</a></div>`
+    : 'Online கடை link வர முதலில் Google Sheet இணைக்கவும் (❓ உதவி பார்க்கவும்).';
+  const cb = $('copyShop'); if (cb) cb.onclick = () => navigator.clipboard?.writeText(link).then(() => toast('Copy ஆச்சு ✓'), () => toast(link, 6000));
+  const all = $('oFilter').value === 'all';
+  const list = live('orders').filter(o => all || ['new', 'confirmed', 'shipped'].includes(o.status)).sort((a, b) => num(b.created) - num(a.created));
+  $('oList').innerHTML = list.map(o => `<div class="order ${o.status === 'new' ? 'isnew' : ''}">
+    <div class="row" style="justify-content:space-between"><b>ஆர்டர் ${esc(o.no)}</b><span class="muted">${fmtDate(o.date)} ${esc(o.time)}</span></div>
+    <div><b>${esc(o.name)}</b> · ${esc(o.phone)} · ${o.delivery === 'home' ? '🚚 வீட்டுக்கு அனுப்பவும்' : '🏬 கடையில் வாங்குவார்'}</div>
+    ${o.addr ? `<div class="muted">முகவரி: ${esc(o.addr)}</div>` : ''}${o.note ? `<div class="muted">குறிப்பு: ${esc(o.note)}</div>` : ''}
+    <table style="margin-top:6px">${(o.items || []).map(i => `<tr><td>${esc(i.name)} ${esc(i.size)} ${esc(i.color)}</td><td class="num">${num(i.qty)} × ${rs(i.price)}</td><td class="num">${rs(num(i.qty) * num(i.price))}</td></tr>`).join('')}
+    <tr><td><b>மொத்தம்</b></td><td></td><td class="num"><b>${rs(o.total)}</b></td></tr></table>
+    <div class="row" style="margin-top:8px">
+      <select data-st="${esc(o.id)}">${Object.entries(OST).map(([k, v]) => `<option value="${k}" ${k === o.status ? 'selected' : ''}>${v}</option>`).join('')}</select>
+      <a class="btn sec" target="_blank" rel="noopener" href="${esc(waLink(o.phone, `வணக்கம் ${o.name}, ${S.name}-ல் உங்கள் ஆர்டர் ${o.no} (₹${o.total}) கிடைத்தது. நன்றி 🙏`))}">WhatsApp</a>
+      <button class="btn" data-bill="${esc(o.id)}">🧾 பில்லாக மாற்று</button>
+    </div></div>`).join('') || '<p class="muted">ஆர்டர் இல்லை.</p>';
+}
+$('oList').addEventListener('change', async e => {
+  const o = byId('orders', e.target.dataset.st); if (!o) return;
+  o.status = e.target.value; await save('orders', o); render(); toast('மாற்றப்பட்டது');
+});
+$('oList').addEventListener('click', async e => {
+  const o = byId('orders', e.target.dataset.bill); if (!o) return;
+  if (cart.length && !confirm('இப்போது உள்ள பில் அழிக்கப்படும். தொடரவா?')) return;
+  resetBill();
+  for (const i of o.items || []) { const p = byId('products', i.pid) || live('products').find(p => p.code === i.code); if (p) addToCart(p, num(i.qty)); }
+  $('bPhone').value = o.phone || ''; $('bName').value = o.name || ''; $('bNote').value = 'Online ஆர்டர் ' + o.no;
+  if (o.status === 'new') { o.status = 'confirmed'; await save('orders', o); }
+  showTab('bill'); renderCart();
+});
+
 // ================= REPORT =================
 $('rpPresets').onclick = e => {
   const p = e.target.dataset.p; if (!p) return;
@@ -1630,7 +1848,7 @@ function exportItems() {
 
 // ================= SETTINGS =================
 function fillSettings() {
-  $('stName').value = S.name; $('stAddr').value = S.addr; $('stPhone').value = S.phone; $('stGstin').value = S.gstin; $('stUpi').value = S.upi; $('stFooter').value = S.footer;
+  $('stName').value = S.name; $('stAddr').value = S.addr; $('stPhone').value = S.phone; $('stWa').value = S.wa; $('stGstin').value = S.gstin; $('stUpi').value = S.upi; $('stFooter').value = S.footer;
   $('stGstMode').value = S.gstMode; $('stGst').value = S.gst; $('stPrinter').value = S.printer; $('stDevice').value = S.device;
   $('stStaff').value = S.staff.join(', '); $('stPin').value = S.pin; $('stExpCats').value = S.expCats.join(', ');
   $('stUrl').value = S.url ? S.url + (S.key ? '#' + S.key : '') : '';
@@ -1638,7 +1856,7 @@ function fillSettings() {
 const splitList = v => v.split(',').map(s => s.trim()).filter(Boolean);
 $('stSave').onclick = async () => {
   Object.assign(S, {
-    name: $('stName').value.trim() || 'Dress Shop', addr: $('stAddr').value.trim(), phone: $('stPhone').value.trim(), gstin: $('stGstin').value.trim(),
+    name: $('stName').value.trim() || 'Dress Shop', addr: $('stAddr').value.trim(), phone: $('stPhone').value.trim(), wa: $('stWa').value.trim(), gstin: $('stGstin').value.trim(),
     upi: $('stUpi').value.trim(), footer: $('stFooter').value.trim(), gstMode: $('stGstMode').value, gst: num($('stGst').value), printer: $('stPrinter').value,
     device: ($('stDevice').value.trim() || 'A').toUpperCase(), staff: splitList($('stStaff').value).length ? splitList($('stStaff').value) : ['உரிமையாளர்'],
     pin: $('stPin').value.trim(), expCats: splitList($('stExpCats').value).length ? splitList($('stExpCats').value) : DEFAULTS.expCats
@@ -1696,12 +1914,17 @@ async function syncNow(manual) {
   if (syncing) return;
   if (!S.url) { if (manual) toast('முதலில் Google Sheet இணைப்பை போடவும் ("உதவி" பார்க்கவும்)'); updatePills(); return; }
   if (!navigator.onLine) { if (manual) toast('இணையம் இல்லை. இணையம் வந்ததும் தானாக அனுப்பும்.'); updatePills(); return; }
-  if (!outbox.size) { if (manual) toast('எல்லாம் ஏற்கனவே ஆன்லைனில் உள்ளது ✓'); lastErr = ''; updatePills(); return; }
+  if (!outbox.size && !D.products.some(p => p.photoPending)) { if (manual) toast('எல்லாம் ஏற்கனவே ஆன்லைனில் உள்ளது ✓'); lastErr = ''; updatePills(); return; }
   syncing = true; updatePills();
   try {
+    const upl = new Map(); // same photo on several sizes is uploaded once
+    for (const p of D.products.filter(p => p.photoPending && !p.deleted)) {
+      if (!upl.has(p.photoPending)) upl.set(p.photoPending, await uploadPhoto(p.photoPending, p.code + ' ' + p.name));
+      p.photo = upl.get(p.photoPending); delete p.photoPending; await save('products', p);
+    }
     while (outbox.size) {
       const batch = [...outbox.values()].sort((a, b) => a.ts - b.ts).slice(0, 150);
-      await callSheet({ action: 'push', records: batch.map(b => ({ type: b.type, data: b.data })) });
+      await callSheet({ action: 'push', records: batch.map(b => { const { photoPending, ...data } = b.data; return { type: b.type, data }; }) });
       const done = batch.filter(b => outbox.get(b.id)?.ts === b.ts).map(b => b.id); // skip ones edited meanwhile
       done.forEach(k => outbox.delete(k)); await idbWrite('outbox', [], done);
     }
@@ -1719,27 +1942,46 @@ async function pullAll(manual) {
   toast('ஆன்லைனில் இருந்து எடுக்கிறது...', 10000);
   try {
     const out = await callSheet({ action: 'pull' });
-    let n = 0;
-    // A fresh device has only the untouched sample items: drop them when the shop's real stock comes from online.
-    const remoteP = new Set((out.data?.products || []).map(p => p.id));
-    if (remoteP.size) {
-      const drop = D.products.filter(p => p.demo && !remoteP.has(p.id));
-      if (drop.length) { D.products = D.products.filter(p => !drop.includes(p)); await idbWrite('products', [], drop.map(p => p.id)); const ks = drop.map(p => 'products|' + p.id); ks.forEach(k => outbox.delete(k)); await idbWrite('outbox', [], ks); }
-    }
-    for (const t of TYPES) {
-      const puts = [];
-      for (const r of out.data?.[t] || []) {
-        const cur = byId(t, r.id);
-        if (!cur || num(r.updated) > num(cur.updated)) { if (cur) Object.keys(cur).forEach(k => delete cur[k]); cur ? Object.assign(cur, r) : D[t].push(r); puts.push(r); n++; }
-      }
-      if (puts.length) await idbWrite(t, puts);
-    }
+    const n = await mergeRemote(out.data);
     // keep bill numbers moving forward
     const mySeq = Math.max(0, ...live('bills').filter(b => b.no.startsWith((S.device || 'A') + '-')).map(b => parseInt(b.no.split('-')[1]) || 0));
     if (mySeq > num(meta.billSeq)) await setMeta('billSeq', mySeq);
     render(); toast(`${n} பதிவுகள் எடுக்கப்பட்டது ✓`);
   } catch (e) { toast('எடுக்க முடியவில்லை: ' + (e.message || e), 5000); }
 }
+async function mergeRemote(data) {
+  let n = 0;
+  // A fresh device has only the untouched sample items: drop them when the shop's real stock comes from online.
+  const remoteP = new Set((data?.products || []).map(p => p.id));
+  if (remoteP.size) {
+    const drop = D.products.filter(p => p.demo && !remoteP.has(p.id));
+    if (drop.length) { D.products = D.products.filter(p => !drop.includes(p)); await idbWrite('products', [], drop.map(p => p.id)); const ks = drop.map(p => 'products|' + p.id); ks.forEach(k => outbox.delete(k)); await idbWrite('outbox', [], ks); }
+  }
+  for (const t of TYPES) {
+    const puts = [];
+    for (const r of data?.[t] || []) {
+      if (outbox.has(t + '|' + r.id)) continue; // our own unsent change is newer
+      const cur = byId(t, r.id);
+      if (!cur || num(r.updated) > num(cur.updated)) { if (cur) { Object.keys(cur).forEach(k => delete cur[k]); Object.assign(cur, r); } else D[t].push(r); puts.push(r); n++; }
+    }
+    if (puts.length) await idbWrite(t, puts);
+  }
+  return n;
+}
+// New online-shop orders, checked every few minutes while internet is on.
+let lastOrderPull = 0;
+async function pullOrders(manual) {
+  if (!S.url || !navigator.onLine) { if (manual) toast(!S.url ? 'முதலில் Google Sheet இணைப்பை போடவும்' : 'இணையம் இல்லை'); return; }
+  try {
+    const before = live('orders').filter(o => o.status === 'new').length;
+    const out = await callSheet({ action: 'pull', types: ['orders'] });
+    await mergeRemote(out.data); lastOrderPull = Date.now();
+    const after = live('orders').filter(o => o.status === 'new').length;
+    if (after > before) toast(`🛒 ${after - before} புதிய online ஆர்டர்!`, 5000); else if (manual) toast('புதிய ஆர்டர் இல்லை');
+    render();
+  } catch (e) { if (manual) toast('எடுக்க முடியவில்லை: ' + (e.message || e), 5000); }
+}
+setInterval(() => pullOrders(false), 180000);
 function updatePills() {
   const on = navigator.onLine;
   $('netPill').textContent = on ? '● இணையம் உள்ளது' : '● இணையம் இல்லை'; $('netPill').className = 'pill ' + (on ? 'on' : 'off');
@@ -1759,6 +2001,7 @@ function render() {
   $('hdrLogo').classList.toggle('hidden', !S.logo); if (S.logo) $('hdrLogo').src = S.logo;
   const tb = live('bills').filter(b => b.date === today() && !b.cancelled && !b.opening);
   { const t = billTotals(cart, $('bDisc').value, $('bDiscType').value); $('mbTotal').textContent = rs(t.total); }
+  { const n = live('orders').filter(o => o.status === 'new').length; $('ordBadge').textContent = n; $('ordBadge').classList.toggle('hidden', !n); }
   $('todayPill').textContent = `இன்று ${rs(tb.reduce((s, b) => s + b.total, 0))} · ${tb.length} பில்`;
   $('prodList').innerHTML = live('products').map(p => `<option value="${esc(prodLabel(p))}">${rs(p.price)} · இருப்பு ${num(p.stock)}</option>`).join('');
   $('custList').innerHTML = live('customers').filter(c => c.phone).map(c => `<option value="${esc(c.phone)}">${esc(c.name)}</option>`).join('');
@@ -1768,7 +2011,7 @@ function render() {
   const cnt = {}; live('bills').slice(-300).forEach(b => b.items.forEach(i => cnt[i.pid] = (cnt[i.pid] || 0) + i.qty));
   const quick = live('products').sort((a, b) => (cnt[b.id] || 0) - (cnt[a.id] || 0)).slice(0, 8);
   $('quickItems').innerHTML = quick.map(p => `<button data-pid="${p.id}">${esc(p.name)} ${esc(p.size)} · ${rs(p.price)}</button>`).join('');
-  ({ bills: renderBills, stock: renderStock, customers: renderCustomers, returns: renderReturns, purchase: renderPurchase, expense: renderExpenses, report: renderReport, settings: fillSettings })[tab]?.();
+  ({ bills: renderBills, stock: renderStock, customers: renderCustomers, returns: renderReturns, purchase: renderPurchase, expense: renderExpenses, orders: renderOrders, report: renderReport, settings: fillSettings })[tab]?.();
   updatePills();
 }
 $('quickItems').onclick = e => { const p = byId('products', e.target.dataset.pid); if (p) addToCart(p, 1); };
@@ -1800,7 +2043,7 @@ $('lockPin').addEventListener('keydown', e => { if (e.key === 'Enter') $('lockGo
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   $('langBtn').onclick = () => setLang(LANG === 'en' ? 'ta' : 'en'); setLang(LANG);
   render(); renderCart(); unlock();
-  if (S.url && navigator.onLine) syncNow(false);
+  if (S.url && navigator.onLine) { await pushShopInfo(); syncNow(false); pullOrders(false); }
 })();
 
 </script>

@@ -10,3 +10,11 @@ for k, v in parts.items():
     html = html.replace(k, v.replace('</script', '<\\/script'))
 open(os.path.join(here, '..', 'index.html'), 'w', encoding='utf-8').write(html)
 print('built', len(html))
+
+# Customer online shop page
+shop = rd('shop.html')
+for k, v in {'/*VENDOR*/': rd('vendor/qrcode.min.js'), '/*APP*/': rd('i18n.js') + '\n' + rd('shop.js')}.items():
+    assert shop.count(k) == 1, k
+    shop = shop.replace(k, v.replace('</script', '<\\/script'))
+open(os.path.join(here, '..', 'shop.html'), 'w', encoding='utf-8').write(shop)
+print('built shop', len(shop))

@@ -31,6 +31,7 @@
   <button data-tab="returns">↩️ திருப்பம்</button>
   <button data-tab="purchase">📦 கொள்முதல்</button>
   <button data-tab="expense">💸 செலவு</button>
+  <button data-tab="orders">🛒 ஆன்லைன் ஆர்டர் <span id="ordBadge" class="badge hidden"></span></button>
   <button data-tab="report">📊 அறிக்கை</button>
   <button data-tab="settings">⚙️ அமைப்பு</button>
   <button data-tab="help">❓ உதவி</button>
@@ -132,6 +133,9 @@
       <label>விற்கும் விலை ₹ *<input id="sPrice" type="number" min="0"></label>
       <label>இருப்பு எண்ணிக்கை<input id="sStock" type="number"></label>
       <label>குறைந்த இருப்பு எச்சரிக்கை<input id="sMin" type="number" value="3"></label>
+      <label>விளக்கம் (online கடையில் வரும்)<input id="sDesc" placeholder="உதா: மென்மையான காட்டன், தினசரி உடுத்த"></label>
+      <label>படம் (photo)<input id="sPhoto" type="file" accept="image/*"></label>
+      <div><img id="sPhotoPrev" class="thumb big hidden" alt=""><label class="chk"><input type="checkbox" id="sOnline" checked> online கடையில் காட்டு</label></div>
     </div>
     <div class="row" style="margin-top:8px">
       <button class="btn" id="sSave">சேமி</button>
@@ -259,6 +263,21 @@
   </div>
 </section>
 
+<!-- ===== ONLINE ORDERS ===== -->
+<section id="tab-orders" class="hidden">
+  <div class="card">
+    <b>🛍️ உங்கள் online கடை</b>
+    <div id="shopLinkBox" class="muted" style="margin-top:6px"></div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <select id="oFilter"><option value="open">புதிய & நடப்பு ஆர்டர்கள்</option><option value="all">எல்லா ஆர்டர்களும்</option></select>
+      <button class="btn sec" id="oRefresh" style="flex:0 0 auto">🔄 புதிய ஆர்டர் பார்</button>
+    </div>
+    <div id="oList" style="margin-top:10px"></div>
+  </div>
+</section>
+
 <!-- ===== REPORT ===== -->
 <section id="tab-report" class="hidden">
   <div class="card">
@@ -283,6 +302,7 @@
       <label>கடை பெயர்<input id="stName"></label>
       <label>முகவரி<input id="stAddr"></label>
       <label>போன்<input id="stPhone"></label>
+      <label>ஆர்டர் வர WhatsApp எண்<input id="stWa" inputmode="tel" placeholder="உதா: 9876543210"></label>
       <label>GSTIN (இருந்தால்)<input id="stGstin"></label>
       <label>UPI ID (QR-க்கு)<input id="stUpi" placeholder="உதா: shop@okaxis"></label>
       <label>பில் கடைசி வரி<input id="stFooter"></label>

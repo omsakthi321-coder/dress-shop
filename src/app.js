@@ -18,7 +18,9 @@ function toast(msg, ms = 2600) { const t = $('toast'); t.textContent = tr(msg); 
 const MODE = { cash: 'ரொக்கம்', upi: 'UPI', card: 'கார்டு', credit: 'கடன்', split: 'பிரித்து', bank: 'வங்கி' };
 
 // ---------------- storage ----------------
-const TYPES = ['products', 'bills', 'customers', 'payments', 'purchases', 'suppliers', 'expenses', 'returns'];
+const TYPES = ['products', 'bills', 'customers', 'payments', 'purchases', 'suppliers', 'expenses', 'returns', 'orders', 'shop'];
+const SITE = 'https://omsakthi321-coder.github.io/dress-shop/';
+const photoUrl = id => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w800`;
 const D = Object.fromEntries(TYPES.map(t => [t, []]));
 let outbox = new Map();          // key "type|id" -> {id, type, data, ts}
 let S = {};                      // settings
@@ -27,7 +29,7 @@ let idb = null;
 
 function openDB() {
   return new Promise((res, rej) => {
-    const r = indexedDB.open('dressshop', 1);
+    const r = indexedDB.open('dressshop', 2);
     r.onupgradeneeded = () => { const d = r.result; [...TYPES, 'outbox', 'meta'].forEach(s => { if (!d.objectStoreNames.contains(s)) d.createObjectStore(s, { keyPath: 'id' }); }); };
     r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
   });
@@ -58,11 +60,18 @@ async function save(type, obj) {
 async function remove(type, obj) { obj.deleted = true; await save(type, obj); }
 
 const DEFAULTS = {
-  name: 'Dress Shop', addr: '', phone: '', gstin: '', upi: '', footer: 'நன்றி! மீண்டும் வருக 🙏', logo: '',
+  name: 'Dress Shop', addr: '', phone: '', wa: '', gstin: '', upi: '', footer: 'நன்றி! மீண்டும் வருக 🙏', logo: '',
   gstMode: 'none', gst: 5, printer: '80', device: 'A', staff: ['உரிமையாளர்'], pin: '', url: '', key: '',
   expCats: ['வாடகை', 'சம்பளம்', 'மின்சாரம்', 'டீ / சாப்பாடு', 'போக்குவரத்து', 'பராமரிப்பு', 'மற்றவை']
 };
-async function saveSettings() { await idbWrite('meta', [{ id: 'settings', v: S }]); render(); }
+async function saveSettings() { await idbWrite('meta', [{ id: 'settings', v: S }]); await pushShopInfo(); render(); }
+// Shop details the public online shop page shows.
+async function pushShopInfo() {
+  const info = { id: 'shop', name: S.name, addr: S.addr, phone: S.phone, wa: S.wa || S.phone, upi: S.upi, logo: S.logo, footer: S.footer };
+  const cur = byId('shop', 'shop');
+  if (cur && ['name', 'addr', 'phone', 'wa', 'upi', 'logo', 'footer'].every(k => cur[k] === info[k])) return;
+  await save('shop', info);
+}
 
 // ---------------- tabs ----------------
 let tab = 'bill';
@@ -74,6 +83,7 @@ function showTab(t) {
   $('mbar').classList.toggle('hidden', t !== 'bill');
   render();
   if (t === 'bill') $('bItem').focus();
+  if (t === 'orders' && Date.now() - lastOrderPull > 30000) pullOrders(false);
 }
 
 // ---------------- modal ----------------
@@ -316,13 +326,32 @@ async function cancelBill(id) {
 let editingPid = null;
 function resetProdForm() {
   editingPid = null; $('sFormTitle').textContent = 'புதிய பொருள் சேர்';
-  ['sCode', 'sName', 'sCat', 'sSize', 'sColor', 'sCost', 'sPrice', 'sStock'].forEach(i => $(i).value = ''); $('sMin').value = 3;
+  ['sCode', 'sName', 'sCat', 'sSize', 'sColor', 'sCost', 'sPrice', 'sStock', 'sDesc', 'sPhoto'].forEach(i => $(i).value = ''); $('sMin').value = 3;
+  $('sOnline').checked = true; pendingPhoto = null; $('sPhotoPrev').classList.add('hidden');
+}
+let pendingPhoto = null;
+async function shrinkImage(file, max = 900) {
+  const img = new Image(); img.src = URL.createObjectURL(file); await img.decode();
+  const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.78);
+}
+$('sPhoto').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  pendingPhoto = await shrinkImage(f); $('sPhotoPrev').src = pendingPhoto; $('sPhotoPrev').classList.remove('hidden');
+};
+// Photos go to the owner's Google Drive (through the Sheet script); until then they wait on the item.
+async function uploadPhoto(dataUrl, name) {
+  const out = await callSheet({ action: 'photo', data: dataUrl.split(',')[1], name });
+  return out.id;
 }
 $('sReset').onclick = resetProdForm;
 $('sSave').onclick = async () => {
   const name = $('sName').value.trim(), price = num($('sPrice').value);
   if (!name || !price) { toast('பெயர், விற்கும் விலை அவசியம்'); return; }
-  const base = { name, cat: $('sCat').value.trim(), color: $('sColor').value.trim(), cost: num($('sCost').value), price, stock: num($('sStock').value), min: num($('sMin').value) };
+  const base = { name, cat: $('sCat').value.trim(), color: $('sColor').value.trim(), cost: num($('sCost').value), price, stock: num($('sStock').value), min: num($('sMin').value), desc: $('sDesc').value.trim(), online: $('sOnline').checked };
+  if (pendingPhoto) { base.photoPending = pendingPhoto; base.photo = ''; }
   const sizes = $('sSize').value.split(',').map(s => s.trim()).filter(Boolean);
   let code = $('sCode').value.trim();
   if (editingPid) {
@@ -339,6 +368,7 @@ $('sSave').onclick = async () => {
     }
   }
   toast('சேமிக்கப்பட்டது ✓'); resetProdForm(); render();
+  if (base.photoPending) { if (S.url && navigator.onLine) scheduleSync(); else toast('படம் இணையம் வந்ததும் online-க்கு போகும்'); }
 };
 ['sFind', 'sCatF', 'sLow'].forEach(i => $(i).addEventListener('input', () => renderStock()));
 function renderStock() {
@@ -351,7 +381,7 @@ function renderStock() {
   const list = ps.filter(p => (!f || prodLabel(p).toLowerCase().includes(f) || (p.cat || '').toLowerCase().includes(f)) && (!cf || p.cat === cf) && (!low || num(p.stock) <= num(p.min)))
     .sort((a, b) => a.name.localeCompare(b.name) || a.code.localeCompare(b.code));
   $('sBody').innerHTML = list.map(p => `<tr>
-    <td>${esc(p.code)}</td><td>${esc(p.name)}</td><td>${esc(p.cat)}</td><td>${esc(p.size)}</td><td>${esc(p.color)}</td>
+    <td>${p.photoPending || p.photo ? `<img class="thumb" src="${p.photoPending || photoUrl(p.photo)}" alt="" loading="lazy">` : ''}${esc(p.code)}${p.online === false ? ' <span class="tag bad">online இல்லை</span>' : ''}</td><td>${esc(p.name)}</td><td>${esc(p.cat)}</td><td>${esc(p.size)}</td><td>${esc(p.color)}</td>
     <td class="num">${rs(p.cost)}</td><td class="num">${rs(p.price)}</td>
     <td class="num"><b style="color:${num(p.stock) <= num(p.min) ? 'var(--bad)' : 'inherit'}">${num(p.stock)}</b></td>
     <td><button class="btn sec sm" data-act="edit" data-id="${p.id}">மாற்று</button> <button class="btn sec sm" data-act="adj" data-id="${p.id}">இருப்பு ±</button>
@@ -368,7 +398,10 @@ $('sBody').onclick = async e => {
   if (act === 'edit') {
     editingPid = p.id; $('sFormTitle').textContent = 'பொருள் மாற்று: ' + p.code;
     $('sCode').value = p.code; $('sName').value = p.name; $('sCat').value = p.cat || ''; $('sSize').value = p.size || ''; $('sColor').value = p.color || '';
-    $('sCost').value = p.cost || ''; $('sPrice').value = p.price; $('sStock').value = p.stock; $('sMin').value = p.min ?? 3; window.scrollTo(0, 0);
+    $('sCost').value = p.cost || ''; $('sPrice').value = p.price; $('sStock').value = p.stock; $('sMin').value = p.min ?? 3;
+    $('sDesc').value = p.desc || ''; $('sOnline').checked = p.online !== false; pendingPhoto = null; $('sPhoto').value = '';
+    const src = p.photoPending || (p.photo ? photoUrl(p.photo) : ''); $('sPhotoPrev').classList.toggle('hidden', !src); if (src) $('sPhotoPrev').src = src;
+    window.scrollTo(0, 0);
   }
   if (act === 'del' && confirm(`${p.name} (${p.code}) நீக்கவா?`)) { await remove('products', p); render(); }
   if (act === 'label') askLabels([p]);
@@ -599,6 +632,52 @@ function renderExpenses() {
   $('eBody').innerHTML = list.map(x => `<tr><td>${fmtDate(x.date)}</td><td>${esc(x.cat)}</td><td>${esc(x.note)}</td><td>${MODE[x.mode]}</td><td class="num">${rs(x.amount)}</td><td><button class="x" data-id="${x.id}">✕</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">இல்லை</td></tr>';
 }
 
+// ================= ONLINE ORDERS =================
+const OST = { new: '🆕 புதியது', confirmed: '✅ உறுதி', shipped: '🚚 அனுப்பியாச்சு', done: '✔️ முடிந்தது', cancelled: '❌ ரத்து' };
+function shopLink() {
+  const m = /\/macros\/s\/([^/]+)\//.exec(S.url || '');
+  if (!m) return '';
+  const base = location.protocol === 'https:' ? location.href.replace(/[^/]*([?#].*)?$/, '') : SITE;
+  return base + 'shop.html#' + m[1];
+}
+$('oFilter').onchange = () => renderOrders();
+$('oRefresh').onclick = () => pullOrders(true);
+function renderOrders() {
+  const link = shopLink();
+  $('shopLinkBox').innerHTML = link
+    ? `Customer-கள் இந்த link-ல் உங்கள் dress-களை பார்த்து ஆர்டர் செய்யலாம்:<br><a href="${esc(link)}" target="_blank" rel="noopener"><b>${esc(link)}</b></a>
+       <div class="row" style="margin-top:8px"><button class="btn sec" id="copyShop">📋 Link copy</button>
+       <a class="btn" target="_blank" rel="noopener" href="${esc(waLink('', `${S.name} – எங்கள் கடையின் dress-களை online-ல் பாருங்கள், ஆர்டர் செய்யுங்கள்: ${link}`))}">WhatsApp-ல் பகிர்</a></div>`
+    : 'Online கடை link வர முதலில் Google Sheet இணைக்கவும் (❓ உதவி பார்க்கவும்).';
+  const cb = $('copyShop'); if (cb) cb.onclick = () => navigator.clipboard?.writeText(link).then(() => toast('Copy ஆச்சு ✓'), () => toast(link, 6000));
+  const all = $('oFilter').value === 'all';
+  const list = live('orders').filter(o => all || ['new', 'confirmed', 'shipped'].includes(o.status)).sort((a, b) => num(b.created) - num(a.created));
+  $('oList').innerHTML = list.map(o => `<div class="order ${o.status === 'new' ? 'isnew' : ''}">
+    <div class="row" style="justify-content:space-between"><b>ஆர்டர் ${esc(o.no)}</b><span class="muted">${fmtDate(o.date)} ${esc(o.time)}</span></div>
+    <div><b>${esc(o.name)}</b> · ${esc(o.phone)} · ${o.delivery === 'home' ? '🚚 வீட்டுக்கு அனுப்பவும்' : '🏬 கடையில் வாங்குவார்'}</div>
+    ${o.addr ? `<div class="muted">முகவரி: ${esc(o.addr)}</div>` : ''}${o.note ? `<div class="muted">குறிப்பு: ${esc(o.note)}</div>` : ''}
+    <table style="margin-top:6px">${(o.items || []).map(i => `<tr><td>${esc(i.name)} ${esc(i.size)} ${esc(i.color)}</td><td class="num">${num(i.qty)} × ${rs(i.price)}</td><td class="num">${rs(num(i.qty) * num(i.price))}</td></tr>`).join('')}
+    <tr><td><b>மொத்தம்</b></td><td></td><td class="num"><b>${rs(o.total)}</b></td></tr></table>
+    <div class="row" style="margin-top:8px">
+      <select data-st="${esc(o.id)}">${Object.entries(OST).map(([k, v]) => `<option value="${k}" ${k === o.status ? 'selected' : ''}>${v}</option>`).join('')}</select>
+      <a class="btn sec" target="_blank" rel="noopener" href="${esc(waLink(o.phone, `வணக்கம் ${o.name}, ${S.name}-ல் உங்கள் ஆர்டர் ${o.no} (₹${o.total}) கிடைத்தது. நன்றி 🙏`))}">WhatsApp</a>
+      <button class="btn" data-bill="${esc(o.id)}">🧾 பில்லாக மாற்று</button>
+    </div></div>`).join('') || '<p class="muted">ஆர்டர் இல்லை.</p>';
+}
+$('oList').addEventListener('change', async e => {
+  const o = byId('orders', e.target.dataset.st); if (!o) return;
+  o.status = e.target.value; await save('orders', o); render(); toast('மாற்றப்பட்டது');
+});
+$('oList').addEventListener('click', async e => {
+  const o = byId('orders', e.target.dataset.bill); if (!o) return;
+  if (cart.length && !confirm('இப்போது உள்ள பில் அழிக்கப்படும். தொடரவா?')) return;
+  resetBill();
+  for (const i of o.items || []) { const p = byId('products', i.pid) || live('products').find(p => p.code === i.code); if (p) addToCart(p, num(i.qty)); }
+  $('bPhone').value = o.phone || ''; $('bName').value = o.name || ''; $('bNote').value = 'Online ஆர்டர் ' + o.no;
+  if (o.status === 'new') { o.status = 'confirmed'; await save('orders', o); }
+  showTab('bill'); renderCart();
+});
+
 // ================= REPORT =================
 $('rpPresets').onclick = e => {
   const p = e.target.dataset.p; if (!p) return;
@@ -676,7 +755,7 @@ function exportItems() {
 
 // ================= SETTINGS =================
 function fillSettings() {
-  $('stName').value = S.name; $('stAddr').value = S.addr; $('stPhone').value = S.phone; $('stGstin').value = S.gstin; $('stUpi').value = S.upi; $('stFooter').value = S.footer;
+  $('stName').value = S.name; $('stAddr').value = S.addr; $('stPhone').value = S.phone; $('stWa').value = S.wa; $('stGstin').value = S.gstin; $('stUpi').value = S.upi; $('stFooter').value = S.footer;
   $('stGstMode').value = S.gstMode; $('stGst').value = S.gst; $('stPrinter').value = S.printer; $('stDevice').value = S.device;
   $('stStaff').value = S.staff.join(', '); $('stPin').value = S.pin; $('stExpCats').value = S.expCats.join(', ');
   $('stUrl').value = S.url ? S.url + (S.key ? '#' + S.key : '') : '';
@@ -684,7 +763,7 @@ function fillSettings() {
 const splitList = v => v.split(',').map(s => s.trim()).filter(Boolean);
 $('stSave').onclick = async () => {
   Object.assign(S, {
-    name: $('stName').value.trim() || 'Dress Shop', addr: $('stAddr').value.trim(), phone: $('stPhone').value.trim(), gstin: $('stGstin').value.trim(),
+    name: $('stName').value.trim() || 'Dress Shop', addr: $('stAddr').value.trim(), phone: $('stPhone').value.trim(), wa: $('stWa').value.trim(), gstin: $('stGstin').value.trim(),
     upi: $('stUpi').value.trim(), footer: $('stFooter').value.trim(), gstMode: $('stGstMode').value, gst: num($('stGst').value), printer: $('stPrinter').value,
     device: ($('stDevice').value.trim() || 'A').toUpperCase(), staff: splitList($('stStaff').value).length ? splitList($('stStaff').value) : ['உரிமையாளர்'],
     pin: $('stPin').value.trim(), expCats: splitList($('stExpCats').value).length ? splitList($('stExpCats').value) : DEFAULTS.expCats
@@ -742,12 +821,17 @@ async function syncNow(manual) {
   if (syncing) return;
   if (!S.url) { if (manual) toast('முதலில் Google Sheet இணைப்பை போடவும் ("உதவி" பார்க்கவும்)'); updatePills(); return; }
   if (!navigator.onLine) { if (manual) toast('இணையம் இல்லை. இணையம் வந்ததும் தானாக அனுப்பும்.'); updatePills(); return; }
-  if (!outbox.size) { if (manual) toast('எல்லாம் ஏற்கனவே ஆன்லைனில் உள்ளது ✓'); lastErr = ''; updatePills(); return; }
+  if (!outbox.size && !D.products.some(p => p.photoPending)) { if (manual) toast('எல்லாம் ஏற்கனவே ஆன்லைனில் உள்ளது ✓'); lastErr = ''; updatePills(); return; }
   syncing = true; updatePills();
   try {
+    const upl = new Map(); // same photo on several sizes is uploaded once
+    for (const p of D.products.filter(p => p.photoPending && !p.deleted)) {
+      if (!upl.has(p.photoPending)) upl.set(p.photoPending, await uploadPhoto(p.photoPending, p.code + ' ' + p.name));
+      p.photo = upl.get(p.photoPending); delete p.photoPending; await save('products', p);
+    }
     while (outbox.size) {
       const batch = [...outbox.values()].sort((a, b) => a.ts - b.ts).slice(0, 150);
-      await callSheet({ action: 'push', records: batch.map(b => ({ type: b.type, data: b.data })) });
+      await callSheet({ action: 'push', records: batch.map(b => { const { photoPending, ...data } = b.data; return { type: b.type, data }; }) });
       const done = batch.filter(b => outbox.get(b.id)?.ts === b.ts).map(b => b.id); // skip ones edited meanwhile
       done.forEach(k => outbox.delete(k)); await idbWrite('outbox', [], done);
     }
@@ -765,27 +849,46 @@ async function pullAll(manual) {
   toast('ஆன்லைனில் இருந்து எடுக்கிறது...', 10000);
   try {
     const out = await callSheet({ action: 'pull' });
-    let n = 0;
-    // A fresh device has only the untouched sample items: drop them when the shop's real stock comes from online.
-    const remoteP = new Set((out.data?.products || []).map(p => p.id));
-    if (remoteP.size) {
-      const drop = D.products.filter(p => p.demo && !remoteP.has(p.id));
-      if (drop.length) { D.products = D.products.filter(p => !drop.includes(p)); await idbWrite('products', [], drop.map(p => p.id)); const ks = drop.map(p => 'products|' + p.id); ks.forEach(k => outbox.delete(k)); await idbWrite('outbox', [], ks); }
-    }
-    for (const t of TYPES) {
-      const puts = [];
-      for (const r of out.data?.[t] || []) {
-        const cur = byId(t, r.id);
-        if (!cur || num(r.updated) > num(cur.updated)) { if (cur) Object.keys(cur).forEach(k => delete cur[k]); cur ? Object.assign(cur, r) : D[t].push(r); puts.push(r); n++; }
-      }
-      if (puts.length) await idbWrite(t, puts);
-    }
+    const n = await mergeRemote(out.data);
     // keep bill numbers moving forward
     const mySeq = Math.max(0, ...live('bills').filter(b => b.no.startsWith((S.device || 'A') + '-')).map(b => parseInt(b.no.split('-')[1]) || 0));
     if (mySeq > num(meta.billSeq)) await setMeta('billSeq', mySeq);
     render(); toast(`${n} பதிவுகள் எடுக்கப்பட்டது ✓`);
   } catch (e) { toast('எடுக்க முடியவில்லை: ' + (e.message || e), 5000); }
 }
+async function mergeRemote(data) {
+  let n = 0;
+  // A fresh device has only the untouched sample items: drop them when the shop's real stock comes from online.
+  const remoteP = new Set((data?.products || []).map(p => p.id));
+  if (remoteP.size) {
+    const drop = D.products.filter(p => p.demo && !remoteP.has(p.id));
+    if (drop.length) { D.products = D.products.filter(p => !drop.includes(p)); await idbWrite('products', [], drop.map(p => p.id)); const ks = drop.map(p => 'products|' + p.id); ks.forEach(k => outbox.delete(k)); await idbWrite('outbox', [], ks); }
+  }
+  for (const t of TYPES) {
+    const puts = [];
+    for (const r of data?.[t] || []) {
+      if (outbox.has(t + '|' + r.id)) continue; // our own unsent change is newer
+      const cur = byId(t, r.id);
+      if (!cur || num(r.updated) > num(cur.updated)) { if (cur) { Object.keys(cur).forEach(k => delete cur[k]); Object.assign(cur, r); } else D[t].push(r); puts.push(r); n++; }
+    }
+    if (puts.length) await idbWrite(t, puts);
+  }
+  return n;
+}
+// New online-shop orders, checked every few minutes while internet is on.
+let lastOrderPull = 0;
+async function pullOrders(manual) {
+  if (!S.url || !navigator.onLine) { if (manual) toast(!S.url ? 'முதலில் Google Sheet இணைப்பை போடவும்' : 'இணையம் இல்லை'); return; }
+  try {
+    const before = live('orders').filter(o => o.status === 'new').length;
+    const out = await callSheet({ action: 'pull', types: ['orders'] });
+    await mergeRemote(out.data); lastOrderPull = Date.now();
+    const after = live('orders').filter(o => o.status === 'new').length;
+    if (after > before) toast(`🛒 ${after - before} புதிய online ஆர்டர்!`, 5000); else if (manual) toast('புதிய ஆர்டர் இல்லை');
+    render();
+  } catch (e) { if (manual) toast('எடுக்க முடியவில்லை: ' + (e.message || e), 5000); }
+}
+setInterval(() => pullOrders(false), 180000);
 function updatePills() {
   const on = navigator.onLine;
   $('netPill').textContent = on ? '● இணையம் உள்ளது' : '● இணையம் இல்லை'; $('netPill').className = 'pill ' + (on ? 'on' : 'off');
@@ -805,6 +908,7 @@ function render() {
   $('hdrLogo').classList.toggle('hidden', !S.logo); if (S.logo) $('hdrLogo').src = S.logo;
   const tb = live('bills').filter(b => b.date === today() && !b.cancelled && !b.opening);
   { const t = billTotals(cart, $('bDisc').value, $('bDiscType').value); $('mbTotal').textContent = rs(t.total); }
+  { const n = live('orders').filter(o => o.status === 'new').length; $('ordBadge').textContent = n; $('ordBadge').classList.toggle('hidden', !n); }
   $('todayPill').textContent = `இன்று ${rs(tb.reduce((s, b) => s + b.total, 0))} · ${tb.length} பில்`;
   $('prodList').innerHTML = live('products').map(p => `<option value="${esc(prodLabel(p))}">${rs(p.price)} · இருப்பு ${num(p.stock)}</option>`).join('');
   $('custList').innerHTML = live('customers').filter(c => c.phone).map(c => `<option value="${esc(c.phone)}">${esc(c.name)}</option>`).join('');
@@ -814,7 +918,7 @@ function render() {
   const cnt = {}; live('bills').slice(-300).forEach(b => b.items.forEach(i => cnt[i.pid] = (cnt[i.pid] || 0) + i.qty));
   const quick = live('products').sort((a, b) => (cnt[b.id] || 0) - (cnt[a.id] || 0)).slice(0, 8);
   $('quickItems').innerHTML = quick.map(p => `<button data-pid="${p.id}">${esc(p.name)} ${esc(p.size)} · ${rs(p.price)}</button>`).join('');
-  ({ bills: renderBills, stock: renderStock, customers: renderCustomers, returns: renderReturns, purchase: renderPurchase, expense: renderExpenses, report: renderReport, settings: fillSettings })[tab]?.();
+  ({ bills: renderBills, stock: renderStock, customers: renderCustomers, returns: renderReturns, purchase: renderPurchase, expense: renderExpenses, orders: renderOrders, report: renderReport, settings: fillSettings })[tab]?.();
   updatePills();
 }
 $('quickItems').onclick = e => { const p = byId('products', e.target.dataset.pid); if (p) addToCart(p, 1); };
@@ -846,5 +950,5 @@ $('lockPin').addEventListener('keydown', e => { if (e.key === 'Enter') $('lockGo
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   $('langBtn').onclick = () => setLang(LANG === 'en' ? 'ta' : 'en'); setLang(LANG);
   render(); renderCart(); unlock();
-  if (S.url && navigator.onLine) syncNow(false);
+  if (S.url && navigator.onLine) { await pushShopInfo(); syncNow(false); pullOrders(false); }
 })();
