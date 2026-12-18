@@ -2,83 +2,124 @@
 <html lang="ta">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dress Shop - Online கடை</title>
+<meta name="description" content="புடவை, சுடிதார், குழந்தைகள் மற்றும் ஆண்கள் ஆடைகள் – online-ல் பார்த்து ஆர்டர் செய்யுங்கள்.">
 <meta name="theme-color" content="#7a1f4b">
+<link rel="manifest" href="shop-manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
-:root { --brand:#7a1f4b; --brand2:#a32a63; --bg:#fbf7f9; --ink:#1f1a1d; --muted:#6e6469; --line:#ece4e8; --ok:#1d7a3a; --bad:#b3261e; }
-* { box-sizing:border-box; min-width:0; }
-body { margin:0; font:16px/1.45 "Noto Sans Tamil","Nirmala UI","Latha",system-ui,sans-serif; background:var(--bg); color:var(--ink); }
-header { background:var(--brand); color:#fff; padding:14px 16px 18px; }
+:root { --brand:#7a1f4b; --brand2:#a32a63; --gold:#e8b04a; --bg:#fbf7f9; --ink:#1f1a1d; --muted:#6e6469; --line:#ece4e8; --ok:#1d7a3a; --bad:#b3261e; }
+* { box-sizing:border-box; min-width:0; -webkit-tap-highlight-color:transparent; }
+html { scroll-behavior:smooth; scroll-padding-top:70px; }
+body { margin:0; font:16px/1.45 "Noto Sans Tamil","Nirmala UI","Latha",system-ui,sans-serif; background:var(--bg); color:var(--ink); overflow-x:clip; }
+.strip { background:var(--gold); color:#3a2200; font-weight:700; font-size:14px; padding:7px 0; overflow:hidden; white-space:nowrap; }
+.strip span { display:inline-block; padding-left:100%; animation:mq 22s linear infinite; }
+@keyframes mq { to { transform:translateX(-100%); } }
+@media (prefers-reduced-motion:reduce) { .strip span { animation:none; padding-left:12px; } }
+header { background:var(--brand); color:#fff; padding:10px 14px 12px; position:sticky; top:0; z-index:6; padding-top:calc(10px + env(safe-area-inset-top)); }
 .top { display:flex; align-items:center; gap:10px; max-width:1200px; margin:auto; }
-.top img { height:46px; border-radius:8px; background:#fff; }
-.top h1 { margin:0; font-size:24px; flex:1; line-height:1.1; }
-.top small { display:block; font-size:13px; font-weight:400; opacity:.85; }
+.top img { height:40px; border-radius:8px; background:#fff; }
+.top h1 { margin:0; font-size:21px; flex:1; line-height:1.15; }
+.top small { display:block; font-size:12px; font-weight:400; opacity:.85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .lang { border:1px solid rgba(255,255,255,.6); background:none; color:#fff; border-radius:20px; padding:6px 12px; font:inherit; font-size:14px; cursor:pointer; }
-.search { max-width:1200px; margin:12px auto 0; }
+.search { max-width:1200px; margin:10px auto 0; }
 input, select, textarea { width:100%; padding:11px; border:1px solid #cfc4ca; border-radius:10px; font:inherit; font-size:16px; background:#fff; color:var(--ink); }
 .search input { border:0; }
-main { max-width:1200px; margin:auto; padding:12px 12px 100px; }
+.hero { background:linear-gradient(120deg,var(--brand),#4d1030); color:#fff; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); align-items:center; gap:10px; padding:22px 16px; }
+.hero .htext { max-width:560px; justify-self:end; }
+.hero h2 { font-size:clamp(24px,6vw,44px); line-height:1.08; margin:0 0 8px; }
+.hero p { margin:0 0 14px; opacity:.9; }
+.himg { justify-self:start; width:100%; max-width:360px; aspect-ratio:3/4; border-radius:16px; overflow:hidden; }
+.himg img { width:100%; height:100%; object-fit:cover; }
+.himg.deco { display:flex; align-items:center; justify-content:center; font-size:clamp(70px,22vw,170px); background:rgba(255,255,255,.08); max-height:260px; }
+@media (max-width:600px) { .hero { grid-template-columns:minmax(0,1fr) 38%; padding:18px 14px; } .himg.deco { max-height:170px; } }
+main { max-width:1200px; margin:auto; padding:12px 12px 30px; }
+.shelf h3, .allh { font-size:20px; margin:16px 0 8px; }
+.rowscroll { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px; }
+.rowscroll .card { flex:0 0 min(46%,230px); scroll-snap-align:start; }
 .chips { display:flex; gap:8px; overflow-x:auto; padding:4px 0 10px; }
-.chips button { flex:none; border:1px solid var(--line); background:#fff; border-radius:20px; padding:8px 14px; font:inherit; font-size:15px; cursor:pointer; color:var(--ink); }
+.chips button { flex:none; border:1px solid var(--line); background:#fff; border-radius:20px; padding:8px 14px; font:inherit; font-size:15px; cursor:pointer; color:var(--ink); min-height:40px; }
 .chips button.on { background:var(--brand); color:#fff; border-color:var(--brand); }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px; }
-@media (min-width:700px) { .grid { grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); } }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+@media (min-width:700px) { .grid { grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; } }
 .card { background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,.08); display:flex; flex-direction:column; }
-.ph { aspect-ratio:3/4; background:linear-gradient(135deg,#f3e3eb,#e9d2de); display:flex; align-items:center; justify-content:center; font-size:56px; overflow:hidden; }
+.ph { aspect-ratio:3/4; background:linear-gradient(135deg,#f3e3eb,#e9d2de); display:flex; align-items:center; justify-content:center; font-size:56px; overflow:hidden; position:relative; cursor:zoom-in; }
 .ph img { width:100%; height:100%; object-fit:cover; }
-.info { padding:10px; display:flex; flex-direction:column; gap:6px; flex:1; }
-.info b { font-size:16px; }
-.price { font-size:20px; font-weight:800; color:var(--brand); }
-.muted { color:var(--muted); font-size:14px; }
+.badges { position:absolute; top:8px; left:8px; display:flex; flex-direction:column; gap:4px; align-items:flex-start; }
+.b { font-size:12px; font-weight:800; padding:3px 8px; border-radius:6px; }
+.b.off { background:#e4002b; color:#fff; } .b.new { background:var(--gold); color:#3a2200; }
+.info { padding:9px; display:flex; flex-direction:column; gap:6px; flex:1; }
+.info b { font-size:15px; line-height:1.25; }
+.price { font-size:19px; font-weight:800; color:var(--brand); }
+s.muted { font-size:13px; }
+.few { color:var(--bad); font-size:13px; font-weight:700; }
+.muted { color:var(--muted); font-size:13px; }
 .sizes { display:flex; flex-wrap:wrap; gap:6px; }
-.sizes button { border:1px solid #cfc4ca; background:#fff; border-radius:8px; padding:6px 10px; min-width:44px; min-height:38px; font:inherit; font-size:14px; cursor:pointer; color:var(--ink); }
+.sizes button { border:1px solid #cfc4ca; background:#fff; border-radius:8px; padding:5px 9px; min-width:40px; min-height:36px; font:inherit; font-size:14px; cursor:pointer; color:var(--ink); }
 .sizes button.on { background:var(--brand); color:#fff; border-color:var(--brand); }
 .sizes button:disabled { opacity:.4; text-decoration:line-through; cursor:not-allowed; }
-.btn { border:0; border-radius:10px; background:var(--brand); color:#fff; font:inherit; font-size:16px; padding:11px 14px; cursor:pointer; min-height:44px; text-align:center; text-decoration:none; display:inline-block; }
+.btn { border:0; border-radius:10px; background:var(--brand); color:#fff; font:inherit; font-size:15px; padding:10px 12px; cursor:pointer; min-height:44px; text-align:center; text-decoration:none; display:inline-block; margin-top:auto; }
 .btn.sec { background:#efe6ea; color:var(--ink); } .btn:disabled { opacity:.5; }
+.btn.light { background:#fff; color:var(--brand); font-weight:700; }
 .btn.wa { background:#1fa855; }
-.cartbar { position:fixed; left:0; right:0; bottom:0; background:#fff; box-shadow:0 -2px 10px rgba(0,0,0,.12); padding:10px 14px calc(10px + env(safe-area-inset-bottom)); display:flex; gap:10px; align-items:center; z-index:5; }
+.cartbar { position:fixed; left:0; right:0; bottom:0; background:#fff; box-shadow:0 -2px 10px rgba(0,0,0,.12); padding:10px 14px calc(10px + env(safe-area-inset-bottom)); display:flex; gap:10px; align-items:center; z-index:7; transition:transform .2s; }
+.cartbar.bump { transform:translateY(-6px); }
 .cartbar > div { flex:1; } .cartbar b { font-size:22px; color:var(--brand); display:block; }
+.cartbar .btn { margin:0; }
+.fab { position:fixed; right:14px; bottom:18px; display:flex; flex-direction:column; gap:10px; z-index:6; transition:bottom .2s; }
+body.hascart .fab { bottom:90px; }
+.fab a { width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; text-decoration:none; box-shadow:0 3px 10px rgba(0,0,0,.25); }
+.fabw { background:#1fa855; } .fabc { background:#fff; }
 .hidden { display:none !important; }
 .modal { position:fixed; inset:0; background:rgba(30,10,20,.55); display:flex; align-items:flex-end; justify-content:center; z-index:10; }
-.mbox { background:#fff; width:min(620px,100%); max-height:92vh; overflow:auto; border-radius:16px 16px 0 0; padding:16px; position:relative; }
+.mbox { background:#fff; width:min(620px,100%); max-height:92vh; overflow:auto; border-radius:18px 18px 0 0; padding:16px 16px calc(16px + env(safe-area-inset-bottom)); position:relative; }
 @media (min-width:700px) { .modal { align-items:center; } .mbox { border-radius:16px; } }
-.mclose { position:absolute; right:10px; top:10px; border:0; background:#eee; border-radius:50%; width:38px; height:38px; font-size:16px; cursor:pointer; }
+.mclose { position:sticky; float:right; top:0; border:0; background:#eee; border-radius:50%; width:40px; height:40px; font-size:16px; cursor:pointer; z-index:2; }
 .line { display:flex; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); }
 .line img, .line .ph { width:54px; height:68px; border-radius:8px; object-fit:cover; flex:none; font-size:26px; }
 .line > div { flex:1; }
 .qty { display:flex; align-items:center; gap:6px; }
-.qty button { width:34px; height:34px; border-radius:50%; border:1px solid #cfc4ca; background:#fff; font-size:18px; cursor:pointer; }
+.qty button { width:36px; height:36px; border-radius:50%; border:1px solid #cfc4ca; background:#fff; font-size:18px; cursor:pointer; }
 label { display:block; font-size:14px; color:var(--muted); margin-top:10px; }
 label > input, label > select, label > textarea { margin-top:4px; }
-.radio { display:flex; gap:8px; margin-top:6px; } .radio label { flex:1; margin:0; border:1px solid #cfc4ca; border-radius:10px; padding:10px; color:var(--ink); display:flex; gap:6px; align-items:center; cursor:pointer; }
+.radio { display:flex; gap:8px; margin-top:10px; } .radio label { flex:1; margin:0; border:1px solid #cfc4ca; border-radius:10px; padding:10px; color:var(--ink); display:flex; gap:6px; align-items:center; cursor:pointer; }
 .radio input { width:auto; }
-.done { text-align:center; } .done .qr { max-width:260px; margin:10px auto; }
+.couponrow { display:flex; gap:8px; margin-top:12px; } .couponrow .btn { margin:0; flex:none; }
+.sum { margin-top:12px; background:#faf6f8; border-radius:10px; padding:10px; } .sum div { display:flex; justify-content:space-between; } .sum .gt { font-size:20px; font-weight:800; color:var(--brand); margin-top:4px; } .sum .good { color:var(--ok); }
+.done { text-align:center; } .done .qr { max-width:250px; margin:10px auto; }
 .big { font-size:26px; font-weight:800; color:var(--brand); }
-#toast { pointer-events:none; position:fixed; bottom:90px; left:50%; transform:translateX(-50%); background:#2a2226; color:#fff; padding:12px 18px; border-radius:10px; display:none; z-index:30; max-width:90vw; }
+#toast { pointer-events:none; position:fixed; bottom:100px; left:50%; transform:translateX(-50%); background:#2a2226; color:#fff; padding:12px 18px; border-radius:10px; display:none; z-index:30; max-width:90vw; }
 .empty { text-align:center; padding:40px 10px; color:var(--muted); }
-footer { text-align:center; color:var(--muted); font-size:14px; padding:20px 10px 110px; }
-.zoom img { width:100%; border-radius:10px; }
+footer { text-align:center; color:var(--muted); font-size:14px; padding:24px 12px 120px; background:#fff; border-top:1px solid var(--line); }
+footer a { color:var(--brand); }
+.zoom > img { width:100%; border-radius:12px; }
+.zcard .card { box-shadow:none; } .zcard .ph { display:none; }
 </style>
 </head>
 <body>
+<div class="strip hidden" id="strip"></div>
 <header>
   <div class="top">
     <img id="logo" class="hidden" alt="">
     <h1><span id="shopName">Dress Shop</span><small id="shopAddr"></small></h1>
     <button class="lang" id="langBtn" type="button">English</button>
   </div>
-  <div class="search"><input id="q" placeholder="🔍 dress தேடுங்கள் (உதா: புடவை, சுடிதார்)" autocomplete="off"></div>
+  <div class="search"><input id="q" type="search" placeholder="🔍 dress தேடுங்கள் (உதா: புடவை, சுடிதார்)" autocomplete="off"></div>
 </header>
+<section class="hero" id="hero"></section>
 <main>
+  <div id="shelves"></div>
+  <h3 class="allh" id="shopNow">👗 எல்லா ஆடைகளும்</h3>
   <div class="chips" id="cats"></div>
   <div id="status" class="empty">ஏற்றுகிறது...</div>
   <div class="grid" id="grid"></div>
 </main>
 <footer id="foot"></footer>
+<div class="fab" id="fab"></div>
 <div class="cartbar hidden" id="cartbar"><div><span class="muted" id="cartCount"></span><b id="cartTotal">₹0</b></div><button class="btn" id="openCart" type="button">🛒 Cart பார் / ஆர்டர்</button></div>
 <div class="modal hidden" id="modal"><div class="mbox"><button class="mclose" id="mClose" type="button">✕</button><div id="mBody"></div></div></div>
 <div id="toast"></div>
@@ -91,6 +132,101 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    on screen (text, placeholders, titles) is swapped for its English phrase from this list.
    Text inside .ta-only / .en-only blocks is written separately for each language. */
 const EN = {
+'க்கு மேல் வாங்கினால் டெலிவரி இலவசம்': ' and above: free delivery',
+'கடையில் சில நிமிடங்களில் தெரியும்': 'shop in a few minutes',
+'போன் எண் உள்ள வாடிக்கையாளர் இல்லை': 'No customers with phone numbers',
+'குழந்தைகள் மற்றும் ஆண்கள் ஆடைகள்': 'kids and men wear',
+'ல் பார்த்து ஆர்டர் செய்யுங்கள்': ' – browse and order',
+'எல்லா புடவைகளுக்கும் ஜனவரி': 'all sarees till January',
+'கடன் இல்லாதவர்கள் மட்டும்': 'Only customers with no dues',
+'நண்பர்களுக்கு பகிருங்கள்': 'Share with friends',
+'இப்போது வேண்டாம் என்றால்': 'To skip for now, press',
+'இதற்கு மேல் இலவச டெலிவரி': 'Free delivery above',
+'க்கு மேல் இலவச டெலிவரி': ' and above: free delivery',
+'பொங்கல் சிறப்பு சலுகை': 'Pongal special offer',
+'என்று தொடங்க வேண்டும்': 'must start with',
+'குறைந்தபட்ச வாங்குதல்': 'Minimum purchase',
+'பற்றி கேட்க வேண்டும்': 'I have a question about a dress',
+'வாடிக்கையாளர்களுக்கு': 'to customers',
+'ல் இருந்து வெளியேறவா': ' – log out?',
+'படம் போக முடியவில்லை': 'Photo upload failed',
+'இப்போதே வாங்குங்கள்': 'Shop now',
+'உங்கள் கடைக்கு ஒரு': 'Set a',
+'ஐ அடைய முடியவில்லை': ' cannot be reached',
+'இங்கேயே இருக்கும்': 'stays here',
+'அதிகபட்ச தள்ளுபடி': 'Maximum discount',
+'கணினியிலும் புதிய': 'computer must log in again with the new',
+'சிறப்பு தேர்வுகள்': 'Featured picks',
+'ஒவ்வொருவருக்கும்': 'For each customer',
+'முகப்பில் காட்டு': 'show on home page',
+'ம் ஒன்றாக இல்லை': 's do not match',
+'படம் போட இணையம்': 'Banner photo needs internet',
+'சிறந்த விலையில்': 'at the best prices',
+'டெலிவரி கட்டணம்': 'Delivery charge',
+'இன்றைய சலுகைகள்': 'Today\'s offers',
+'எல்லா ஆடைகளும்': 'All dresses',
+'அனுப்பியவர்கள்': 'sent ones',
+'சிறப்பு தேர்வு': 'Featured',
+'மட்டுமே உள்ளது': 'left only',
+'போட்டால் எல்லா': 'and all',
+'செய்ய வேண்டும்': 'needed',
+'தள்ளுபடி காட்ட': 'to show discount',
+'மேலே ஓடும் வரி': 'Scrolling top line',
+'பெரிய தலைப்பு': 'Big title',
+'குறைந்தபட்சம்': 'Minimum',
+'கணினியில் இதே': 'computer with the same',
+'எல்லா எண்ணும்': 'all numbers',
+'புதிய தீபாவளி': 'New Deepavali',
+'ஆண்கள் ஆடைகள்': 'men wear',
+'ல் இருக்கும்': ' stays',
+'வந்துவிட்டது': 'has arrived',
+'இணைப்பு தேவை': 'connection needed',
+'ஆல் மீண்டும்': '',
+'அளவு போடவும்': 'value required',
+'பில் போடலாம்': 'You can still bill',
+'முகப்பு சேமி': 'Save home page',
+'பயன்படுத்து': 'Apply',
+'உடன் சேரும்': ' will sync',
+'பிறகு எல்லா': 'Then all',
+'செய்யவில்லை': 'not done',
+'அழுத்தினால்': 'pressing',
+'கடை முகப்பு': 'shop home page',
+'வும் வரும்': ' will come',
+'உங்கள் கடை': 'Your shop',
+'மற்ற எல்லா': 'Every other',
+'கடைசி தேதி': 'Last date',
+'முதல் முறை': 'First time',
+'மேலே காட்ட': 'shown at top',
+'புதிய வரவு': 'New arrivals',
+'விருப்பம்': 'optional',
+'வையுங்கள்': 'password for your shop',
+'உருவாக்கு': 'Create',
+'கடை நேரம்': 'Shop hours',
+'நிறுத்தம்': 'Paused',
+'சீக்கிரம்': 'Hurry',
+'திறக்கும்': 'opens',
+'விளம்பரம்': 'Promotions',
+'கீழ் வரி': 'Sub line',
+'வெளியேறு': 'Log out',
+'மீண்டும்': 'Again',
+'ஐ பகிர்': ' – share',
+'டெலிவரி': 'Delivery',
+'அனுப்பு': 'Send',
+'தொடர்பு': 'Contact',
+'செயலில்': 'Active',
+'விளம்பர': 'Promo',
+'இலவசம்': 'Free',
+'இரண்டு': 'Both',
+'ஆகும்': 'get',
+'வும்': '',
+'அளவு': 'Value',
+'காலை': 'morning',
+'தேவை': 'needed',
+'இரவு': 'night',
+'மற்ற': 'other',
+'ஒரு': 'a',
+'வழி': 'Directions',
+'கள்': 's',
 'ஆர்டர் அனுப்பியதும் கடையிலிருந்து உங்களை தொடர்பு கொள்வார்கள்': 'The shop will contact you after you send the order',
 'இணையத்தை சரிபார்த்து மீண்டும் திறக்கவும்': 'Check your internet and open again',
 'இப்போது உள்ள பில் அழிக்கப்படும்': 'The current bill will be cleared',
@@ -508,6 +644,50 @@ const EN = {
 };
 // Whole-sentence overrides that read better than word-by-word (checked before splitting into runs).
 const EN_FULL = {
+  '🔐 புதிய Password உருவாக்கு': '🔐 Create new password',
+  'இரண்டு password-ம் ஒன்றாக இல்லை': 'The two passwords do not match',
+  'Server-ஐ அடைய முடியவில்லை': 'Cannot reach the server',
+  'இணைக்கப்பட்டது ✓': 'Connected ✓',
+  '🔑 Password மாற்று': '🔑 Change password',
+  'Password மாற்றப்பட்டது ✓': 'Password changed ✓',
+  'தவறான password': 'Wrong password',
+  'இந்த device-ல் இருந்து வெளியேறவா? (data இங்கேயே இருக்கும்)': 'Log out from this device? (data stays here)',
+  'இப்போதே வாங்குங்கள் →': 'Shop now →',
+  'புதிய collection வந்துவிட்டது!': 'New collection has arrived!',
+  'புடவை, சுடிதார், குழந்தைகள் & ஆண்கள் ஆடைகள் – சிறந்த விலையில்': 'Sarees, churidars, kids & men wear – at the best prices',
+  '📤 நண்பர்களுக்கு பகிருங்கள்': '📤 Share with friends',
+  '📤 இந்த dress-ஐ பகிர்': '📤 Share this dress',
+  '👗 எல்லா ஆடைகளும்': '👗 All dresses',
+  '🔥 இன்றைய சலுகைகள்': '🔥 Today\'s offers',
+  '⭐ சிறப்பு தேர்வுகள்': '⭐ Featured picks',
+  '✨ புதிய வரவு': '✨ New arrivals',
+  '📍 வழி (Google Maps)': '📍 Directions (Google Maps)',
+  'Coupon சேர்க்கப்பட்டது ✓': 'Coupon applied ✓',
+  'தவறான coupon': 'Invalid coupon',
+  'காலாவதியான coupon': 'Coupon expired',
+  '⭐ சிறப்பு தேர்வு (முகப்பில் காட்டு)': '⭐ Featured (show on home page)',
+  'MRP ₹ (தள்ளுபடி காட்ட, விருப்பம்)': 'MRP ₹ (to show discount, optional)',
+  '🎟️ Coupon code-கள்': '🎟️ Coupon codes',
+  '➕ Coupon சேர்': '➕ Add coupon',
+  'Coupon இல்லை': 'No coupons',
+  '📢 வாடிக்கையாளர்களுக்கு offer அனுப்பு (WhatsApp)': '📢 Send offer to customers (WhatsApp)',
+  '📋 எல்லா எண்ணும் copy': '📋 Copy all numbers',
+  '🖼️ Online கடை முகப்பு': '🖼️ Online shop home page',
+  'Banner படம்': 'Banner photo',
+  'விளம்பர coupon (மேலே காட்ட)': 'Promo coupon (shown at top)',
+  '🚚 டெலிவரி & தொடர்பு': '🚚 Delivery & contact',
+  '✅ முகப்பு சேமி': '✅ Save home page',
+  '🌐 உங்கள் site server': '🌐 Your site server',
+  '% தள்ளுபடி': '% discount',
+  '₹ தள்ளுபடி': '₹ discount',
+  'அதிகபட்ச தள்ளுபடி ₹ (விருப்பம்)': 'Maximum discount ₹ (optional)',
+  'கடைசி தேதி (விருப்பம்)': 'Last date (optional)',
+  'குறைந்தபட்ச வாங்குதல் ₹': 'Minimum purchase ₹',
+  'Link https:// என்று தொடங்க வேண்டும்': 'Link must start with https://',
+  'Code, அளவு போடவும்': 'Enter code and value',
+  'சேமிக்கப்பட்டது ✓ (online கடையில் சில நிமிடங்களில் தெரியும்)': 'Saved ✓ (shows on the online shop in a few minutes)',
+  'அதிக முயற்சி. சிறிது நேரம் கழித்து முயற்சிக்கவும்.': 'Too many tries. Please try later.',
+  'Password குறைந்தது 4 எழுத்து': 'Password needs at least 4 characters',
   'Cart-ல் சேர்': 'Add to cart',
   '🛒 Cart-ல் சேர்': '🛒 Add to cart',
   'Cart-ல் சேர்க்கப்பட்டது ✓': 'Added to cart ✓',
@@ -603,20 +783,22 @@ const _confirm = window.confirm.bind(window);
 window.confirm = msg => _confirm(tr(msg));
 
 'use strict';
-/* Customer-facing online shop. Reads the shop's items from the owner's Google Sheet script
-   (link: shop.html#<script id>) and sends orders back to it. */
+/* Customer-facing online shop. Reads items from the shop's own server (api.php next to this page)
+   or, on the free GitHub link, from the owner's Google Sheet script (shop.html#<script id>). */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const num = v => Number(v) || 0;
 const rs = n => '₹' + (Math.round(num(n) * 100) / 100).toLocaleString('en-IN');
-const photoUrl = id => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w800`;
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('shop_' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('shop_' + k, JSON.stringify(v)); } catch {} } };
 function toast(m, ms = 2600) { const t = $('toast'); t.textContent = tr(m); t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', ms); }
+const safeUrl = u => /^https:\/\//.test(String(u || '')) ? String(u) : '';
 
 const sid = (location.hash.slice(1) || new URLSearchParams(location.search).get('s') || '').replace(/[^\w-]/g, '');
-const API = sid ? `https://script.google.com/macros/s/${sid}/exec` : '';
-let shop = {}, products = [], groups = [], cat = '', cart = store.get('cart_' + sid, []);
+const API = sid ? `https://script.google.com/macros/s/${sid}/exec` : 'api.php';
+const photoUrl = id => !id ? '' : /^uploads\/[\w.-]+$/.test(id) ? id : `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w800`;
+let shop = {}, promo = {}, products = [], groups = [], cat = '', cart = store.get('cart_' + sid, []), coupon = null;
 const chosen = {}; // group key -> chosen product id
+const DAY = 86400000;
 
 function groupItems() {
   const m = new Map();
@@ -630,83 +812,135 @@ function groupItems() {
     g.photo = (g.items.find(p => p.photo) || {}).photo || '';
     g.desc = (g.items.find(p => p.desc) || {}).desc || '';
     g.min = Math.min(...g.items.map(p => num(p.price))); g.max = Math.max(...g.items.map(p => num(p.price)));
+    g.mrp = Math.max(...g.items.map(p => num(p.mrp)));
+    g.off = g.mrp > g.min ? Math.round((1 - g.min / g.mrp) * 100) : 0;
     g.inStock = g.items.some(p => p.stock > 0);
+    g.created = Math.max(...g.items.map(p => num(p.created)));
+    g.isNew = g.created && Date.now() - g.created < 30 * DAY;
+    g.feat = g.items.some(p => p.feat);
+    g.codes = g.items.map(p => p.code);
   }
   groups.sort((a, b) => (b.inStock - a.inStock) || (!!b.photo - !!a.photo) || a.name.localeCompare(b.name));
 }
 const byId = id => products.find(p => p.id === id);
 
+// ---------- page parts ----------
 function renderHead() {
-  $('shopName').textContent = shop.name || 'Dress Shop';
-  document.title = (shop.name || 'Dress Shop') + ' - Online கடை';
+  const name = shop.name || 'Dress Shop';
+  $('shopName').textContent = name;
+  document.title = name + ' - Online கடை';
   $('shopAddr').textContent = [shop.addr, shop.phone].filter(Boolean).join(' · ');
-  $('logo').classList.toggle('hidden', !shop.logo || !/^data:image\//.test(shop.logo)); if (shop.logo && /^data:image\//.test(shop.logo)) $('logo').src = shop.logo;
-  $('foot').innerHTML = `${esc(shop.name || '')}${shop.addr ? ' · ' + esc(shop.addr) : ''}${shop.phone ? '<br>போன்: ' + esc(shop.phone) : ''}`;
+  const logo = /^data:image\//.test(shop.logo || '') ? shop.logo : '';
+  $('logo').classList.toggle('hidden', !logo); if (logo) $('logo').src = logo;
+  const strip = [promo.strip, promo.showCoupon ? `Coupon: ${promo.showCoupon}` : '', num(promo.freeMin) && num(promo.delCharge) ? `₹${num(promo.freeMin)}-க்கு மேல் இலவச டெலிவரி` : ''].filter(Boolean);
+  $('strip').classList.toggle('hidden', !strip.length); $('strip').innerHTML = `<span>${strip.map(esc).join(' &nbsp;✦&nbsp; ')}</span>`;
+  const img = photoUrl(promo.bannerImg);
+  $('hero').innerHTML = `<div class="htext"><h2>${esc(promo.banner || 'புதிய collection வந்துவிட்டது!')}</h2>
+    <p>${esc(promo.bannerSub || 'புடவை, சுடிதார், குழந்தைகள் & ஆண்கள் ஆடைகள் – சிறந்த விலையில்')}</p>
+    <a class="btn light" href="#shopNow">இப்போதே வாங்குங்கள் →</a></div>
+    ${img ? `<div class="himg"><img src="${esc(img)}" alt=""></div>` : '<div class="himg deco">👗</div>'}`;
+  const links = [
+    safeUrl(promo.maps) && `<a href="${esc(promo.maps)}" target="_blank" rel="noopener">📍 வழி (Google Maps)</a>`,
+    safeUrl(promo.insta) && `<a href="${esc(promo.insta)}" target="_blank" rel="noopener">📸 Instagram</a>`,
+    safeUrl(promo.fb) && `<a href="${esc(promo.fb)}" target="_blank" rel="noopener">👍 Facebook</a>`].filter(Boolean).join(' · ');
+  $('foot').innerHTML = `<b>${esc(name)}</b>${shop.addr ? '<br>' + esc(shop.addr) : ''}${shop.phone ? '<br>📞 ' + esc(shop.phone) : ''}
+    ${promo.hours ? '<br>🕘 ' + esc(promo.hours) : ''}${links ? '<p>' + links + '</p>' : ''}
+    <p><button class="btn sec" type="button" id="shareShop">📤 நண்பர்களுக்கு பகிருங்கள்</button></p>`;
+  $('shareShop').onclick = () => share(`${name} – புதிய dress-கள் online-ல் பாருங்கள்`, location.href.split('?')[0]);
+  const wa = shop.wa || shop.phone, ph = String(shop.phone || '').replace(/[^\d+]/g, '');
+  $('fab').innerHTML = (wa ? `<a class="fabw" target="_blank" rel="noopener" href="${esc(waLink(wa, 'வணக்கம், ' + name + ' – ஒரு dress பற்றி கேட்க வேண்டும்'))}" title="WhatsApp">💬</a>` : '')
+    + (ph ? `<a class="fabc" href="tel:${esc(ph)}" title="${esc(shop.phone)}">📞</a>` : '');
+}
+function share(text, url) {
+  if (navigator.share) navigator.share({ title: shop.name, text, url }).catch(() => {});
+  else window.open(waLink('', text + ' ' + url), '_blank');
+}
+function card(g) {
+  const sel = chosen[g.key] || (g.items.length === 1 ? g.items[0].id : '');
+  const p = sel && byId(sel);
+  const sizes = g.items.length > 1 || g.items[0].size
+    ? `<div class="sizes">${g.items.map(i => `<button type="button" data-g="${esc(g.key)}" data-p="${esc(i.id)}" class="${i.id === sel ? 'on' : ''}" ${i.stock > 0 ? '' : 'disabled'}>${esc(i.size || '-')}</button>`).join('')}</div>` : '';
+  const price = p ? num(p.price) : g.min, mrp = p ? num(p.mrp) : g.mrp;
+  const priceTxt = p || g.min === g.max ? rs(price) : `${rs(g.min)} – ${rs(g.max)}`;
+  const img = photoUrl(g.photo);
+  const few = p && p.stock > 0 && p.stock <= 3;
+  return `<div class="card">
+    <div class="ph" data-zoom="${esc(g.key)}">${img ? `<img src="${esc(img)}" alt="${esc(g.name)}" loading="lazy">` : '👗'}
+      <div class="badges">${g.off ? `<span class="b off">${g.off}% OFF</span>` : ''}${g.isNew ? '<span class="b new">புதியது</span>' : ''}</div></div>
+    <div class="info"><b>${esc(g.name)}</b><span class="muted">${esc([g.color, g.cat].filter(Boolean).join(' · '))}</span>
+      <span><span class="price">${priceTxt}</span>${mrp > price ? ` <s class="muted">${rs(mrp)}</s>` : ''}</span>${sizes}
+      ${few ? `<span class="few">சீக்கிரம்! ${p.stock} மட்டுமே உள்ளது</span>` : ''}
+      ${g.inStock ? `<button class="btn" type="button" data-add="${esc(g.key)}">🛒 Cart-ல் சேர்</button>` : '<span class="muted">இருப்பு இல்லை</span>'}
+    </div></div>`;
+}
+function renderShelves() {
+  const shelves = [
+    ['🔥 இன்றைய சலுகைகள்', groups.filter(g => g.off && g.inStock).sort((a, b) => b.off - a.off)],
+    ['⭐ சிறப்பு தேர்வுகள்', groups.filter(g => g.feat && g.inStock)],
+    ['✨ புதிய வரவு', groups.filter(g => g.isNew && g.inStock).sort((a, b) => b.created - a.created)]
+  ].filter(s => s[1].length);
+  $('shelves').innerHTML = shelves.map(([t, list]) => `<section class="shelf"><h3>${t}</h3><div class="rowscroll">${list.slice(0, 12).map(card).join('')}</div></section>`).join('');
 }
 function renderCats() {
   const cats = [...new Set(groups.map(g => g.cat).filter(Boolean))].sort();
   $('cats').innerHTML = [['', 'எல்லாம்'], ...cats.map(c => [c, c])].map(([v, l]) => `<button type="button" data-c="${esc(v)}" class="${v === cat ? 'on' : ''}">${esc(l)}</button>`).join('');
 }
 $('cats').onclick = e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; renderCats(); renderGrid(); };
-$('q').oninput = () => renderGrid();
+$('q').oninput = () => { renderGrid(); };
 function renderGrid() {
   const q = $('q').value.trim().toLowerCase();
   const list = groups.filter(g => (!cat || g.cat === cat) && (!q || [g.name, g.color, g.cat, g.desc, ...g.items.map(p => p.size + ' ' + p.code)].join(' ').toLowerCase().includes(q)));
   $('status').classList.toggle('hidden', !!list.length);
   if (!list.length && products.length) $('status').textContent = tr('பொருள் கிடைக்கவில்லை');
-  $('grid').innerHTML = list.map(g => {
-    const sel = chosen[g.key] || (g.items.length === 1 ? g.items[0].id : '');
-    const p = sel && byId(sel);
-    const sizes = g.items.length > 1 || g.items[0].size
-      ? `<div class="sizes">${g.items.map(i => `<button type="button" data-g="${esc(g.key)}" data-p="${esc(i.id)}" class="${i.id === sel ? 'on' : ''}" ${i.stock > 0 ? '' : 'disabled'}>${esc(i.size || '-')}</button>`).join('')}</div>` : '';
-    const price = p ? rs(p.price) : (g.min === g.max ? rs(g.min) : `${rs(g.min)} – ${rs(g.max)}`);
-    return `<div class="card">
-      <div class="ph" data-zoom="${esc(g.key)}">${g.photo ? `<img src="${esc(photoUrl(g.photo))}" alt="${esc(g.name)}" loading="lazy">` : '👗'}</div>
-      <div class="info"><b>${esc(g.name)}</b><span class="muted">${esc([g.color, g.cat].filter(Boolean).join(' · '))}</span>
-        <span class="price">${price}</span>${sizes}
-        ${g.inStock ? `<button class="btn" type="button" data-add="${esc(g.key)}">🛒 Cart-ல் சேர்</button>` : '<span class="muted">இருப்பு இல்லை</span>'}
-      </div></div>`;
-  }).join('');
+  $('grid').innerHTML = list.map(card).join('');
 }
-$('grid').onclick = e => {
+function renderAll() { renderShelves(); renderGrid(); if ($('modal').classList.contains('hidden') === false && window._zoomKey) showItem(window._zoomKey); }
+document.addEventListener('click', e => {
   const sb = e.target.closest('[data-p]');
-  if (sb) { chosen[sb.dataset.g] = sb.dataset.p; renderGrid(); return; }
+  if (sb && sb.closest('.card')) { chosen[sb.dataset.g] = sb.dataset.p; renderAll(); return; }
   const ab = e.target.closest('[data-add]');
   if (ab) {
     const g = groups.find(g => g.key === ab.dataset.add);
-    const pid = chosen[g.key] || (g.items.filter(p => p.stock > 0).length === 1 ? g.items.find(p => p.stock > 0).id : '');
+    const avail = g.items.filter(p => p.stock > 0);
+    const pid = chosen[g.key] || (avail.length === 1 ? avail[0].id : '');
     if (!pid) { toast('முதலில் சைஸ் தேர்வு செய்யவும்'); return; }
     addCart(pid); return;
   }
   const z = e.target.closest('[data-zoom]');
-  if (z) {
-    const g = groups.find(g => g.key === z.dataset.zoom);
-    modal(`<div class="zoom">${g.photo ? `<img src="${esc(photoUrl(g.photo))}" alt="">` : ''}<h2>${esc(g.name)}</h2>
-      <p class="muted">${esc([g.color, g.cat].filter(Boolean).join(' · '))}</p>${g.desc ? `<p>${esc(g.desc)}</p>` : ''}
-      <p>${g.items.map(i => `${esc(i.size || '')} ${rs(i.price)} ${i.stock > 0 ? '' : '(இருப்பு இல்லை)'}`).join('<br>')}</p></div>`);
-  }
-};
+  if (z) showItem(z.dataset.zoom);
+});
+function showItem(key) {
+  const g = groups.find(g => g.key === key); if (!g) return;
+  window._zoomKey = key;
+  const link = location.href.split('?')[0].split('#')[0] + '?p=' + encodeURIComponent(g.codes[0]) + (sid ? '#' + sid : '');
+  modal(`<div class="zoom">${g.photo ? `<img src="${esc(photoUrl(g.photo))}" alt="">` : ''}<h2>${esc(g.name)}</h2>
+    <p class="muted">${esc([g.color, g.cat].filter(Boolean).join(' · '))}</p>${g.desc ? `<p>${esc(g.desc)}</p>` : ''}
+    <div class="zcard">${card(g).replace(/data-zoom="[^"]*"/, '')}</div>
+    <button class="btn sec" type="button" id="shareItem" style="margin-top:10px">📤 இந்த dress-ஐ பகிர்</button></div>`);
+  $('shareItem').onclick = () => share(`${g.name} – ${rs(g.min)} @ ${shop.name}`, link);
+}
 function addCart(pid) {
   const p = byId(pid); if (!p) return;
   const line = cart.find(c => c.pid === pid);
-  const have = line ? line.qty : 0;
-  if (have + 1 > p.stock) { toast(`இருப்பு ${p.stock} மட்டுமே`); return; }
+  if ((line ? line.qty : 0) + 1 > p.stock) { toast(`இருப்பு ${p.stock} மட்டுமே`); return; }
   if (line) line.qty++; else cart.push({ pid, qty: 1 });
   saveCart(); toast('Cart-ல் சேர்க்கப்பட்டது ✓');
+  $('cartbar').classList.add('bump'); setTimeout(() => $('cartbar').classList.remove('bump'), 400);
 }
 function cartLines() { return cart.map(c => ({ ...c, p: byId(c.pid) })).filter(c => c.p); }
-function cartTotal() { return cartLines().reduce((s, c) => s + c.qty * num(c.p.price), 0); }
+function cartSub() { return cartLines().reduce((s, c) => s + c.qty * num(c.p.price), 0); }
+function delCharge(delivery, afterOff) { return delivery === 'home' && num(promo.delCharge) && afterOff < (num(promo.freeMin) || Infinity) ? num(promo.delCharge) : 0; }
 function saveCart() {
   cart = cartLines().map(({ pid, qty }) => ({ pid, qty }));
   store.set('cart_' + sid, cart);
   const n = cart.reduce((s, c) => s + c.qty, 0);
-  $('cartbar').classList.toggle('hidden', !n);
-  $('cartCount').textContent = `${n} பொருள்`; $('cartTotal').textContent = rs(cartTotal());
+  $('cartbar').classList.toggle('hidden', !n); document.body.classList.toggle('hascart', !!n);
+  $('cartCount').textContent = `${n} பொருள்`; $('cartTotal').textContent = rs(cartSub());
 }
 
 // ---------- modal ----------
 function modal(html) { $('mBody').innerHTML = html; $('modal').classList.remove('hidden'); }
-function closeModal() { $('modal').classList.add('hidden'); }
+function closeModal() { $('modal').classList.add('hidden'); window._zoomKey = null; }
 $('mClose').onclick = closeModal;
 $('modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
@@ -715,13 +949,14 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal()
 const form = store.get('form', { name: '', phone: '', addr: '', delivery: 'shop' });
 $('openCart').onclick = showCart;
 function showCart() {
+  window._zoomKey = null;
   const lines = cartLines();
   if (!lines.length) { closeModal(); return; }
   modal(`<h2>🛒 உங்கள் Cart</h2>
     ${lines.map(c => `<div class="line">${c.p.photo ? `<img src="${esc(photoUrl(c.p.photo))}" alt="">` : '<div class="ph">👗</div>'}
       <div><b>${esc(c.p.name)}</b><div class="muted">${esc([c.p.size, c.p.color].filter(Boolean).join(' · '))} · ${rs(c.p.price)}</div></div>
       <div class="qty"><button type="button" data-dq="${esc(c.pid)}" data-d="-1">−</button><b>${c.qty}</b><button type="button" data-dq="${esc(c.pid)}" data-d="1">+</button></div></div>`).join('')}
-    <p style="text-align:right">மொத்தம்: <span class="big">${rs(cartTotal())}</span></p>
+    ${sid ? '' : `<div class="couponrow"><input id="cCode" placeholder="Coupon code" value="${esc(coupon?.code || '')}" autocomplete="off"><button class="btn sec" type="button" id="cApply">பயன்படுத்து</button></div><div id="cMsg" class="muted"></div>`}
     <form id="ordForm">
       <label>உங்கள் பெயர் *<input id="fName" required maxlength="80" value="${esc(form.name)}"></label>
       <label>போன் எண் (WhatsApp) *<input id="fPhone" required inputmode="tel" maxlength="15" value="${esc(form.phone)}"></label>
@@ -729,11 +964,28 @@ function showCart() {
         <label><input type="radio" name="dl" value="home" ${form.delivery === 'home' ? 'checked' : ''}> 🚚 வீட்டுக்கு அனுப்பவும்</label></div>
       <label id="addrBox">முகவரி<textarea id="fAddr" rows="2" maxlength="300">${esc(form.addr)}</textarea></label>
       <label>குறிப்பு (தேவைப்பட்டால்)<input id="fNote" maxlength="300"></label>
+      <div id="sumBox" class="sum"></div>
       <button class="btn" id="sendBtn" style="width:100%;margin-top:14px;font-size:18px" type="submit">✅ ஆர்டர் அனுப்பு</button>
       <p class="muted">ஆர்டர் அனுப்பியதும் கடையிலிருந்து உங்களை தொடர்பு கொள்வார்கள்.</p>
     </form>`);
-  const syncAddr = () => $('addrBox').classList.toggle('hidden', document.querySelector('input[name=dl]:checked').value !== 'home');
-  document.querySelectorAll('input[name=dl]').forEach(r => r.onchange = syncAddr); syncAddr();
+  const dl = () => document.querySelector('input[name=dl]:checked').value;
+  const sum = () => {
+    $('addrBox').classList.toggle('hidden', dl() !== 'home');
+    const sub = cartSub(), off = coupon ? Math.min(coupon.off, sub) : 0, d = delCharge(dl(), sub - off);
+    $('sumBox').innerHTML = `<div><span>பொருட்கள்</span><span>${rs(sub)}</span></div>${off ? `<div class="good"><span>Coupon ${esc(coupon.code)}</span><span>− ${rs(off)}</span></div>` : ''}
+      ${dl() === 'home' ? `<div><span>டெலிவரி</span><span>${d ? rs(d) : 'இலவசம்'}</span></div>` : ''}<div class="gt"><span>மொத்தம்</span><span>${rs(Math.round(sub - off + d))}</span></div>
+      ${dl() === 'home' && d && num(promo.freeMin) ? `<div class="muted">₹${num(promo.freeMin)}-க்கு மேல் வாங்கினால் டெலிவரி இலவசம்</div>` : ''}`;
+  };
+  document.querySelectorAll('input[name=dl]').forEach(r => r.onchange = sum); sum();
+  if ($('cApply')) $('cApply').onclick = async () => {
+    const code = $('cCode').value.trim(); if (!code) return;
+    try {
+      const r = await (await fetch(API, { method: 'POST', body: JSON.stringify({ action: 'coupon', code, sub: cartSub() }) })).json();
+      if (r.ok) { coupon = { code: r.code, off: r.off }; $('cMsg').textContent = tr('Coupon சேர்க்கப்பட்டது ✓') + ' −' + rs(r.off); }
+      else { coupon = null; $('cMsg').textContent = tr(r.error || 'தவறான coupon'); }
+    } catch { $('cMsg').textContent = tr('இணைய பிரச்சனை'); }
+    sum();
+  };
   $('ordForm').onsubmit = submitOrder;
 }
 $('mBody').addEventListener('click', e => {
@@ -756,16 +1008,16 @@ async function submitOrder(e) {
   if (delivery === 'home' && !form.addr) { toast('முகவரி போடவும்'); return; }
   store.set('form', form);
   const lines = cartLines(), note = $('fNote').value.trim();
-  const text = `🛍️ *${shop.name || 'Dress Shop'}* – புதிய ஆர்டர்\n` + lines.map(c => `${c.p.name} ${c.p.size || ''} ${c.p.color || ''} x${c.qty} = ₹${c.qty * num(c.p.price)}`).join('\n')
-    + `\n*மொத்தம்: ₹${cartTotal()}*\n${form.name}, ${form.phone}\n${delivery === 'home' ? 'வீட்டுக்கு: ' + form.addr : 'கடையில் வாங்குவேன்'}${note ? '\n' + note : ''}`;
   $('sendBtn').disabled = true; $('sendBtn').textContent = tr('அனுப்புகிறது...');
   let res = null;
   try {
-    const r = await fetch(API, { method: 'POST', body: JSON.stringify({ action: 'order', order: { ...form, note, items: lines.map(c => ({ pid: c.pid, qty: c.qty })) } }) });
+    const r = await fetch(API, { method: 'POST', body: JSON.stringify({ action: 'order', order: { ...form, note, coupon: coupon?.code || '', items: lines.map(c => ({ pid: c.pid, qty: c.qty })) } }) });
     res = await r.json(); if (!res.ok) throw new Error(res.error);
   } catch (err) { res = null; }
-  const total = res ? res.total : cartTotal();
-  const no = res ? res.no : '';
+  const sub = cartSub(), off = res ? num(res.off) : 0, del = res ? num(res.del) : delCharge(delivery, sub);
+  const total = res ? res.total : Math.round(sub + del), no = res ? res.no : '';
+  const text = `🛍️ *${shop.name || 'Dress Shop'}* – ${no ? 'ஆர்டர் ' + no : 'புதிய ஆர்டர்'}\n` + lines.map(c => `${c.p.name} ${c.p.size || ''} ${c.p.color || ''} x${c.qty} = ₹${c.qty * num(c.p.price)}`).join('\n')
+    + (off ? `\nCoupon: -₹${off}` : '') + (del ? `\nடெலிவரி: ₹${del}` : '') + `\n*மொத்தம்: ₹${total}*\n${form.name}, ${form.phone}\n${delivery === 'home' ? 'வீட்டுக்கு: ' + form.addr : 'கடையில் வாங்குவேன்'}${note ? '\n' + note : ''}`;
   let qr = '';
   if (shop.upi) {
     const url = `upi://pay?pa=${encodeURIComponent(shop.upi)}&pn=${encodeURIComponent(shop.name || '')}&am=${total}&cu=INR${no ? '&tn=' + encodeURIComponent('Order ' + no) : ''}`;
@@ -774,32 +1026,39 @@ async function submitOrder(e) {
       <p class="muted">${esc(shop.upi)} · GPay / PhonePe / Paytm-ல் scan செய்யவும்</p>
       <a class="btn sec" href="${esc(url)}">📱 UPI app-ல் திற (மொபைலில்)</a>`;
   }
-  if (res) { cart = []; saveCart(); }
+  if (res) { cart = []; coupon = null; saveCart(); }
   modal(`<div class="done">${res ? `<h2>✅ ஆர்டர் அனுப்பப்பட்டது!</h2><p>ஆர்டர் எண்: <b>${esc(no)}</b></p>` : '<h2>⚠️ இணைய பிரச்சனை</h2><p>WhatsApp-ல் ஆர்டர் அனுப்பவும்:</p>'}
     <p>மொத்தம்: <span class="big">${rs(total)}</span></p>${qr}
-    ${shop.wa || shop.phone ? `<p><a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(shop.wa || shop.phone, (no ? 'ஆர்டர் ' + no + '\n' : '') + text))}">💬 WhatsApp-ல் கடைக்கு அனுப்பு</a></p>` : ''}
+    ${shop.wa || shop.phone ? `<p><a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(shop.wa || shop.phone, text))}">💬 WhatsApp-ல் கடைக்கு அனுப்பு</a></p>` : ''}
     <p class="muted">நன்றி! 🙏</p></div>`);
 }
 
 // ---------- load ----------
 async function load() {
-  if (!API) { $('status').textContent = tr('இந்த கடை link முழுமையாக இல்லை. கடையிடம் சரியான link கேளுங்கள்.'); return; }
   const cached = store.get('cat_' + sid, null);
   if (cached) apply(cached);
   try {
     const r = await fetch(API + '?action=catalog');
     const d = await r.json(); if (!d.ok) throw 0;
     store.set('cat_' + sid, d); apply(d);
-  } catch { if (!cached) $('status').textContent = tr('ஏற்ற முடியவில்லை. இணையத்தை சரிபார்த்து மீண்டும் திறக்கவும்.'); }
+  } catch {
+    if (!cached) $('status').textContent = tr(sid || location.protocol.startsWith('http') ? 'ஏற்ற முடியவில்லை. இணையத்தை சரிபார்த்து மீண்டும் திறக்கவும்.' : 'இந்த கடை link முழுமையாக இல்லை. கடையிடம் சரியான link கேளுங்கள்.');
+  }
 }
+let opened = false;
 function apply(d) {
-  shop = d.shop || {}; products = (d.products || []).map(p => ({ ...p, stock: num(p.stock) }));
-  groupItems(); renderHead(); renderCats(); renderGrid(); saveCart();
+  shop = d.shop || {}; promo = d.promo || {}; products = (d.products || []).map(p => ({ ...p, stock: num(p.stock) }));
+  groupItems(); renderHead(); renderCats(); renderAll(); saveCart();
   if (!products.length) { $('status').classList.remove('hidden'); $('status').textContent = tr('விரைவில் புதிய dress-கள் வரும்!'); }
+  const want = new URLSearchParams(location.search).get('p');
+  if (want && !opened) { const g = groups.find(g => g.codes.includes(want)); if (g) { opened = true; showItem(g.key); } }
 }
 $('langBtn').onclick = () => setLang(LANG === 'en' ? 'ta' : 'en'); setLang(LANG);
 load();
 
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>

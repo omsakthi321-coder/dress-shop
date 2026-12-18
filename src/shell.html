@@ -32,6 +32,7 @@
   <button data-tab="purchase">📦 கொள்முதல்</button>
   <button data-tab="expense">💸 செலவு</button>
   <button data-tab="orders">🛒 ஆன்லைன் ஆர்டர் <span id="ordBadge" class="badge hidden"></span></button>
+  <button data-tab="promo">📣 விளம்பரம்</button>
   <button data-tab="report">📊 அறிக்கை</button>
   <button data-tab="settings">⚙️ அமைப்பு</button>
   <button data-tab="help">❓ உதவி</button>
@@ -131,11 +132,12 @@
       <label>நிறம்<input id="sColor"></label>
       <label>வாங்கிய விலை ₹<input id="sCost" type="number" min="0"></label>
       <label>விற்கும் விலை ₹ *<input id="sPrice" type="number" min="0"></label>
+      <label>MRP ₹ (தள்ளுபடி காட்ட, விருப்பம்)<input id="sMrp" type="number" min="0"></label>
       <label>இருப்பு எண்ணிக்கை<input id="sStock" type="number"></label>
       <label>குறைந்த இருப்பு எச்சரிக்கை<input id="sMin" type="number" value="3"></label>
       <label>விளக்கம் (online கடையில் வரும்)<input id="sDesc" placeholder="உதா: மென்மையான காட்டன், தினசரி உடுத்த"></label>
       <label>படம் (photo)<input id="sPhoto" type="file" accept="image/*"></label>
-      <div><img id="sPhotoPrev" class="thumb big hidden" alt=""><label class="chk"><input type="checkbox" id="sOnline" checked> online கடையில் காட்டு</label></div>
+      <div><img id="sPhotoPrev" class="thumb big hidden" alt=""><label class="chk"><input type="checkbox" id="sOnline" checked> online கடையில் காட்டு</label><label class="chk"><input type="checkbox" id="sFeat"> ⭐ சிறப்பு தேர்வு (முகப்பில் காட்டு)</label></div>
     </div>
     <div class="row" style="margin-top:8px">
       <button class="btn" id="sSave">சேமி</button>
@@ -278,6 +280,53 @@
   </div>
 </section>
 
+<!-- ===== PROMOTION ===== -->
+<section id="tab-promo" class="hidden">
+  <div class="card">
+    <b>🖼️ Online கடை முகப்பு</b>
+    <div class="formgrid">
+      <label>பெரிய தலைப்பு (banner)<input id="prBanner" placeholder="உதா: பொங்கல் சிறப்பு சலுகை – 20% OFF!"></label>
+      <label>கீழ் வரி<input id="prSub" placeholder="உதா: எல்லா புடவைகளுக்கும் ஜனவரி 15 வரை"></label>
+      <label>Banner படம்<input id="prImg" type="file" accept="image/*"></label>
+      <label>மேலே ஓடும் வரி<input id="prStrip" placeholder="உதா: 🎉 புதிய தீபாவளி collection வந்துவிட்டது"></label>
+      <label>விளம்பர coupon (மேலே காட்ட)<input id="prShowCoupon" placeholder="உதா: NEW10 – 10% OFF"></label>
+      <label>கடை நேரம்<input id="prHours" placeholder="உதா: காலை 9 – இரவு 9"></label>
+    </div>
+    <img id="prImgPrev" class="thumb big hidden" alt="">
+  </div>
+  <div class="card">
+    <b>🚚 டெலிவரி & தொடர்பு</b>
+    <div class="formgrid">
+      <label>டெலிவரி கட்டணம் ₹<input id="prDel" type="number" min="0" placeholder="0 = இலவசம்"></label>
+      <label>இதற்கு மேல் இலவச டெலிவரி ₹<input id="prFree" type="number" min="0"></label>
+      <label>Google Maps link<input id="prMaps" placeholder="https://maps.app.goo.gl/..."></label>
+      <label>Instagram link<input id="prInsta" placeholder="https://instagram.com/..."></label>
+      <label>Facebook link<input id="prFb" placeholder="https://facebook.com/..."></label>
+    </div>
+    <button class="btn" id="prSave" style="margin-top:10px">✅ முகப்பு சேமி</button>
+  </div>
+  <div class="card">
+    <b>🎟️ Coupon code-கள்</b>
+    <div class="formgrid">
+      <label>Code<input id="cpCode" placeholder="உதா: NEW10" style="text-transform:uppercase"></label>
+      <label>வகை<select id="cpType"><option value="pc">% தள்ளுபடி</option><option value="rs">₹ தள்ளுபடி</option></select></label>
+      <label>அளவு<input id="cpVal" type="number" min="0"></label>
+      <label>குறைந்தபட்ச வாங்குதல் ₹<input id="cpMin" type="number" min="0" value="0"></label>
+      <label>அதிகபட்ச தள்ளுபடி ₹ (விருப்பம்)<input id="cpMax" type="number" min="0"></label>
+      <label>கடைசி தேதி (விருப்பம்)<input id="cpUntil" type="date"></label>
+    </div>
+    <button class="btn" id="cpAdd" style="margin-top:10px">➕ Coupon சேர்</button>
+    <div class="scroll"><table style="margin-top:8px"><thead><tr><th>Code</th><th>தள்ளுபடி</th><th>குறைந்தபட்சம்</th><th>கடைசி தேதி</th><th>நிலை</th><th></th></tr></thead><tbody id="cpBody"></tbody></table></div>
+  </div>
+  <div class="card">
+    <b>📢 வாடிக்கையாளர்களுக்கு offer அனுப்பு (WhatsApp)</b>
+    <textarea id="bcMsg" rows="4" style="width:100%;margin-top:8px;padding:10px;border-radius:8px;border:1px solid #cfc4ca;font:inherit"></textarea>
+    <div class="row" style="margin-top:8px"><label class="chk" style="flex:0 0 auto"><input type="checkbox" id="bcDue"> கடன் இல்லாதவர்கள் மட்டும்</label><button class="btn sec" id="bcCopy" style="flex:0 0 auto">📋 எல்லா எண்ணும் copy</button></div>
+    <p class="muted">ஒவ்வொருவருக்கும் "அனுப்பு" அழுத்தினால் WhatsApp திறக்கும். அனுப்பியவர்கள் ✓ ஆகும்.</p>
+    <div class="scroll"><table><tbody id="bcBody"></tbody></table></div>
+  </div>
+</section>
+
 <!-- ===== REPORT ===== -->
 <section id="tab-report" class="hidden">
   <div class="card">
@@ -329,11 +378,13 @@
     <button class="btn" id="stSave" style="margin-top:10px">✅ அமைப்புகளை சேமி</button>
   </div>
   <div class="card">
-    <b>🌐 ஆன்லைன் சேமிப்பு (Google Sheet)</b>
+    <div id="stServerBox" class="hidden"><b>🌐 உங்கள் site server</b><p id="stServerInfo" class="muted"></p>
+      <div class="row"><button class="btn sec" id="stPass" type="button">🔑 Password மாற்று</button><button class="btn sec" id="stLogout" type="button">வெளியேறு</button></div><hr></div>
+    <div id="stSheetBox"><b>🌐 ஆன்லைன் சேமிப்பு (Google Sheet)</b>
     <p class="muted">"உதவி" பக்கத்தில் உள்ள படி Google Sheet இணைப்பை இங்கே ஒட்டவும். இணையம் வந்ததும் எல்லா data-வும் தானாக ஆன்லைன் போகும்.</p>
-    <input id="stUrl" placeholder="https://script.google.com/macros/s/..../exec">
+    <input id="stUrl" placeholder="https://script.google.com/macros/s/..../exec"></div>
     <div class="row" style="margin-top:8px">
-      <button class="btn" id="stUrlSave">இணைப்பை சேமி</button>
+      <button class="btn" id="stUrlSave">இணைப்பை சேமி</button></div><div class="row" style="margin-top:8px">
       <button class="btn sec" id="stSyncNow">🔄 இப்போதே அனுப்பு</button>
       <button class="btn sec" id="stPull">⬇️ ஆன்லைனில் இருந்து data எடு</button>
     </div>

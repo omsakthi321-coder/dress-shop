@@ -18,9 +18,9 @@ function toast(msg, ms = 2600) { const t = $('toast'); t.textContent = tr(msg); 
 const MODE = { cash: 'ரொக்கம்', upi: 'UPI', card: 'கார்டு', credit: 'கடன்', split: 'பிரித்து', bank: 'வங்கி' };
 
 // ---------------- storage ----------------
-const TYPES = ['products', 'bills', 'customers', 'payments', 'purchases', 'suppliers', 'expenses', 'returns', 'orders', 'shop'];
+const TYPES = ['products', 'bills', 'customers', 'payments', 'purchases', 'suppliers', 'expenses', 'returns', 'orders', 'shop', 'promo'];
 const SITE = 'https://omsakthi321-coder.github.io/dress-shop/';
-const photoUrl = id => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w800`;
+const photoUrl = id => !id ? '' : /^uploads\/[\w.-]+$/.test(id) ? (S.url && S.server ? new URL(id, S.url).href : id) : `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w800`;
 const D = Object.fromEntries(TYPES.map(t => [t, []]));
 let outbox = new Map();          // key "type|id" -> {id, type, data, ts}
 let S = {};                      // settings
@@ -29,7 +29,7 @@ let idb = null;
 
 function openDB() {
   return new Promise((res, rej) => {
-    const r = indexedDB.open('dressshop', 2);
+    const r = indexedDB.open('dressshop', 3);
     r.onupgradeneeded = () => { const d = r.result; [...TYPES, 'outbox', 'meta'].forEach(s => { if (!d.objectStoreNames.contains(s)) d.createObjectStore(s, { keyPath: 'id' }); }); };
     r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
   });
@@ -326,8 +326,8 @@ async function cancelBill(id) {
 let editingPid = null;
 function resetProdForm() {
   editingPid = null; $('sFormTitle').textContent = 'புதிய பொருள் சேர்';
-  ['sCode', 'sName', 'sCat', 'sSize', 'sColor', 'sCost', 'sPrice', 'sStock', 'sDesc', 'sPhoto'].forEach(i => $(i).value = ''); $('sMin').value = 3;
-  $('sOnline').checked = true; pendingPhoto = null; $('sPhotoPrev').classList.add('hidden');
+  ['sCode', 'sName', 'sCat', 'sSize', 'sColor', 'sCost', 'sPrice', 'sMrp', 'sStock', 'sDesc', 'sPhoto'].forEach(i => $(i).value = ''); $('sMin').value = 3;
+  $('sOnline').checked = true; $('sFeat').checked = false; pendingPhoto = null; $('sPhotoPrev').classList.add('hidden');
 }
 let pendingPhoto = null;
 async function shrinkImage(file, max = 900) {
@@ -350,7 +350,7 @@ $('sReset').onclick = resetProdForm;
 $('sSave').onclick = async () => {
   const name = $('sName').value.trim(), price = num($('sPrice').value);
   if (!name || !price) { toast('பெயர், விற்கும் விலை அவசியம்'); return; }
-  const base = { name, cat: $('sCat').value.trim(), color: $('sColor').value.trim(), cost: num($('sCost').value), price, stock: num($('sStock').value), min: num($('sMin').value), desc: $('sDesc').value.trim(), online: $('sOnline').checked };
+  const base = { name, cat: $('sCat').value.trim(), color: $('sColor').value.trim(), cost: num($('sCost').value), price, stock: num($('sStock').value), min: num($('sMin').value), desc: $('sDesc').value.trim(), online: $('sOnline').checked, mrp: num($('sMrp').value), feat: $('sFeat').checked };
   if (pendingPhoto) { base.photoPending = pendingPhoto; base.photo = ''; }
   const sizes = $('sSize').value.split(',').map(s => s.trim()).filter(Boolean);
   let code = $('sCode').value.trim();
@@ -364,7 +364,7 @@ $('sSave').onclick = async () => {
     for (const sz of list) {
       const c = list.length > 1 ? `${code}-${sz}` : code;
       if (live('products').some(x => x.code.toLowerCase() === c.toLowerCase())) { toast(`குறியீடு ${c} ஏற்கனவே உள்ளது`); return; }
-      await save('products', { id: uid(), code: c, size: sz, ...base });
+      await save('products', { id: uid(), code: c, size: sz, created: Date.now(), ...base });
     }
   }
   toast('சேமிக்கப்பட்டது ✓'); resetProdForm(); render();
@@ -399,7 +399,7 @@ $('sBody').onclick = async e => {
     editingPid = p.id; $('sFormTitle').textContent = 'பொருள் மாற்று: ' + p.code;
     $('sCode').value = p.code; $('sName').value = p.name; $('sCat').value = p.cat || ''; $('sSize').value = p.size || ''; $('sColor').value = p.color || '';
     $('sCost').value = p.cost || ''; $('sPrice').value = p.price; $('sStock').value = p.stock; $('sMin').value = p.min ?? 3;
-    $('sDesc').value = p.desc || ''; $('sOnline').checked = p.online !== false; pendingPhoto = null; $('sPhoto').value = '';
+    $('sDesc').value = p.desc || ''; $('sOnline').checked = p.online !== false; $('sMrp').value = p.mrp || ''; $('sFeat').checked = !!p.feat; pendingPhoto = null; $('sPhoto').value = '';
     const src = p.photoPending || (p.photo ? photoUrl(p.photo) : ''); $('sPhotoPrev').classList.toggle('hidden', !src); if (src) $('sPhotoPrev').src = src;
     window.scrollTo(0, 0);
   }
@@ -635,6 +635,7 @@ function renderExpenses() {
 // ================= ONLINE ORDERS =================
 const OST = { new: '🆕 புதியது', confirmed: '✅ உறுதி', shipped: '🚚 அனுப்பியாச்சு', done: '✔️ முடிந்தது', cancelled: '❌ ரத்து' };
 function shopLink() {
+  if (S.server && S.url) return new URL('./', S.url).href;
   const m = /\/macros\/s\/([^/]+)\//.exec(S.url || '');
   if (!m) return '';
   const base = location.protocol === 'https:' ? location.href.replace(/[^/]*([?#].*)?$/, '') : SITE;
@@ -657,6 +658,7 @@ function renderOrders() {
     <div><b>${esc(o.name)}</b> · ${esc(o.phone)} · ${o.delivery === 'home' ? '🚚 வீட்டுக்கு அனுப்பவும்' : '🏬 கடையில் வாங்குவார்'}</div>
     ${o.addr ? `<div class="muted">முகவரி: ${esc(o.addr)}</div>` : ''}${o.note ? `<div class="muted">குறிப்பு: ${esc(o.note)}</div>` : ''}
     <table style="margin-top:6px">${(o.items || []).map(i => `<tr><td>${esc(i.name)} ${esc(i.size)} ${esc(i.color)}</td><td class="num">${num(i.qty)} × ${rs(i.price)}</td><td class="num">${rs(num(i.qty) * num(i.price))}</td></tr>`).join('')}
+    ${num(o.off) ? `<tr><td>Coupon ${esc(o.coupon)}</td><td></td><td class="num">− ${rs(o.off)}</td></tr>` : ''}${num(o.del) ? `<tr><td>டெலிவரி</td><td></td><td class="num">${rs(o.del)}</td></tr>` : ''}
     <tr><td><b>மொத்தம்</b></td><td></td><td class="num"><b>${rs(o.total)}</b></td></tr></table>
     <div class="row" style="margin-top:8px">
       <select data-st="${esc(o.id)}">${Object.entries(OST).map(([k, v]) => `<option value="${k}" ${k === o.status ? 'selected' : ''}>${v}</option>`).join('')}</select>
@@ -674,9 +676,78 @@ $('oList').addEventListener('click', async e => {
   resetBill();
   for (const i of o.items || []) { const p = byId('products', i.pid) || live('products').find(p => p.code === i.code); if (p) addToCart(p, num(i.qty)); }
   $('bPhone').value = o.phone || ''; $('bName').value = o.name || ''; $('bNote').value = 'Online ஆர்டர் ' + o.no;
+  if (num(o.off)) { $('bDisc').value = o.off; $('bDiscType').value = 'rs'; }
   if (o.status === 'new') { o.status = 'confirmed'; await save('orders', o); }
   showTab('bill'); renderCart();
 });
+
+// ================= PROMOTION =================
+const promoRec = () => byId('promo', 'promo') || { id: 'promo', coupons: [] };
+let bannerPending = null;
+$('prImg').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  bannerPending = await shrinkImage(f, 1200); $('prImgPrev').src = bannerPending; $('prImgPrev').classList.remove('hidden');
+};
+$('prSave').onclick = async () => {
+  const pr = { ...promoRec() };
+  Object.assign(pr, { banner: $('prBanner').value.trim(), bannerSub: $('prSub').value.trim(), strip: $('prStrip').value.trim(), showCoupon: $('prShowCoupon').value.trim(),
+    hours: $('prHours').value.trim(), delCharge: num($('prDel').value), freeMin: num($('prFree').value), maps: $('prMaps').value.trim(), insta: $('prInsta').value.trim(), fb: $('prFb').value.trim() });
+  for (const k of ['maps', 'insta', 'fb']) if (pr[k] && !/^https:\/\//.test(pr[k])) { toast('Link https:// என்று தொடங்க வேண்டும்'); return; }
+  if (bannerPending) {
+    if (!S.url || !navigator.onLine) { toast('Banner படம் போட இணையம் + server இணைப்பு தேவை'); return; }
+    try { pr.bannerImg = await uploadPhoto(bannerPending, 'banner'); bannerPending = null; } catch (e) { toast('படம் போக முடியவில்லை: ' + e.message); return; }
+  }
+  await save('promo', pr); toast('சேமிக்கப்பட்டது ✓ (online கடையில் சில நிமிடங்களில் தெரியும்)'); render();
+};
+$('cpAdd').onclick = async () => {
+  const code = $('cpCode').value.trim().toUpperCase().replace(/\s+/g, ''), value = num($('cpVal').value);
+  if (!code || value <= 0) { toast('Code, அளவு போடவும்'); return; }
+  const pr = { ...promoRec() }; pr.coupons = (pr.coupons || []).filter(c => c.code !== code);
+  pr.coupons.push({ code, type: $('cpType').value, value, min: num($('cpMin').value), max: num($('cpMax').value), until: $('cpUntil').value, active: true });
+  await save('promo', pr); ['cpCode', 'cpVal', 'cpMax', 'cpUntil'].forEach(i => $(i).value = ''); $('cpMin').value = 0; toast('Coupon சேர்க்கப்பட்டது ✓'); render();
+};
+$('cpBody').onclick = async e => {
+  const code = e.target.dataset.cp; if (!code) return;
+  const pr = { ...promoRec() }; pr.coupons = [...(pr.coupons || [])];
+  const i = pr.coupons.findIndex(c => c.code === code); if (i < 0) return;
+  if (e.target.dataset.act === 'del') { if (!confirm(code + ' நீக்கவா?')) return; pr.coupons.splice(i, 1); }
+  else pr.coupons[i] = { ...pr.coupons[i], active: !pr.coupons[i].active };
+  await save('promo', pr); render();
+};
+const sentKey = () => 'bcSent_' + today();
+$('bcDue').onchange = () => renderPromo();
+$('bcCopy').onclick = () => {
+  const nums = bcList().map(x => x.c.phone).join(', ');
+  navigator.clipboard?.writeText(nums).then(() => toast('Copy ஆச்சு ✓'), () => toast(nums, 8000));
+};
+function bcList() { return live('customers').filter(c => String(c.phone || '').replace(/\D/g, '').length >= 10).map(c => ({ c, st: custStats(c) })).filter(x => !$('bcDue').checked || x.st.due <= 0); }
+$('bcBody').onclick = e => {
+  const a = e.target.closest('a[data-ph]'); if (!a) return;
+  const sent = new Set(meta[sentKey()] || []); sent.add(a.dataset.ph); setMeta(sentKey(), [...sent]);
+  setTimeout(renderPromo, 300);
+};
+function renderPromo() {
+  const pr = promoRec(), f = document.activeElement;
+  const set = (id, v) => { if ($(id) !== f) $(id).value = v ?? ''; };
+  set('prBanner', pr.banner); set('prSub', pr.bannerSub); set('prStrip', pr.strip); set('prShowCoupon', pr.showCoupon); set('prHours', pr.hours);
+  set('prDel', pr.delCharge || ''); set('prFree', pr.freeMin || ''); set('prMaps', pr.maps); set('prInsta', pr.insta); set('prFb', pr.fb);
+  if (!bannerPending) { $('prImgPrev').classList.toggle('hidden', !pr.bannerImg); if (pr.bannerImg) $('prImgPrev').src = photoUrl(pr.bannerImg); }
+  $('cpBody').innerHTML = (pr.coupons || []).map(c => `<tr><td><b>${esc(c.code)}</b></td><td>${c.type === 'pc' ? c.value + '%' : rs(c.value)}${c.max ? ' (அதிகம் ' + rs(c.max) + ')' : ''}</td>
+    <td>${c.min ? rs(c.min) : '-'}</td><td>${c.until ? fmtDate(c.until) : '-'}</td>
+    <td><button class="btn sm ${c.active ? '' : 'sec'}" data-cp="${esc(c.code)}" data-act="toggle">${c.active ? 'செயலில்' : 'நிறுத்தம்'}</button></td>
+    <td><button class="x" data-cp="${esc(c.code)}" data-act="del">✕</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">Coupon இல்லை</td></tr>';
+  if ($('bcMsg') !== f && !$('bcMsg').dataset.touched) {
+    const link = shopLink();
+    $('bcMsg').value = `வணக்கம்! 🙏 ${S.name}-ல் ${pr.banner || 'புதிய collection வந்துவிட்டது'}${pr.bannerSub ? ' – ' + pr.bannerSub : ''}.${(pr.coupons || []).find(c => c.active) ? ` Coupon: ${(pr.coupons || []).find(c => c.active).code}` : ''}${link ? `\nOnline-ல் பாருங்கள்: ${link}` : ''}${S.addr ? '\n📍 ' + S.addr : ''}`;
+  }
+  const sent = new Set(meta[sentKey()] || []), msg = $('bcMsg').value;
+  $('bcBody').innerHTML = bcList().slice(0, 500).map(({ c }) => `<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td>
+    <td>${sent.has(c.phone) ? '<span class="tag ok">அனுப்பியாச்சு ✓</span>' : ''}</td>
+    <td><a class="btn sm" data-ph="${esc(c.phone)}" target="_blank" rel="noopener" href="${esc(waLink(c.phone, msg.replace('வணக்கம்!', 'வணக்கம் ' + c.name + '!')))}">அனுப்பு</a></td></tr>`).join('')
+    || '<tr><td class="muted">போன் எண் உள்ள வாடிக்கையாளர் இல்லை</td></tr>';
+}
+$('bcMsg').addEventListener('input', () => { $('bcMsg').dataset.touched = 1; });
+$('bcMsg').addEventListener('change', () => renderPromo());
 
 // ================= REPORT =================
 $('rpPresets').onclick = e => {
@@ -758,8 +829,24 @@ function fillSettings() {
   $('stName').value = S.name; $('stAddr').value = S.addr; $('stPhone').value = S.phone; $('stWa').value = S.wa; $('stGstin').value = S.gstin; $('stUpi').value = S.upi; $('stFooter').value = S.footer;
   $('stGstMode').value = S.gstMode; $('stGst').value = S.gst; $('stPrinter').value = S.printer; $('stDevice').value = S.device;
   $('stStaff').value = S.staff.join(', '); $('stPin').value = S.pin; $('stExpCats').value = S.expCats.join(', ');
-  $('stUrl').value = S.url ? S.url + (S.key ? '#' + S.key : '') : '';
+  $('stUrl').value = S.url && !S.server ? S.url + (S.key ? '#' + S.key : '') : '';
+  $('stServerBox').classList.toggle('hidden', !S.server); $('stSheetBox').classList.toggle('hidden', !!S.server);
+  if (S.server) $('stServerInfo').textContent = (S.key ? '✅ இணைக்கப்பட்டது: ' : '⚠️ Login செய்யவில்லை: ') + new URL('./', S.url).href;
 }
+$('stPass').onclick = () => {
+  modal(`<h3>🔑 புதிய Password</h3><label>Password<input id="npw" type="password" autocomplete="new-password"></label><label>மீண்டும்<input id="npw2" type="password" autocomplete="new-password"></label>
+    <p class="muted">மற்ற எல்லா phone / கணினியிலும் புதிய password-ஆல் மீண்டும் login செய்ய வேண்டும்.</p><button class="btn" id="npwGo" style="margin-top:10px">மாற்று</button>`);
+  $('npwGo').onclick = async () => {
+    if ($('npw').value !== $('npw2').value) { toast('இரண்டு password-ம் ஒன்றாக இல்லை'); return; }
+    try { const d = await callSheet({ action: 'password', password: $('npw').value }); S.key = d.token; await idbWrite('meta', [{ id: 'settings', v: S }]); closeModal(); toast('Password மாற்றப்பட்டது ✓'); }
+    catch (e) { toast(e.message); }
+  };
+};
+$('stLogout').onclick = async () => {
+  if (!confirm('இந்த device-ல் இருந்து வெளியேறவா? (data இங்கேயே இருக்கும்)')) return;
+  try { await callSheet({ action: 'logout' }); } catch {}
+  S.key = ''; await idbWrite('meta', [{ id: 'settings', v: S }]); render(); loginModal(false);
+};
 const splitList = v => v.split(',').map(s => s.trim()).filter(Boolean);
 $('stSave').onclick = async () => {
   Object.assign(S, {
@@ -814,8 +901,45 @@ async function callSheet(payload) {
   // text/plain keeps this a "simple" request, which Google Apps Script accepts without a CORS preflight.
   const res = await fetch(S.url, { method: 'POST', body: JSON.stringify({ key: S.key, device: S.device, ...payload }), redirect: 'follow' });
   const out = await res.json();
-  if (!out.ok) throw new Error(out.error || 'பிழை');
+  if (!out.ok) {
+    if (S.server && (out.error === 'login' || out.error === 'setup')) { S.key = ''; await idbWrite('meta', [{ id: 'settings', v: S }]); loginModal(out.error === 'setup'); throw new Error('Login தேவை'); }
+    throw new Error(out.error || 'பிழை');
+  }
   return out;
+}
+// ---------- own server (api.php next to this page) ----------
+async function detectServer() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    const d = await (await fetch('api.php?action=ping', { cache: 'no-store' })).json();
+    if (d.app !== 'dressshop') return;
+    const url = new URL('api.php', location.href).href;
+    if (!S.server || S.url !== url) { S.server = true; S.url = url; S.key = ''; await idbWrite('meta', [{ id: 'settings', v: S }]); }
+    if (!S.key) loginModal(!d.setup);
+  } catch {}
+}
+function loginModal(isSetup) {
+  if (!$('modal').classList.contains('hidden') && $('lgPass')) return;
+  modal(`<h2>${isSetup ? '🔐 புதிய Password உருவாக்கு' : '🔐 Login'}</h2>
+    <p class="muted">${isSetup ? 'முதல் முறை: உங்கள் கடைக்கு ஒரு password வையுங்கள். மற்ற phone / கணினியில் இதே password போட்டால் எல்லா data-வும் வரும்.' : 'உங்கள் கடை password போடவும். பிறகு எல்லா data-வும் server-உடன் சேரும்.'}</p>
+    <label>Password<input id="lgPass" type="password" autocomplete="${isSetup ? 'new-password' : 'current-password'}"></label>
+    ${isSetup ? '<label>மீண்டும் Password<input id="lgPass2" type="password" autocomplete="new-password"></label>' : ''}
+    <button class="btn big" id="lgGo" style="margin-top:12px;width:100%">${isSetup ? 'உருவாக்கு' : 'Login'}</button>
+    <p class="muted">இப்போது வேண்டாம் என்றால் ✕ அழுத்தவும். பில் போடலாம், data இந்த device-ல் இருக்கும்.</p>`);
+  $('lgPass').focus();
+  $('lgPass').addEventListener('keydown', e => { if (e.key === 'Enter') $('lgGo').click(); });
+  $('lgGo').onclick = async () => {
+    const pw = $('lgPass').value;
+    if (isSetup && pw !== $('lgPass2').value) { toast('இரண்டு password-ம் ஒன்றாக இல்லை'); return; }
+    try {
+      const d = await (await fetch(S.url, { method: 'POST', body: JSON.stringify({ action: isSetup ? 'setup' : 'login', password: pw, device: S.device }) })).json();
+      if (!d.ok) { if (d.error === 'setup') { loginModal(true); return; } toast(d.error || 'பிழை'); return; }
+      S.key = d.token; await idbWrite('meta', [{ id: 'settings', v: S }]); closeModal(); toast('இணைக்கப்பட்டது ✓');
+      await pushShopInfo();
+      if (!isSetup) await pullAll(false);
+      syncNow(false); pullOrders(false); render();
+    } catch { toast('Server-ஐ அடைய முடியவில்லை'); }
+  };
 }
 async function syncNow(manual) {
   if (syncing) return;
@@ -918,7 +1042,7 @@ function render() {
   const cnt = {}; live('bills').slice(-300).forEach(b => b.items.forEach(i => cnt[i.pid] = (cnt[i.pid] || 0) + i.qty));
   const quick = live('products').sort((a, b) => (cnt[b.id] || 0) - (cnt[a.id] || 0)).slice(0, 8);
   $('quickItems').innerHTML = quick.map(p => `<button data-pid="${p.id}">${esc(p.name)} ${esc(p.size)} · ${rs(p.price)}</button>`).join('');
-  ({ bills: renderBills, stock: renderStock, customers: renderCustomers, returns: renderReturns, purchase: renderPurchase, expense: renderExpenses, orders: renderOrders, report: renderReport, settings: fillSettings })[tab]?.();
+  ({ bills: renderBills, stock: renderStock, customers: renderCustomers, returns: renderReturns, purchase: renderPurchase, expense: renderExpenses, orders: renderOrders, promo: renderPromo, report: renderReport, settings: fillSettings })[tab]?.();
   updatePills();
 }
 $('quickItems').onclick = e => { const p = byId('products', e.target.dataset.pid); if (p) addToCart(p, 1); };
@@ -950,5 +1074,6 @@ $('lockPin').addEventListener('keydown', e => { if (e.key === 'Enter') $('lockGo
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   $('langBtn').onclick = () => setLang(LANG === 'en' ? 'ta' : 'en'); setLang(LANG);
   render(); renderCart(); unlock();
-  if (S.url && navigator.onLine) { await pushShopInfo(); syncNow(false); pullOrders(false); }
+  await detectServer();
+  if (S.url && S.key !== undefined && navigator.onLine && (!S.server || S.key)) { await pushShopInfo(); syncNow(false); pullOrders(false); }
 })();

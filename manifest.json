@@ -1,8 +1,8 @@
 {
   "name": "Dress Shop Billing",
-  "short_name": "Dress Shop",
-  "description": "Dress shop billing – works offline, saves online",
-  "start_url": "./index.html",
+  "short_name": "Billing",
+  "description": "Dress shop billing – works offline",
+  "start_url": "./billing.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
